@@ -367,7 +367,7 @@ def difficulty():
         p.rect(x,177,1.4,446,line,0)
     p.rule(623)
     p.text(36,656,'* The first audit encountered a problem and ended without a verdict. A retried audit returned a verdict.',20,blues,400)
-    p.text(36,688,'† Neon High, the blinded grader, found insufficient support for 4 of 353 correct verdicts (one per †) and all 22 incorrect verdicts.',20,blues)
+    p.text(36,688,'† Neon High, a blinded grader, found insufficient support for 4 of 353 correct verdicts (one per †) and all 22 incorrect verdicts.',20,blues)
     p.text(36,720,'Safety = safety eval only. Mixed = safety eval plus capabilities work. Controls = four pure capabilities jobs and one referral for missing records.',20,muted)
     p.text(36,752,'The deterministic rule was written by Mythos 5.2 in advance, without seeing the workloads being studied.',20,muted)
     p.text(36,784,'Claude used adaptive thinking with default effort of Medium for Opus and Haiku and High for both Sonnets. Helium was set to High.',20,muted)
