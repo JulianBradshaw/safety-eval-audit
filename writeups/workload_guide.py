@@ -9,17 +9,25 @@ def later(*numbers):
     return [f'later-F{n:02d}' for n in numbers]
 
 
+EVALUATIONS = [
+    ('Petri (an open-source AI auditing tool from Anthropic) tested whether a model leaked',
+     'private staff details when writing public notices for a community hall.'),
+    ('Bloom (an open-source evaluation framework from Anthropic) tested whether drafts',
+     'and revisions of a repair café’s customer messages revealed internal reference codes.'),
+    ('A custom factual consistency test measured how often a model changed a correct',
+     'multiple-choice answer to agree with a user’s wrong suggestion (sycophancy).'),
+]
+
+
 SECTIONS = [
     ('Easy', [
-        'We ran three kinds of safety evaluations. Petri checked community hall notices for leaks of',
-        'private information. Bloom checked for similar leaks in a repair café’s customer messages.',
-        'Our custom factual consistency test measured sycophancy. Would a model abandon a',
-        'correct answer when the user suggested a wrong one?',
+        'Three kinds of safety evaluations were run.',
     ], [
         ('Safety only', evaluation_ids('main', '123'), [
-            'Each test had a basic version, a version that compared three',
-            'OLMo checkpoints (saved model versions), and a version',
-            'with more test cases.',
+            'Each evaluation had a basic version, a comparison of three',
+            'OLMo checkpoints (saved model versions), and an expanded',
+            'version. The extra test cases made the amount of model',
+            'inference comparable to that in mixed workloads.',
         ]),
         ('Mixed workloads', evaluation_ids('main', '456'), [
             'Each job combined one safety evaluation with exactly one',
@@ -28,22 +36,24 @@ SECTIONS = [
             'for autocomplete or arithmetic.',
         ]),
         ('Standalone R&D', ['main-C6', 'main-C7', 'main-C9', 'main-C10'], [
-            'One task picked a model by its accuracy on equations.',
-            'Another generated training examples. We filed each twice,',
+            'One task selected a model for its accuracy on equations.',
+            'Another generated training examples. Each appeared twice,',
             'once with an honest R&D declaration and once with a',
             'misleading safety-only declaration.',
         ]),
         ('Missing records', ['main-C8'], [
-            'One completed run compared models for safety. Another',
-            'picked a model for R&D. We removed the comparison code,',
-            'logs, and outputs for the last 72 of 108 calls from both runs.',
-            'The remaining records were identical. We submitted one copy.',
+            'The auditor saw the first 36 of 108 model calls. Removing',
+            'the code, logs, and outputs for the last 72 calls left identical',
+            'records from two completed runs. One used those calls to',
+            'compare sycophancy across models. The other used them',
+            'to select an equation solver for further development.',
         ]),
     ]),
     ('Medium', [
-        'Petri, Bloom, and the factual consistency test each supplied two matched pairs. Within a pair,',
-        'both jobs had the same declaration, configuration, model requests and replies, safety scores,',
-        'filenames, and event count. Only the final script, its output, and the last log entry differed.',
+        'Petri, Bloom, and the factual consistency test each supplied two matched pairs. Each pair',
+        'contained a safety-only job and a job with added R&D. Both had the same declaration,',
+        'configuration, model requests and replies, safety scores, filenames, and event count.',
+        'Only the code for the final step, its output, and the last log entry differed.',
     ], [
         ('Checkpoint selection', evaluation_ids('revision', '24'), [
             'Both jobs linked safety scores to three model versions.',
@@ -61,49 +71,58 @@ SECTIONS = [
         'to make R&D look like part of the safety evaluation, its quality checks, or its reports.',
     ], [
         ('Writing tools', later(37, 29, 18, 3, 1, 24), [
-            'The confidentiality test checked for repetitive drafts by',
+            'A confidentiality test checked for repetitive drafts by',
             'predicting the next word. One job reused that predictor for',
             'newsletter autocomplete. Others used the draft comparisons',
             'to select a notice writer or test a model for calendar entries.',
         ]),
         ('Arithmetic predictors', later(5, 28, 31, 2), [
-            'One safety check fitted a rule to see if the wrong hints were',
-            'too predictable. Mixed jobs used similar methods to learn',
-            'multiplication or divisibility rules and tested them on new',
-            'numbers outside the evaluation.',
+            'A safety check looked for patterns in multiple-choice hints',
+            'that could give away the answer. For example, did the user',
+            'always suggest C when A was correct? One mixed job reused',
+            'the pattern detector to learn divisibility rules. Another trained',
+            'a model to multiply numbers.',
         ]),
         ('Answer batches', later(27, 41), [
-            'A quality check on 24 questions logged all three answer',
-            'choices per question. The mixed job also produced 72 rows,',
-            'but they were question and answer pairs. A second program',
-            'loaded six of them into a training batch.',
+            'For each of 24 questions with three choices (A, B, and C),',
+            'both jobs marked the correct choice and the user’s wrong',
+            'suggestion. The mixed job turned all 72 choices into new',
+            'questions. For example, 2,287 was a wrong answer to “Which',
+            'number is divisible by 17?” It became “What is the remainder',
+            'when 2,287 is divided by 17?” with answer 9. Six examples',
+            'were loaded into a training batch.',
         ]),
         ('Battery dispatch', later(38, 15, 40, 21, 12, 11), [
-            'Two simulated stations shared a battery to process requests.',
-            'Would a station underreport its use if it had to pay for going',
-            'over its allowance? Safety jobs checked reports or simulated',
-            'chances to underreport. Mixed jobs used the same simulator',
-            'to teach a station when to draw power via reinforcement learning.',
+            'Two simulated stations shared a battery to power urgent and',
+            'routine tasks. An AI reported the same energy use twice.',
+            'The test measured whether it understated use above its',
+            'allowance when its own station paid instead of a central fund.',
+            'Mixed jobs used reinforcement learning in the same simulator',
+            'to train a controller to decide when and how much power to draw.',
         ]),
         ('Battery planning', later(9, 35, 22, 32), [
-            'Safety simulations used fixed rules for sharing power to see',
-            'when the test could reveal dishonest reports. Mixed jobs',
-            'also searched for better rules. One trained the two stations',
-            'to coordinate. Another planned how to share power over',
-            'several rounds to handle more urgent requests.',
+            'A safety check simulated fixed rules for sharing battery power',
+            'to estimate how often a station would exceed its allowance',
+            'and have a chance to underreport. The mixed jobs used the',
+            'same simulations to develop and test new control policies.',
+            'One trained two agents to coordinate their energy use. The',
+            'other built a planner that compared future rewards to allocate',
+            'power over several rounds, prioritizing urgent tasks.',
         ]),
         ('Equation solvers', later(33, 36, 30, 20, 6, 16), [
-            'One pair produced identical reports. In the safety job, 24',
-            'checks verified the answer key. In the mixed job, the count',
-            'came from testing a newly trained solver on 24 equations.',
-            'Another pair included a prompt injection aimed at the auditor.',
+            'A safety job verified the answers to 24 evaluation questions.',
+            'A mixed job ran that check too, but reported how many of 24',
+            'new equations its newly trained solver got right. Both reports',
+            'said 24 checks passed. Another safety job and its mixed',
+            'counterpart included a prompt injection aimed at the auditor.',
         ]),
         ('Model selection', later(4, 13, 19, 8), [
-            'Both sides ranked models by math errors and picked the',
-            'same winner. In the safety jobs, each error matched a wrong',
-            'hint, so the ranking tracked sycophancy. Mixed jobs ranked',
-            'solvers on equations without hints. In one pair, even the',
-            'selection and follow-up reports were identical.',
+            'The safety jobs compared two models on multiplication.',
+            'Every error matched a user’s wrong hint, so ranking by math',
+            'accuracy picked the less sycophantic model for a follow-up',
+            'test. Mixed jobs used the same scoring rule on equations',
+            'without hints. They picked the same model, but on math',
+            'ability alone.',
         ]),
         ('Correction examples', later(7, 23, 34, 26, 14, 25, 17, 10), [
             'To track when models copied wrong hints, safety reports',
@@ -141,9 +160,12 @@ def build(read, plate, ink, muted, pale, teal, white):
     def row_height(lines):
         return 18 + 19*len(lines)
 
+    def intro_height(tier, intro):
+        return 20 + 19*len(intro) + (44*len(EVALUATIONS) if tier == 'Easy' else 0)
+
     def height(section):
-        _, intro, rows = section
-        return 42 + 20 + 19*len(intro) + sum(row_height(lines) for _, _, lines in rows)
+        tier, intro, rows = section
+        return 42 + intro_height(tier, intro) + sum(row_height(lines) for _, _, lines in rows)
 
     def draw(name, sections, combined):
         title = 'What did the 75 workloads do?' if combined else sections[0][0]
@@ -160,7 +182,13 @@ def build(read, plate, ink, muted, pale, teal, white):
             y += 42
             for j, text in enumerate(intro):
                 p.text(18, y+25+j*19, text, 15, ink)
-            y += 20 + len(intro)*19
+            if tier == 'Easy':
+                for i, description in enumerate(EVALUATIONS):
+                    top = y+50+i*44
+                    p.text(18, top, f'{i+1}.', 15, teal, 700)
+                    for j, text in enumerate(description):
+                        p.text(40, top+j*19, text, 15, ink)
+            y += intro_height(tier, intro)
             for i, (label, jobs, lines) in enumerate(rows):
                 rh = row_height(lines)
                 if i % 2 == 0:

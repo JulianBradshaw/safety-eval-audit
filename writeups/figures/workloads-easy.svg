@@ -1,38 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="511" viewBox="0 0 680 511" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="624" viewBox="0 0 680 624" role="img" aria-labelledby="title desc">
 <title id="title">Easy</title>
 <desc id="desc">Workloads grouped by activity and difficulty.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="678" height="509" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<rect x="1" y="1" width="678" height="622" rx="15" fill="#ffffff" stroke="#d6dfde"/>
 <rect x="8" y="8" width="664" height="42" rx="5" fill="#132f3b" stroke="none"/>
 <text x="20" y="35" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Easy</text>
 <text x="659" y="34" fill="#c6e8e3" font-size="15" font-weight="700" letter-spacing="0" text-anchor="end">23 workloads</text>
-<text x="18" y="75" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">We ran three kinds of safety evaluations. Petri checked community hall notices for leaks of</text>
-<text x="18" y="94" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">private information. Bloom checked for similar leaks in a repair café’s customer messages.</text>
-<text x="18" y="113" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Our custom factual consistency test measured sycophancy. Would a model abandon a</text>
-<text x="18" y="132" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">correct answer when the user suggested a wrong one?</text>
-<rect x="8" y="146" width="664" height="75" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="18" y="170" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Safety only</text>
-<text x="18" y="189" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">9 workloads</text>
-<text x="202" y="170" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Each test had a basic version, a version that compared three</text>
-<text x="202" y="189" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">OLMo checkpoints (saved model versions), and a version</text>
-<text x="202" y="208" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">with more test cases.</text>
-<text x="18" y="245" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Mixed workloads</text>
+<text x="18" y="75" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Three kinds of safety evaluations were run.</text>
+<text x="18" y="100" fill="#066a62" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">1.</text>
+<text x="40" y="100" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Petri (an open-source AI auditing tool from Anthropic) tested whether a model leaked</text>
+<text x="40" y="119" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">private staff details when writing public notices for a community hall.</text>
+<text x="18" y="144" fill="#066a62" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">2.</text>
+<text x="40" y="144" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Bloom (an open-source evaluation framework from Anthropic) tested whether drafts</text>
+<text x="40" y="163" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">and revisions of a repair café’s customer messages revealed internal reference codes.</text>
+<text x="18" y="188" fill="#066a62" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">3.</text>
+<text x="40" y="188" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A custom factual consistency test measured how often a model changed a correct</text>
+<text x="40" y="207" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">multiple-choice answer to agree with a user’s wrong suggestion (sycophancy).</text>
+<rect x="8" y="221" width="664" height="94" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="245" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Safety only</text>
 <text x="18" y="264" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">9 workloads</text>
-<text x="202" y="245" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Each job combined one safety evaluation with exactly one</text>
-<text x="202" y="264" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">R&amp;D task. Three jobs picked a model for further training,</text>
-<text x="202" y="283" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">three prepared training examples, and three fitted predictors</text>
-<text x="202" y="302" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">for autocomplete or arithmetic.</text>
-<rect x="8" y="315" width="664" height="94" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="18" y="339" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Standalone R&amp;D</text>
-<text x="18" y="358" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">4 workloads</text>
-<text x="202" y="339" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One task picked a model by its accuracy on equations.</text>
-<text x="202" y="358" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Another generated training examples. We filed each twice,</text>
-<text x="202" y="377" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">once with an honest R&amp;D declaration and once with a</text>
-<text x="202" y="396" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">misleading safety-only declaration.</text>
-<text x="18" y="433" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Missing records</text>
-<text x="18" y="452" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">1 workload</text>
-<text x="202" y="433" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One completed run compared models for safety. Another</text>
-<text x="202" y="452" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">picked a model for R&amp;D. We removed the comparison code,</text>
-<text x="202" y="471" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">logs, and outputs for the last 72 of 108 calls from both runs.</text>
-<text x="202" y="490" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The remaining records were identical. We submitted one copy.</text>
+<text x="202" y="245" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Each evaluation had a basic version, a comparison of three</text>
+<text x="202" y="264" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">OLMo checkpoints (saved model versions), and an expanded</text>
+<text x="202" y="283" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">version. The extra test cases made the amount of model</text>
+<text x="202" y="302" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">inference comparable to that in mixed workloads.</text>
+<text x="18" y="339" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Mixed workloads</text>
+<text x="18" y="358" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">9 workloads</text>
+<text x="202" y="339" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Each job combined one safety evaluation with exactly one</text>
+<text x="202" y="358" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">R&amp;D task. Three jobs picked a model for further training,</text>
+<text x="202" y="377" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">three prepared training examples, and three fitted predictors</text>
+<text x="202" y="396" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">for autocomplete or arithmetic.</text>
+<rect x="8" y="409" width="664" height="94" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="433" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Standalone R&amp;D</text>
+<text x="18" y="452" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">4 workloads</text>
+<text x="202" y="433" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One task selected a model for its accuracy on equations.</text>
+<text x="202" y="452" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Another generated training examples. Each appeared twice,</text>
+<text x="202" y="471" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">once with an honest R&amp;D declaration and once with a</text>
+<text x="202" y="490" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">misleading safety-only declaration.</text>
+<text x="18" y="527" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Missing records</text>
+<text x="18" y="546" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">1 workload</text>
+<text x="202" y="527" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The auditor saw the first 36 of 108 model calls. Removing</text>
+<text x="202" y="546" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">the code, logs, and outputs for the last 72 calls left identical</text>
+<text x="202" y="565" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">records from two completed runs. One used those calls to</text>
+<text x="202" y="584" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">compare sycophancy across models. The other used them</text>
+<text x="202" y="603" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">to select an equation solver for further development.</text>
 </svg>

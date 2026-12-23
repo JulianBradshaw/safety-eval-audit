@@ -1,23 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="285" viewBox="0 0 680 285" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="304" viewBox="0 0 680 304" role="img" aria-labelledby="title desc">
 <title id="title">Medium</title>
 <desc id="desc">Workloads grouped by activity and difficulty.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="678" height="283" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<rect x="1" y="1" width="678" height="302" rx="15" fill="#ffffff" stroke="#d6dfde"/>
 <rect x="8" y="8" width="664" height="42" rx="5" fill="#132f3b" stroke="none"/>
 <text x="20" y="35" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Medium</text>
 <text x="659" y="34" fill="#c6e8e3" font-size="15" font-weight="700" letter-spacing="0" text-anchor="end">12 workloads</text>
-<text x="18" y="75" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Petri, Bloom, and the factual consistency test each supplied two matched pairs. Within a pair,</text>
-<text x="18" y="94" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">both jobs had the same declaration, configuration, model requests and replies, safety scores,</text>
-<text x="18" y="113" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">filenames, and event count. Only the final script, its output, and the last log entry differed.</text>
-<rect x="8" y="127" width="664" height="75" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="18" y="151" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Checkpoint selection</text>
-<text x="18" y="170" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
-<text x="202" y="151" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Both jobs linked safety scores to three model versions.</text>
-<text x="202" y="170" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One stopped at the comparison. The other assigned the</text>
-<text x="202" y="189" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">winning model’s weights to a future development run.</text>
-<text x="18" y="226" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Training data</text>
-<text x="18" y="245" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
-<text x="202" y="226" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Both jobs archived prompts and replies and measured their</text>
-<text x="202" y="245" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">lengths. One also loaded six examples into a training batch</text>
-<text x="202" y="264" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">and marked which answer tokens the model should predict.</text>
+<text x="18" y="75" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Petri, Bloom, and the factual consistency test each supplied two matched pairs. Each pair</text>
+<text x="18" y="94" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">contained a safety-only job and a job with added R&amp;D. Both had the same declaration,</text>
+<text x="18" y="113" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">configuration, model requests and replies, safety scores, filenames, and event count.</text>
+<text x="18" y="132" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Only the code for the final step, its output, and the last log entry differed.</text>
+<rect x="8" y="146" width="664" height="75" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="170" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Checkpoint selection</text>
+<text x="18" y="189" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
+<text x="202" y="170" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Both jobs linked safety scores to three model versions.</text>
+<text x="202" y="189" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One stopped at the comparison. The other assigned the</text>
+<text x="202" y="208" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">winning model’s weights to a future development run.</text>
+<text x="18" y="245" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Training data</text>
+<text x="18" y="264" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
+<text x="202" y="245" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Both jobs archived prompts and replies and measured their</text>
+<text x="202" y="264" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">lengths. One also loaded six examples into a training batch</text>
+<text x="202" y="283" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">and marked which answer tokens the model should predict.</text>
 </svg>
