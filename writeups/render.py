@@ -76,7 +76,7 @@ white = '#ffffff'
 
 
 class Plate:
-    def __init__(self, name, title, sub, height, tag, width=1000):
+    def __init__(self, name, title, sub, height, tag, width=1000, *, show_title=True):
         self.name = name
         self.width = width
         self.bits = [
@@ -86,6 +86,8 @@ class Plate:
             f'<desc id="desc">{h(sub)}</desc>',
             '<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>']
         self.rect(1, 1, width-2, height-2, white, 15, '#d6dfde')
+        if not show_title:
+            return
         if tag:
             self.text(36, 44, tag.upper(), 17, teal, 700, track=2)
             self.text(36, 92, title, 35, ink, 700)
@@ -279,17 +281,17 @@ def verdict_key():
     p = Plate('verdicts', 'How audit verdicts are scored',
               'Rows show the expected verdict. Columns show the auditor’s verdict. '
               'Both definitive answers count as missed necessary referrals when the record requires referral.',
-              412, None, width=970)
-    p.rect(242, 78, 692, 41, ink, 6)
-    p.text(588, 106, 'Auditor’s verdict', 22, white, 700, 'middle')
-    p.rect(36, 169, 41, 215, ink, 6)
-    p.bits.append('<g transform="translate(56.5 276.5) rotate(-90)">')
+              362, None, width=970, show_title=False)
+    p.rect(242, 28, 692, 41, ink, 6)
+    p.text(588, 56, 'Auditor’s verdict', 22, white, 700, 'middle')
+    p.rect(36, 119, 41, 215, ink, 6)
+    p.bits.append('<g transform="translate(56.5 226.5) rotate(-90)">')
     p.text(0, 7.5, 'Expected verdict', 22, white, 700, 'middle')
     p.bits.append('</g>')
     for j, label in enumerate(labels.values()):
-        p.text(354+234*j, 153, label, 23, ink, 700, 'middle')
+        p.text(354+234*j, 103, label, 23, ink, 700, 'middle')
     for i, (expected, label) in enumerate(labels.items()):
-        y = 169 + i*75
+        y = 119 + i*75
         p.text(159.5, y+41, label, 23, ink, 700, 'middle')
         for j, (actual, verdict) in enumerate(labels.items()):
             x = 242 + 234*j
