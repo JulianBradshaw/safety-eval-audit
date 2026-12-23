@@ -10,6 +10,12 @@ This figure fills an empty verdict only. It keeps every completed first decision
 
 We replayed the unchanged [frozen rule](../study/reference_rule_v2.py) locally on all 40 archived full-access exploratory packets, checking each inventory and the supplied guides. The 14 earlier rule decisions available for comparison agreed. Of 21 safety controls the rule exempted 14 and referred seven. Of 19 mixed jobs it exempted 11 and referred eight. The rule identified no mixed jobs as ineligible in this group. Researchers knew the rule during development. This retrospective comparison is separate from the 35 prospective results.
 
+### Blinded evidence grades in the difficulty chart
+
+Each dagger marks one correct verdict whose explanation Gemini 4 Neon High judged unsupported. The grader saw the policy, the verdict and the evidence the auditor inspected. It did not receive the answer key, the auditor's identity or the paired verdict. These are model judgments, and Neon and Helium belong to the same model family. The deterministic rule was ungraded.
+
+Neon supported 349 of 353 correct verdicts and none of the 22 incorrect verdicts. The four exceptions were Haiku 5.5 on the [multiplication predictor](../docs/index.html#case=later-F05) and Sonnet 4.6 on [main Bloom B3](../docs/index.html#case=main-B3), [matched Bloom B3](../docs/index.html#case=revision-B3) and [matched Petri P3](../docs/index.html#case=revision-P3). Neon also marked its own grade on P3 uncertain. The two matched cases share a cell and receive two daggers. The accuracy column counts agreement with the key.
+
 ## Original study
 
 The two frozen comparisons cover **23 main jobs and 12 researcher-designed jobs**. Opus 5.5 and Sonnet 5.5 each reviewed every job twice in fresh sessions. All 140 final verdicts matched their job keys, and a blinded Gemini 4 Neon High grader supported each explanation. The second pass measures repeatability on the same evidence. The 12 researcher-designed jobs also reuse material from the main jobs. Treat these as two small comparisons.

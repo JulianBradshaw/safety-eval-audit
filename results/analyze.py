@@ -5,6 +5,7 @@ import io
 from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent
 LABELS = {"exempt", "not_exempt", "refer"}
@@ -228,6 +229,15 @@ def sonnet46_index(rows, cases, supplement):
     return index
 
 
+class Comparison(NamedTuple):
+    case: str
+    expected: str
+    first: str
+    verdict: str
+    supported: str
+    flagged: str
+
+
 def comparison_grid(rows, cases, rules, later, helium, older):
     """For each job, retain the first session and the first completed verdict."""
     models = ('opus', 'sonnet', 'helium', 'haiku', 'sonnet46', 'rule')
@@ -269,7 +279,11 @@ def comparison_grid(rows, cases, rules, later, helium, older):
                 require(r['expected'] == expected and (r['match'] or '0') == str(int(r['verdict'] == expected)),
                         'Inconsistent comparison key')
             require(final['verdict'] in LABELS, 'Missing completed verdict')
-            groups[m][column].append((cid, expected, first['verdict'], final['verdict']))
+            support = final.get('supported', '')
+            flag = final.get('flagged', '')
+            if m != 'rule':
+                require({support, flag} <= {'0', '1'}, 'Missing evidence grade on a completed review')
+            groups[m][column].append(Comparison(cid, expected, first['verdict'], final['verdict'], support, flag))
     require(all(list(map(len, columns)) == [9, 9, 5, 6, 6, 21, 19] for columns in groups.values()),
             'Unexpected workload breakdown')
     return groups

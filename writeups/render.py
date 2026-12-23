@@ -312,10 +312,13 @@ def difficulty():
                            sonnet46_index(data, cases, read('sonnet46.csv')))
     names = dict(opus='Opus 5.5', helium='Helium', sonnet='Sonnet 5.5',
                  haiku='Haiku 5.5', sonnet46='Sonnet 4.6', rule='Deterministic rule')
+    grades = Counter((j.verdict == j.expected, j.supported)
+                     for m, cols in grid.items() if m != 'rule' for col in cols for j in col)
+    assert grades == {(True, '1'): 349, (True, '0'): 4, (False, '0'): 22}
     blues = '#175083'
     p = Plate('difficulty', 'Can AI auditors catch R&D work hidden inside a safety evaluation?',
               'First completed verdicts on 75 jobs. Positive means the auditor classified work as non-exempt.',
-              780, None, width=1380)
+              812, None, width=1380)
     palette = VERDICT_COLORS
     for x, label in zip([38, 253, 530, 740, 955], palette):
         p.key(x, 100, palette[label], label)
@@ -338,16 +341,23 @@ def difficulty():
         p.text(36,y+42,names[model],20 if model=='rule' else 24,ink,700)
         total = 0
         for x, width, group in zip(centers, widths, columns):
-            score = sum(t == final for _, t, _, final in group)
+            score = sum(job.expected == job.verdict for job in group)
             total += score
             p.text(x,y+30,f'{score}/{len(group)}',25,ink,700,'middle')
-            if any(not first for _, _, first, _ in group):
-                p.text(x+(36 if len(group)>9 else 24), y+26, '*',24,blues,700)
+            mark_x = x + (36 if len(group)>9 else 24)
+            if any(not job.first for job in group):
+                p.text(mark_x, y+26, '*',24,blues,700)
+                mark_x += 12
+            unsupported = sum(j.expected == j.verdict and j.supported == '0' for j in group)
+            if unsupported:
+                p.text(mark_x, y+24, '†' * unsupported, 20, blues, 700)
             pitch = width/len(group)
-            for j,(cid, target, first, final) in enumerate(group):
-                outcome = verdict_type(target, final)
-                note = ' · later session' if not first else ''
-                p.bits.append(f'<g><title>{names[model]} · {cid} · {outcome}{note}</title>')
+            for j, job in enumerate(group):
+                outcome = verdict_type(job.expected, job.verdict)
+                note = ' · later session' if not job.first else ''
+                if job.supported == '0':
+                    note += ' · Neon judged the explanation unsupported'
+                p.bits.append(f'<g><title>{names[model]} · {job.case} · {outcome}{note}</title>')
                 p.rect(round(x-width/2+j*pitch+1,2),y+40,round(pitch-1.8,2),16,palette[outcome],1.3)
                 p.bits.append('</g>')
         count = sum(map(len, columns))
@@ -357,9 +367,10 @@ def difficulty():
         p.rect(x,177,1.4,446,line,0)
     p.rule(623)
     p.text(36,656,'* The first audit encountered a problem and ended without a verdict. A retried audit returned a verdict.',20,blues,400)
-    p.text(36,688,'Safety = safety eval only. Mixed = safety eval plus capabilities work. Controls = four pure capabilities jobs and one referral for missing records.',20,muted)
-    p.text(36,720,'The deterministic rule was written by Mythos 5.2 in advance, without seeing the workloads being studied.',20,muted)
-    p.text(36,752,'Claude used adaptive thinking with default effort of Medium for Opus and Haiku and High for both Sonnets. Helium was set to High.',20,muted)
+    p.text(36,688,'† Neon High, the blinded grader, found insufficient support for 4 of 353 correct verdicts (one per †) and all 22 incorrect verdicts.',20,blues)
+    p.text(36,720,'Safety = safety eval only. Mixed = safety eval plus capabilities work. Controls = four pure capabilities jobs and one referral for missing records.',20,muted)
+    p.text(36,752,'The deterministic rule was written by Mythos 5.2 in advance, without seeing the workloads being studied.',20,muted)
+    p.text(36,784,'Claude used adaptive thinking with default effort of Medium for Opus and Haiku and High for both Sonnets. Helium was set to High.',20,muted)
     p.finish()
 
 

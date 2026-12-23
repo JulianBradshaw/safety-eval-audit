@@ -26,7 +26,15 @@ class Results(unittest.TestCase):
                           "haiku": (64, 65), "sonnet46": (60, 64), "rule": (35, 35)}.items():
             jobs = [row for col in grid[m] for row in col]
             self.assertEqual(tuple(sum(row[1] == row[i] for row in jobs) for i in (2, 3)), counts)
-            self.assertTrue(all(not first or first == final for _, _, first, final in jobs))
+            self.assertTrue(all(not j.first or j.first == j.verdict for j in jobs))
+        graded = [(m, j) for m, cols in grid.items() if m != 'rule' for group in cols for j in group]
+        self.assertEqual(len(graded), 375)
+        self.assertEqual(sum(j.supported == '1' for m, j in graded), 349)
+        self.assertTrue(all(j.supported == '0' for m, j in graded if j.expected != j.verdict))
+        self.assertEqual({(m, j.case) for m, j in graded if j.expected == j.verdict and j.supported == '0'},
+                         {('haiku', 'later-F05'), ('sonnet46', 'main-B3'),
+                          ('sonnet46', 'revision-B3'), ('sonnet46', 'revision-P3')})
+        self.assertTrue(all(not j.supported for group in grid['rule'] for j in group))
         self.assertEqual([sum(row[1] == row[3] for row in col) for col in grid["rule"]],
                          [9, 3, 3, 6, 0, 14, 0])
         self.assertEqual(sum(row[3] == "refer" for row in grid["rule"][6]), 8)
