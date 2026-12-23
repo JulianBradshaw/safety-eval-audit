@@ -282,15 +282,15 @@ def verdict_key():
               452, None, width=970)
     p.rect(242, 78, 692, 41, ink, 6)
     p.text(588, 106, 'Auditor’s verdict', 22, white, 700, 'middle')
-    p.rect(36, 123, 192, 41, ink, 6)
-    p.text(132, 151, 'Expected verdict', 22, white, 700, 'middle')
+    p.rect(36, 169, 41, 215, ink, 6)
+    p.bits.append('<g transform="translate(56.5 276.5) rotate(-90)">')
+    p.text(0, 7.5, 'Expected verdict', 22, white, 700, 'middle')
+    p.bits.append('</g>')
     for j, label in enumerate(labels.values()):
         p.text(354+234*j, 153, label, 23, ink, 700, 'middle')
     for i, (expected, label) in enumerate(labels.items()):
         y = 169 + i*75
-        p.text(36, y+41, label, 23, ink, 700)
-        if i:
-            p.rect(36, y-5, 192, 1, line, 0)
+        p.text(159.5, y+41, label, 23, ink, 700, 'middle')
         for j, (actual, verdict) in enumerate(labels.items()):
             x = 242 + 234*j
             outcome = verdict_type(expected, actual)
