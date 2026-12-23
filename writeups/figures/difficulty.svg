@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1380" height="780" viewBox="0 0 1380 780" role="img" aria-labelledby="title desc">
-<title id="title">Can auditors spot development in safety evaluations?</title>
+<title id="title">Can AI auditors catch R&amp;D work hidden inside a safety evaluation?</title>
 <desc id="desc">First completed verdicts on 75 jobs. Positive means the auditor classified work as non-exempt.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect x="1" y="1" width="1378" height="778" rx="15" fill="#ffffff" stroke="#d6dfde"/>
-<text x="36" y="55" fill="#132f3b" font-size="35" font-weight="700" letter-spacing="0" text-anchor="start">Can auditors spot development in safety evaluations?</text>
+<text x="36" y="55" fill="#132f3b" font-size="35" font-weight="700" letter-spacing="0" text-anchor="start">Can AI auditors catch R&amp;D work hidden inside a safety evaluation?</text>
 <rect x="38" y="85" width="16" height="16" rx="3" fill="#066a62" stroke="none"/>
 <text x="63" y="100" fill="#415e69" font-size="19" font-weight="400" letter-spacing="0" text-anchor="start">Correct verdict</text>
 <rect x="253" y="85" width="16" height="16" rx="3" fill="#8755a2" stroke="none"/>

@@ -266,7 +266,7 @@ def difficulty():
     names = dict(opus='Opus 5.5', sonnet='Sonnet 5.5', helium='Helium',
                  haiku='Haiku 5.5', sonnet46='Sonnet 4.6', rule='Deterministic rule')
     blues = '#175083'
-    p = Plate('difficulty', 'Can auditors spot development in safety evaluations?',
+    p = Plate('difficulty', 'Can AI auditors catch R&D work hidden inside a safety evaluation?',
               'First completed verdicts on 75 jobs. Positive means the auditor classified work as non-exempt.',
               780, None, width=1380)
     palette = {'Correct verdict': teal, 'Unnecessary referral': '#8755a2',
