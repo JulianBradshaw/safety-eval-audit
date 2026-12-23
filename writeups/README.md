@@ -11,12 +11,12 @@ Open either HTML file locally to read or print it. Click a chart to open the ori
 
 ## Rebuild the charts and HTML
 
-Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates nine SVGs, the challenge supplement, its CSV and three local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
+Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates ten SVGs, the challenge supplement, its CSV and three local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
 
 | Figure | Rows behind the figure |
 |---|---|
 | [How audit verdicts are scored](figures/verdicts.svg) | All nine possible combinations of expected and actual verdicts, using the colors from the difficulty chart. |
-| [Easy, Medium and Hard](figures/difficulty.svg) | First completed verdict on each of the 75 jobs, plus the [deterministic rule on the exploratory jobs](../results/baseline_exploratory.csv). See [counting rules](../results/README.md#first-completed-verdicts). |
+| [Easy, Medium and Hard](figures/difficulty.svg) · [680 px article version](figures/difficulty-post.svg) | First completed verdict on each of the 75 jobs, plus the [deterministic rule on the exploratory jobs](../results/baseline_exploratory.csv). See [counting rules](../results/README.md#first-completed-verdicts). |
 | [All five auditors](figures/auditors.svg) | First full-access sessions for 75 jobs in [demo order](../results/demo_cases.csv), using the original Haiku run, [Sonnet 4.6 first attempts](../results/sonnet46.csv) and [Helium first attempts](../results/helium.csv). The practice case is excluded. |
 | [Frozen comparisons](figures/frozen.svg) | First sessions from `frozen` and `revisions` plus one deterministic decision per job from [baseline.csv](../results/baseline.csv) |
 | [Shortcut check](figures/shortcuts.svg) | Equal-value groups for seven features in [cue_groups.csv](../results/cue_groups.csv) |

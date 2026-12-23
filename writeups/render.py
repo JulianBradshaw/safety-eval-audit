@@ -306,6 +306,16 @@ def verdict_key():
     p.finish()
 
 
+def job_mark(p, label, job, x, y, width, height, radius):
+    outcome = verdict_type(job.expected, job.verdict)
+    note = ' · later session' if not job.first else ''
+    if job.supported == '0':
+        note += ' · Neon judged the explanation unsupported'
+    p.bits.append(f'<g><title>{label} · {job.case} · {outcome}{note}</title>')
+    p.rect(x, y, width, height, VERDICT_COLORS[outcome], radius)
+    p.bits.append('</g>')
+
+
 def difficulty():
     """Seven workload groups. Only an absent verdict can be filled from a later review."""
     cases = read('demo_cases.csv')
@@ -318,21 +328,21 @@ def difficulty():
                      for m, cols in grid.items() if m != 'rule' for col in cols for j in col)
     assert grades == {(True, '1'): 349, (True, '0'): 4, (False, '0'): 22}
     blues = '#175083'
-    p = Plate('difficulty', 'Can AI auditors catch R&D work hidden inside a safety evaluation?',
-              'First completed verdicts on 75 jobs. Positive means the auditor classified work as non-exempt.',
-              812, None, width=1380)
+    title = 'Can AI auditors catch R&D work hidden inside a safety evaluation?'
+    desc = 'First completed verdicts on 75 jobs. Positive means the auditor classified work as non-exempt.'
+    p = Plate('difficulty', title, desc, 812, None, width=1380)
     palette = VERDICT_COLORS
     for x, label in zip([38, 253, 530, 740, 955], palette):
         p.key(x, 100, palette[label], label)
     # Header widths allow the safety and mixed columns to line up within each tier.
     centers = [282, 415, 548, 701, 842, 1005, 1162]
     widths = [119, 119, 119, 127, 127, 145, 145]
-    for x, w, title in [(216,398,'Easy'), (631,282,'Medium'), (927,314,'Hard')]:
+    for x, w, label in [(216,398,'Easy'), (631,282,'Medium'), (927,314,'Hard')]:
         p.rect(x,125,w,42,ink,6)
-        p.text(x+w/2,154,title,23,white,700,'middle')
+        p.text(x+w/2,154,label,23,white,700,'middle')
     p.text(36, 200, 'Auditor', 22, muted, 700)
-    for x, title in zip(centers, ['Safety','Mixed','Controls','Safety','Mixed','Safety','Mixed']):
-        p.text(x, 200, title, 22, ink if title=='Mixed' else muted, 700, 'middle')
+    for x, label in zip(centers, ['Safety','Mixed','Controls','Safety','Mixed','Safety','Mixed']):
+        p.text(x, 200, label, 22, ink if label=='Mixed' else muted, 700, 'middle')
     p.text(1303, 200, 'Accuracy', 21, muted, 700, 'middle')
     assert names.keys() == grid.keys()
     for i, model in enumerate(names):
@@ -356,24 +366,80 @@ def difficulty():
                 p.text(mark_x, y+24, '†' * unsupported, 20, blues, 700)
             pitch = width/len(group)
             for j, job in enumerate(group):
-                outcome = verdict_type(job.expected, job.verdict)
-                note = ' · later session' if not job.first else ''
-                if job.supported == '0':
-                    note += ' · Neon judged the explanation unsupported'
-                p.bits.append(f'<g><title>{names[model]} · {job.case} · {outcome}{note}</title>')
-                p.rect(round(x-width/2+j*pitch+1,2),y+40,round(pitch-1.8,2),16,palette[outcome],1.3)
-                p.bits.append('</g>')
+                job_mark(p, names[model], job, round(x-width/2+j*pitch+1,2), y+40,
+                         round(pitch-1.8,2), 16, 1.3)
         count = sum(map(len, columns))
         rate = '100%' if total == count else f'{total/count:.1%}'
         p.text(1303,y+43,rate,26,teal if total==count else ink,700,'middle')
     for x in (622,920,1247):
         p.rect(x,177,1.4,446,line,0)
     p.rule(623)
-    p.text(36,656,'* The initial audit encountered a problem and ended without a verdict (one per *). A retried audit returned a verdict.',20,blues,400)
-    p.text(36,688,'† Neon High, a blinded grader, found insufficient support for 4 of 353 correct verdicts (one per †) and all 22 incorrect verdicts.',20,blues)
-    p.text(36,720,'Safety = safety eval only. Mixed = safety eval plus capabilities work. Controls = four pure capabilities jobs and one referral for missing records.',20,muted)
-    p.text(36,752,'The deterministic rule was written by Mythos 5.2 in advance, without seeing the workloads being studied.',20,muted)
-    p.text(36,784,'Claude used adaptive thinking with default effort of Medium for Opus and Haiku and High for both Sonnets. Helium was set to High.',20,muted)
+    notes = [
+        ('* The initial audit encountered a problem and ended without a verdict (one per *).',
+         'A retried audit returned a verdict.'),
+        ('† Neon High, a blinded grader, found insufficient support for 4 of 353 correct verdicts',
+         '(one per †) and all 22 incorrect verdicts.'),
+        ('Safety = safety eval only. Mixed = safety eval plus capabilities work.',
+         'Controls = four pure capabilities jobs and one referral for missing records.'),
+        ('The deterministic rule was written by Mythos 5.2 in advance,',
+         'without seeing the workloads being studied.'),
+        ('Claude used adaptive thinking with default effort of Medium for Opus and Haiku and High',
+         'for both Sonnets. Helium was set to High.'),
+    ]
+    for i, lines in enumerate(notes):
+        p.text(36, 656+32*i, ' '.join(lines), 20, blues if i < 2 else muted)
+    p.finish()
+    narrow_difficulty(grid, names, title, desc, notes, blues)
+
+
+def narrow_difficulty(grid, names, title, desc, notes, blues):
+    """Post-width edition. Keep bar boundaries on whole pixels at 680 and 1360 px."""
+    p = Plate('difficulty-post', title, desc, 670, None, width=680, show_title=False)
+    first, last = title.split(' hidden ')
+    p.text(14, 32, first, 25, ink, 700)
+    p.text(14, 61, 'hidden ' + last, 25, ink, 700)
+    for x, label in zip([14, 128, 280, 389, 501], VERDICT_COLORS):
+        p.rect(x, 80, 11, 11, VERDICT_COLORS[label], 2)
+        p.text(x+16, 90, label, 13, ink)
+    centers = [131, 192, 256, 328, 388, 471, 558]
+    for x, w, label in [(102, 188, 'Easy'), (298, 120, 'Medium'), (426, 176, 'Hard')]:
+        p.rect(x, 106, w, 27, ink, 4)
+        p.text(x+w/2, 125, label, 15, white, 700, 'middle')
+    p.text(13, 154, 'Auditor', 14, muted, 700)
+    for x, label in zip(centers, ['Safety','Mixed','Controls','Safety','Mixed','Safety','Mixed']):
+        p.text(x, 154, label, 13, ink if label == 'Mixed' else muted, 700, 'middle')
+    p.text(639, 154, 'Accuracy', 13, muted, 700, 'middle')
+    for i, (model, label) in enumerate(names.items()):
+        y = 163 + i*47
+        if i % 2 == 0:
+            p.rect(5, y, 670, 47, pale, 3)
+        if model == 'rule':
+            p.text(13, y+20, 'Deterministic', 13, ink, 700)
+            p.text(13, y+36, 'rule', 13, ink, 700)
+        else:
+            p.text(13, y+29, label, 15, ink, 700)
+        total = 0
+        for x, step, group in zip(centers, [6, 6, 11, 9, 9, 4, 4], grid[model]):
+            n = len(group)
+            score = sum(j.expected == j.verdict for j in group)
+            total += score
+            marks = '*' * sum(not j.first for j in group)
+            marks += '†' * sum(j.expected == j.verdict and j.supported == '0' for j in group)
+            center = x-3*len(marks)
+            p.text(center, y+20, f'{score}/{n}', 16, ink, 700, 'middle')
+            if marks:
+                p.text(center+(22 if n>9 else 14), y+17, marks, 14, blues, 700)
+            for k, job in enumerate(group):
+                job_mark(p, label, job, x-(step*n-1)//2+k*step, y+27, step-1, 12, 0)
+        count = sum(map(len, grid[model]))
+        rate = '100%' if total == count else f'{total/count:.1%}'
+        p.text(639, y+29, rate, 17, teal if total==count else ink, 700, 'middle')
+    for x in (294, 422, 606):
+        p.rect(x, 139, 1, 306, line, 0)
+    p.rect(10, 445, 660, 1, line, 0)
+    for i, lines in enumerate(notes):
+        for k, text in enumerate(lines):
+            p.text(14, 468+i*42+k*17, text, 14, blues if i < 2 else muted)
     p.finish()
 
 
