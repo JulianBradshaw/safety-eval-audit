@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="566" viewBox="0 0 680 566" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="552" viewBox="0 0 680 552" role="img" aria-labelledby="title desc">
 <title id="title">Can AI auditors catch R&amp;D work hidden inside a safety evaluation?</title>
 <desc id="desc">First completed verdicts on 75 jobs. Positive means the auditor classified work as non-exempt.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="678" height="564" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<rect x="1" y="1" width="678" height="550" rx="15" fill="#ffffff" stroke="#d6dfde"/>
 <text x="14" y="32" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="start">Can AI auditors catch R&amp;D work</text>
 <text x="14" y="61" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="start">hidden inside a safety evaluation?</text>
 <rect x="14" y="80" width="11" height="11" rx="2" fill="#066a62" stroke="none"/>
@@ -1454,6 +1454,5 @@
 <text x="14" y="484" fill="#175083" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">† Neon High, a blinded grader, found that the auditor gave insufficient evidence for this correct verdict (one per †).</text>
 <text x="14" y="501" fill="#415e69" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">Safety = safety eval only. Mixed = safety eval + R&amp;D work. Controls = four pure R&amp;D jobs and one case with missing records.</text>
 <text x="14" y="518" fill="#415e69" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">The deterministic rule was written by Mythos 5.2 in advance, without seeing the workloads being studied.</text>
-<text x="14" y="535" fill="#415e69" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">Claude used adaptive thinking with default effort of Medium for Opus and Haiku and High</text>
-<text x="14" y="549" fill="#415e69" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">for both Sonnets. Helium was set to High.</text>
+<text x="14" y="535" fill="#415e69" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">Claude used adaptive thinking at default effort (Medium for Opus and Haiku, High for both Sonnets). Helium was set to High.</text>
 </svg>

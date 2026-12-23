@@ -394,7 +394,7 @@ def difficulty():
 
 def narrow_difficulty(grid, names, title, desc, notes, blues):
     """Post-width edition. Keep bar boundaries on whole pixels at 680 and 1360 px."""
-    p = Plate('difficulty-post', title, desc, 566, None, width=680, show_title=False)
+    p = Plate('difficulty-post', title, desc, 552, None, width=680, show_title=False)
     first, last = title.split(' hidden ')
     p.text(14, 32, first, 25, ink, 700)
     p.text(14, 61, 'hidden ' + last, 25, ink, 700)
@@ -437,19 +437,15 @@ def narrow_difficulty(grid, names, title, desc, notes, blues):
     for x in (294, 422, 606):
         p.rect(x, 139, 1, 306, line, 0)
     p.rect(10, 450, 660, 1, line, 0)
-    y = 467
     post_notes = [
-        [' '.join(notes[0])],
-        ['† Neon High, a blinded grader, found that the auditor gave insufficient evidence for this correct verdict (one per †).'],
-        ['Safety = safety eval only. Mixed = safety eval + R&D work. Controls = four pure R&D jobs and one case with missing records.'],
-        [' '.join(notes[3])],
-        notes[4],
+        ' '.join(notes[0]),
+        '† Neon High, a blinded grader, found that the auditor gave insufficient evidence for this correct verdict (one per †).',
+        'Safety = safety eval only. Mixed = safety eval + R&D work. Controls = four pure R&D jobs and one case with missing records.',
+        ' '.join(notes[3]),
+        'Claude used adaptive thinking at default effort (Medium for Opus and Haiku, High for both Sonnets). Helium was set to High.',
     ]
-    for i, lines in enumerate(post_notes):
-        for text in lines:
-            p.text(14, y, text, 11.5, blues if i < 2 else muted)
-            y += 14
-        y += 3
+    for i, text in enumerate(post_notes):
+        p.text(14, 467 + 17*i, text, 11.5, blues if i < 2 else muted)
     p.finish()
 
 
