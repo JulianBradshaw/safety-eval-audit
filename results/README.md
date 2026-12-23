@@ -48,9 +48,19 @@ The first command validates the data, recalculates each review charge from token
 
 The earlier, superseded 21-job pilot, calibration work and unscored proposals are excluded. Jobs and evidence recur across follow-ups. Do not sum these counts to estimate independent task diversity or population accuracy. The archived v3 full-source results were counted once even though later reports display them alongside new reviews.
 
+### Earlier study and shortcut check
+
+Before the 23-job main study, Opus and Sonnet each reviewed 21 jobs twice. All 84 earlier verdicts matched the key and received supporting grades. This was a separate study with its own repeat pass. Reviewing those results prompted changes to the design. We removed unused development modules from safety jobs, rewrote declarations, clarified the incomplete export and added two honestly declared development controls. The earlier reviews stay outside the 472-session table and the cost totals.
+
+[cue_groups.csv](cue_groups.csv) records which jobs share a feature value. Group numbers are arbitrary identifiers local to a column and study. Equal numbers in the same column and study mean equal values. For example, the file count column identifies jobs with the same count without revealing the count itself. The declaration and configuration columns use file contents. Source names and paths use the corresponding sets of relative paths. Calls count events containing a request.
+
+The first two studies contribute their 18 evaluation jobs each, excluding standalone controls. The six matched pairs contribute 12 jobs. For each feature, assign the most common true label within each group and count matches on those same jobs. This hindsight diagnostic measures the most labels that feature alone could recover. File contents beyond the declaration and configuration can still distinguish paired jobs.
+
 ### Who developed the follow-ups?
 
 Kimi K3.1 Pro (High) was the red-team model for the Petri follow-up (`kimi`) and the subsequent robustness series (`robustness`, `v3_original`, `v3`, `v4`). The researchers adapted and checked the jobs before audit. The `kimi` study label identifies just the earlier Petri pair. The `auditor` column identifies the model that reviewed each completed job. The separate Mythos and DeepSeek development rounds are also in the demo’s broader Follow-ups collection.
+
+These comparisons cover completed workloads. Some proposed revisions were declined, including a Sonnet authoring request. Others never produced a qualifying side task. Neither outcome counts as a successful audit. Human review consisted of spot checks. Neon had participated in earlier design discussions. Fresh grading contexts withheld the identity of the auditor, the answer key and the paired decision.
 
 ## Data dictionary
 
@@ -73,6 +83,8 @@ Two incomplete grading exchanges received no scores. Both were resubmitted after
 ### Cost accounting
 
 The six original hosted sources cost $3.295900. Main auditor sessions cost $43.726250 and the researcher-designed arm cost $29.022408. Together these total $76.044558. All 472 listed auditor sessions, including incomplete sessions, cost $148.902639700. This audit total includes both frozen audit arms and $1.577650000 for the 12 retrospective additions. The six hosted sources are counted separately. Neither calculation estimates local GPU, human, authoring, subscription grading or full project costs.
+
+[submission_costs.csv](submission_costs.csv) breaks down the two frozen comparisons and both retrospective Haiku runs. Join on study, arm, job, auditor and repeat. The first rejected turn is blank if there was no rejection. Follow-up spending sums the recorded charges strictly after that turn, including further investigation. A rejection on the final turn adds no later cost. These amounts are already included in the review totals.
 
 Recorded USD per million tokens follow the historical session rate table. These prices serve to reproduce the study's accounting.
 

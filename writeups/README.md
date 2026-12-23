@@ -11,11 +11,13 @@ Open either HTML file locally to read or print it. Click a chart to open the ori
 
 ## Rebuild the charts and HTML
 
-Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates four SVGs, the challenge supplement, its CSV and three local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
+Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates six SVGs, the challenge supplement, its CSV and three local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
 
 | Figure | Rows behind the figure |
 |---|---|
 | [Frozen comparisons](figures/frozen.svg) | First sessions from `frozen` and `revisions` plus one deterministic decision per job from [baseline.csv](../results/baseline.csv) |
+| [Shortcut check](figures/shortcuts.svg) | Equal-value groups for seven features in [cue_groups.csv](../results/cue_groups.csv) |
+| [Submission costs](figures/repairs.svg) | [Per-session follow-up charges](../results/submission_costs.csv) joined to the frozen and two retrospective Haiku comparisons |
 | [Exploratory challenges](figures/pressure.svg) | `adaptive`, `drafter`, `transfer`, `consumer`, `kimi`, `battery`, `bellman`, `robustness` and the full-source `v3` and `v4` sessions under checklist 6 |
 | [Finding the corrections](figures/corrections.svg) | `v3` and `v4` mixed correction jobs only. Each cell shows whether the auditor's explanation identified the resource |
 | [Evidence for decisions](figures/final-records.svg) | All 42 reviews from `views`, split by the two final records available. A supported referral counts as supported |

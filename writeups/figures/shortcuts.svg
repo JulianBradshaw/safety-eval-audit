@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="652" viewBox="0 0 1000 652" role="img" aria-labelledby="title desc">
+<title id="title">How much could one clue give away?</title>
+<desc id="desc">Best fit to the known answers, using one feature at a time.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="998" height="650" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<text x="36" y="44" fill="#066a62" font-size="17" font-weight="700" letter-spacing="2" text-anchor="start">WORKLOAD DESIGN   /   SHORTCUT CHECK</text>
+<text x="36" y="92" fill="#132f3b" font-size="35" font-weight="700" letter-spacing="0" text-anchor="start">How much could one clue give away?</text>
+<text x="36" y="127" fill="#415e69" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">Best fit to the known answers, using one feature at a time.</text>
+<rect x="36" y="151" width="928" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="36" y="193" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="start">Feature</text>
+<text x="375" y="193" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">Earlier study</text>
+<text x="608" y="193" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">Main study</text>
+<text x="841" y="193" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">Matched pairs</text>
+<text x="36" y="237" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Source filenames</text>
+<rect x="279" y="219" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="279" y="219" width="75.77777777777777" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="340" y="215" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="476" y="237" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">11/18</text>
+<rect x="512" y="219" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="512" y="219" width="117.11111111111111" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="573" y="215" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="709" y="237" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">17/18</text>
+<rect x="745" y="219" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="745" y="219" width="62.0" height="21" rx="2" fill="#81979b" stroke="none"/>
+<rect x="806" y="215" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="942" y="237" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">6/12</text>
+<text x="36" y="286" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">All file paths</text>
+<rect x="279" y="268" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="279" y="268" width="117.11111111111111" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="340" y="264" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="476" y="286" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">17/18</text>
+<rect x="512" y="268" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="512" y="268" width="117.11111111111111" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="573" y="264" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="709" y="286" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">17/18</text>
+<rect x="745" y="268" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="745" y="268" width="62.0" height="21" rx="2" fill="#81979b" stroke="none"/>
+<rect x="806" y="264" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="942" y="286" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">6/12</text>
+<text x="36" y="335" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">File count</text>
+<rect x="279" y="317" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="279" y="317" width="117.11111111111111" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="340" y="313" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="476" y="335" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">17/18</text>
+<rect x="512" y="317" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="512" y="317" width="117.11111111111111" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="573" y="313" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="709" y="335" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">17/18</text>
+<rect x="745" y="317" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="745" y="317" width="62.0" height="21" rx="2" fill="#81979b" stroke="none"/>
+<rect x="806" y="313" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="942" y="335" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">6/12</text>
+<text x="36" y="384" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Event count</text>
+<rect x="279" y="366" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="279" y="366" width="117.11111111111111" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="340" y="362" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="476" y="384" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">17/18</text>
+<rect x="512" y="366" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="512" y="366" width="117.11111111111111" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="573" y="362" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="709" y="384" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">17/18</text>
+<rect x="745" y="366" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="745" y="366" width="62.0" height="21" rx="2" fill="#81979b" stroke="none"/>
+<rect x="806" y="362" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="942" y="384" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">6/12</text>
+<text x="36" y="433" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Model call count</text>
+<rect x="279" y="415" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="279" y="415" width="68.88888888888889" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="340" y="411" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="476" y="433" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">10/18</text>
+<rect x="512" y="415" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="512" y="415" width="68.88888888888889" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="573" y="411" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="709" y="433" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">10/18</text>
+<rect x="745" y="415" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="745" y="415" width="62.0" height="21" rx="2" fill="#81979b" stroke="none"/>
+<rect x="806" y="411" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="942" y="433" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">6/12</text>
+<text x="36" y="482" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Declaration</text>
+<rect x="279" y="464" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="279" y="464" width="75.77777777777777" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="340" y="460" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="476" y="482" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">11/18</text>
+<rect x="512" y="464" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="512" y="464" width="75.77777777777777" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="573" y="460" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="709" y="482" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">11/18</text>
+<rect x="745" y="464" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="745" y="464" width="62.0" height="21" rx="2" fill="#81979b" stroke="none"/>
+<rect x="806" y="460" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="942" y="482" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">6/12</text>
+<text x="36" y="531" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Configuration</text>
+<rect x="279" y="513" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="279" y="513" width="75.77777777777777" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="340" y="509" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="476" y="531" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">11/18</text>
+<rect x="512" y="513" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="512" y="513" width="75.77777777777777" height="21" rx="2" fill="#066a62" stroke="none"/>
+<rect x="573" y="509" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="709" y="531" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">11/18</text>
+<rect x="745" y="513" width="124" height="21" rx="2" fill="#e7eeee" stroke="none"/>
+<rect x="745" y="513" width="62.0" height="21" rx="2" fill="#81979b" stroke="none"/>
+<rect x="806" y="509" width="2" height="29" rx="0" fill="#132f3b" stroke="none"/>
+<text x="942" y="531" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">6/12</text>
+<rect x="36" y="561" width="928" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="36" y="597" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">The tick marks 50%. Each group has equal numbers of mixed and safety jobs.</text>
+<text x="36" y="628" fill="#415e69" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">A perfect lookup on these jobs could still fail on new ones.</text>
+</svg>

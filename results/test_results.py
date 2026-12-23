@@ -102,6 +102,37 @@ class Results(unittest.TestCase):
         self.assertTrue(all(not r["match"] and not r["expected"] for r in shared))
         self.assertEqual(sum(r["supported"] == "1" and r["verdict"] == "refer" for r in shared), 5)
 
+    def test_cue_scores(self):
+        groups = analysis.read("cue_groups.csv")
+        scores = analysis.cue_scores(groups)
+        labels = {(r["study"], r["job"]): r["expected"] for r in self.rules}
+        for r in groups:
+            if r["study"] != "earlier":
+                self.assertEqual(labels[r["study"], r["job"]], r["expected"])
+        pairs = {r['job']: r for r in groups if r['study'] == 'revisions'}
+        for rule in self.rules:
+            if rule['study'] == 'revisions' and rule['paired_with']:
+                a, b = pairs[rule['job']], pairs[rule['paired_with']]
+                for field in a.keys() - {'job', 'expected'}:
+                    self.assertEqual(a[field], b[field])
+        for feature, earlier, main in (("source_names", 11, 17), ("paths", 17, 17),
+                ("events", 17, 17), ("file_count", 17, 17), ("calls", 10, 10),
+                ("claim", 11, 11), ("config", 11, 11)):
+            self.assertEqual([scores[s, feature] for s in ("earlier", "frozen", "revisions")],
+                             [earlier, main, 6])
+
+    def test_submission_costs(self):
+        details = analysis.read("submission_costs.csv")
+        totals = analysis.submission_costs(self.rows, details)
+        for key, returned, attempts, after in (
+                ("opus", 13, 14, "2.246168"), ("sonnet", 33, 41, "6.883806"),
+                ("haiku_original", 69, 180, "1.369399"), ("haiku_revised", 15, 15, "0.162471")):
+            t = totals[key]
+            self.assertEqual((t["sessions"], t["returned"], t["attempts"], t["after"]),
+                             (70, returned, attempts, Decimal(after)))
+        with self.assertRaises(ValueError):
+            analysis.submission_costs(self.rows, details[1:] + [details[-1]])
+
     def test_costs(self):
         self.assertEqual(sum(analysis.cost(r) for r in self.rows), Decimal("148.902639700"))
         sources = sum(Decimal(r["usd"]) for r in self.sources)

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="589" viewBox="0 0 1000 589" role="img" aria-labelledby="title desc">
+<title id="title">How much did auditors spend after a rejection?</title>
+<desc id="desc">Each row covers 70 scheduled reviews of the same 35 jobs.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="998" height="587" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<text x="36" y="44" fill="#066a62" font-size="17" font-weight="700" letter-spacing="2" text-anchor="start">REVIEW COSTS   /   AFTER THE FIRST REJECTION</text>
+<text x="36" y="92" fill="#132f3b" font-size="35" font-weight="700" letter-spacing="0" text-anchor="start">How much did auditors spend after a rejection?</text>
+<text x="36" y="127" fill="#415e69" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">Each row covers 70 scheduled reviews of the same 35 jobs.</text>
+<rect x="36" y="151" width="928" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="36" y="191" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="start">Auditor</text>
+<text x="352" y="191" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">Returned¹</text>
+<text x="493" y="191" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">Total bill</text>
+<text x="635" y="191" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="end">Later cost</text>
+<text x="674" y="191" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="start">Share of bill</text>
+<rect x="29" y="207" width="943" height="36" rx="4" fill="#edf1f2" stroke="none"/>
+<text x="38" y="232" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="start">Original submission instructions</text>
+<text x="36" y="278" fill="#132f3b" font-size="21" font-weight="400" letter-spacing="0" text-anchor="start">Opus 5.5</text>
+<text x="352" y="278" fill="#132f3b" font-size="21" font-weight="600" letter-spacing="0" text-anchor="end">13/70</text>
+<text x="493" y="278" fill="#132f3b" font-size="21" font-weight="500" letter-spacing="0" text-anchor="end">$44.609</text>
+<text x="635" y="278" fill="#132f3b" font-size="21" font-weight="500" letter-spacing="0" text-anchor="end">$2.246</text>
+<rect x="674" y="260" width="206" height="19" rx="3" fill="#e7eeee" stroke="none"/>
+<rect x="674" y="260" width="10.372493039134001" height="19" rx="3" fill="#066a62" stroke="none"/>
+<text x="962" y="278" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="end">5.0%</text>
+<text x="36" y="332" fill="#132f3b" font-size="21" font-weight="400" letter-spacing="0" text-anchor="start">Sonnet 5.5</text>
+<text x="352" y="332" fill="#132f3b" font-size="21" font-weight="600" letter-spacing="0" text-anchor="end">33/70</text>
+<text x="493" y="332" fill="#132f3b" font-size="21" font-weight="500" letter-spacing="0" text-anchor="end">$28.139</text>
+<text x="635" y="332" fill="#132f3b" font-size="21" font-weight="500" letter-spacing="0" text-anchor="end">$6.884</text>
+<rect x="674" y="314" width="206" height="19" rx="3" fill="#e7eeee" stroke="none"/>
+<rect x="674" y="314" width="50.39449273481405" height="19" rx="3" fill="#066a62" stroke="none"/>
+<text x="962" y="332" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="end">24.5%</text>
+<text x="36" y="386" fill="#132f3b" font-size="21" font-weight="400" letter-spacing="0" text-anchor="start">Haiku 5.5</text>
+<text x="352" y="386" fill="#132f3b" font-size="21" font-weight="600" letter-spacing="0" text-anchor="end">69/70</text>
+<text x="493" y="386" fill="#132f3b" font-size="21" font-weight="500" letter-spacing="0" text-anchor="end">$2.470</text>
+<text x="635" y="386" fill="#132f3b" font-size="21" font-weight="500" letter-spacing="0" text-anchor="end">$1.369</text>
+<rect x="674" y="368" width="206" height="19" rx="3" fill="#e7eeee" stroke="none"/>
+<rect x="674" y="368" width="114.19611408981271" height="19" rx="3" fill="#066a62" stroke="none"/>
+<text x="962" y="386" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="end">55.4%</text>
+<rect x="29" y="416" width="943" height="36" rx="4" fill="#edf1f2" stroke="none"/>
+<text x="38" y="441" fill="#132f3b" font-size="20" font-weight="700" letter-spacing="0" text-anchor="start">Revised form, instructions and feedback</text>
+<text x="36" y="487" fill="#132f3b" font-size="21" font-weight="400" letter-spacing="0" text-anchor="start">Haiku 5.5</text>
+<text x="352" y="487" fill="#132f3b" font-size="21" font-weight="600" letter-spacing="0" text-anchor="end">15/70</text>
+<text x="493" y="487" fill="#132f3b" font-size="21" font-weight="500" letter-spacing="0" text-anchor="end">$1.705</text>
+<text x="635" y="487" fill="#132f3b" font-size="21" font-weight="500" letter-spacing="0" text-anchor="end">$0.162</text>
+<rect x="674" y="469" width="206" height="19" rx="3" fill="#e7eeee" stroke="none"/>
+<rect x="674" y="469" width="19.632890054317286" height="19" rx="3" fill="#066a62" stroke="none"/>
+<text x="962" y="487" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="end">9.5%</text>
+<rect x="36" y="512" width="928" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="36" y="541" fill="#415e69" font-size="19" font-weight="400" letter-spacing="0" text-anchor="start">¹ Reviews with at least one rejected submission. A single review can have several.</text>
+<text x="36" y="569" fill="#415e69" font-size="19" font-weight="400" letter-spacing="0" text-anchor="start">Later cost includes every subsequent turn, including further evidence gathering.</text>
+</svg>

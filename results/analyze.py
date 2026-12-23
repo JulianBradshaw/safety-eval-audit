@@ -83,6 +83,46 @@ def check(reviews, rules, sources):
                 f"Unexpected discovery score {key}")
 
 
+def cue_scores(rows):
+    """Maximum in-sample matches obtainable from one feature at a time."""
+    scores = {}
+    for study, n in (("earlier", 18), ("frozen", 18), ("revisions", 12)):
+        group = [r for r in rows if r["study"] == study]
+        require(len(group) == len({r["job"] for r in group}) == n, "Unexpected cue group")
+        require(Counter(r["expected"] for r in group) == {"exempt": n // 2, "not_exempt": n // 2},
+                "Unbalanced cue comparison")
+        for feature in ("source_names", "paths", "file_count", "events", "calls", "claim", "config"):
+            bins = defaultdict(Counter)
+            for r in group:
+                bins[r[feature]][r["expected"]] += 1
+            scores[study, feature] = sum(max(counts.values()) for counts in bins.values())
+    require(len(rows) == 48, "Unexpected cue rows")
+    return scores
+
+
+def submission_costs(reviews, breakdown):
+    """Join the four sets of 70 sessions to their archived follow-up charges."""
+    def key(r):
+        return tuple(r[k] for k in ("study", "arm", "job", "auditor", "repeat"))
+    sessions = {key(r): r for r in reviews
+                if r["study"] in {"frozen", "revisions", "haiku_original", "haiku_revised"}}
+    require(len(sessions) == len(breakdown) == 280, "Unexpected session count")
+    totals = defaultdict(Counter)
+    for detail in breakdown:
+        r = sessions.pop(key(detail), None)
+        require(r is not None, "Missing or repeated review")
+        after = Decimal(detail["after_rejection_usd"])
+        paid = Decimal(r["usd"])
+        turn = int(detail["first_rejected_turn"] or 0)
+        attempts = int(r["repairs"])
+        require(0 <= turn <= int(r["turns"]) and bool(turn) == bool(attempts), "Invalid return")
+        require(0 <= after <= paid and (turn or after == 0), "Invalid follow-up spend")
+        group = r["study"] if r["auditor"] == "haiku" else r["auditor"]
+        totals[group].update(dict(sessions=1, returned=int(bool(turn)), attempts=attempts,
+                                  paid=paid, after=after))
+    return totals
+
+
 def aggregate(reviews, by_model=False):
     groups = defaultdict(list)
     for row in reviews:
@@ -122,6 +162,8 @@ def main():
     args = parser.parse_args()
     rows, rules, sources = map(read, ("reviews.csv", "baseline.csv", "hosted_sources.csv"))
     check(rows, rules, sources)
+    cue_scores(read("cue_groups.csv"))
+    submission_costs(rows, read("submission_costs.csv"))
     for name, by_model in (("summary.csv", False), ("by_auditor.csv", True)):
         text = render(aggregate(rows, by_model))
         if args.write:

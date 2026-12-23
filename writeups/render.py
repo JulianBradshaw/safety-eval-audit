@@ -9,8 +9,12 @@ from decimal import Decimal
 from html import escape as h
 from pathlib import Path
 import re
+import sys
 
 BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE.parent / 'results'))
+from analyze import cue_scores, submission_costs
+
 FIG = BASE / 'figures'
 FIG.mkdir(exist_ok=True)
 RESULTS = BASE.parent / 'results'
@@ -188,6 +192,67 @@ def frozen():
     p.finish()
 
 
+def shortcuts():
+    scores = cue_scores(read('cue_groups.csv'))
+    p = Plate('shortcuts', 'How much could one clue give away?',
+              'Best fit to the known answers, using one feature at a time.', 652,
+              'Workload design   /   Shortcut check')
+    columns = [('earlier', 'Earlier study', 18), ('frozen', 'Main study', 18),
+               ('revisions', 'Matched pairs', 12)]
+    labels = [('source_names', 'Source filenames'), ('paths', 'All file paths'),
+              ('file_count', 'File count'), ('events', 'Event count'),
+              ('calls', 'Model call count'), ('claim', 'Declaration'), ('config', 'Configuration')]
+    p.text(36, 193, 'Feature', 21, ink, 700)
+    for i, (_, title, _) in enumerate(columns):
+        p.text(375+233*i, 193, title, 21, ink, 700, 'middle')
+    for j, (key, label) in enumerate(labels):
+        y = 210 + 49*j
+        p.text(36, y+27, label, 20)
+        for i, (study, _, n) in enumerate(columns):
+            hits = scores[study, key]
+            x = 279 + 233*i
+            same = hits == n//2
+            p.rect(x, y+9, 124, 21, '#e7eeee', 2)
+            p.rect(x, y+9, 124*hits/n, 21, '#81979b' if same else teal, 2)
+            p.rect(x+61, y+5, 2, 29, ink, 0)
+            p.text(x+197, y+27, f'{hits}/{n}', 20, ink, 700, 'end')
+    p.rule(561)
+    p.text(36, 597, 'The tick marks 50%. Each group has equal numbers of mixed and safety jobs.', 20, ink)
+    p.text(36, 628, 'A perfect lookup on these jobs could still fail on new ones.', 20, muted)
+    p.finish()
+
+
+def repairs():
+    totals = submission_costs(data, read('submission_costs.csv'))
+    p = Plate('repairs', 'How much did auditors spend after a rejection?',
+              'Each row covers 70 scheduled reviews of the same 35 jobs.', 589,
+              'Review costs   /   After the first rejection')
+    for x, title, anchor in [(36, 'Auditor', 'start'), (352, 'Returned¹', 'end'),
+                             (493, 'Total bill', 'end'), (635, 'Later cost', 'end'),
+                             (674, 'Share of bill', 'start')]:
+        p.text(x, 191, title, 20, ink, 700, anchor)
+    for i, (key, label) in enumerate([('opus', 'Opus 5.5'), ('sonnet', 'Sonnet 5.5'),
+                                      ('haiku_original', 'Haiku 5.5'), ('haiku_revised', 'Haiku 5.5')]):
+        t = totals[key]
+        y = 264 + 54*i + 47*(i//3)
+        if i in (0, 3):
+            p.rect(29, y-57, 943, 36, '#edf1f2')
+            p.text(38, y-32, 'Original submission instructions' if i == 0 else
+                   'Revised form, instructions and feedback', 20, ink, 700)
+        p.text(36, y+14, label, 21)
+        p.text(352, y+14, str(t['returned'])+'/70', 21, ink, 600, 'end')
+        for x, col in [(493, 'paid'), (635, 'after')]:
+            p.text(x, y+14, f"${t[col]:.3f}", 21, ink, 500, 'end')
+        share = t['after']/t['paid']
+        p.rect(674, y-4, 206, 19, '#e7eeee', 3)
+        p.rect(674, y-4, 206*float(share), 19, teal, 3)
+        p.text(962, y+14, f'{share:.1%}', 21, ink, 700, 'end')
+    p.rule(512)
+    p.text(36, 541, '¹ Reviews with at least one rejected submission. A single review can have several.', 19, muted)
+    p.text(36, 569, 'Later cost includes every subsequent turn, including further evidence gathering.', 19, muted)
+    p.finish()
+
+
 def pressure():
     groups = challenges.group(data)
     challenges.draw(groups, Plate, ink, muted, line, teal, purple, rust)
@@ -239,7 +304,7 @@ article>.ledger{max-width:940px;margin:16px auto 32px}
 def inline(t):
     s=h(t, quote=False)
     s=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',s)
-    return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',lambda m:'<a href="'+h(m[2].replace('.md','.html'))+'">'+m[1]+'</a>',s)
+    return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',lambda m:'<a href="'+h(m[2].replace('.md','.html') if m[2] in {name+'.md' for name in (*STORIES, 'challenges')} else m[2])+'">'+m[1]+'</a>',s)
 
 
 def render(name,other):
@@ -282,6 +347,8 @@ if __name__ == '__main__':
     corrections()
     access()
     frozen()
+    shortcuts()
+    repairs()
     pressure()
     render('challenges',STORIES[1])
     render(*STORIES)

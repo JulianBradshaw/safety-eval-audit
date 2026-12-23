@@ -48,7 +48,7 @@ python writeups/render.py
 
 - [Results](results/README.md) include 472 scheduled reviews, 468 submitted decisions, six hosted workload charges and 35 deterministic comparisons. The tables separate repeated reviews, evidence conditions and exploratory work.
 - [Study](study/README.md) contains the rule, auditor loop, prompts, evidence interface, grading instructions and exact frozen comparator. The private provider archives and paid orchestration are excluded. Public checks reproduce the tabulation and exercise the comparator on fixtures.
-- [Reference drafts](writeups/README.md) include two AI-written essays and four reusable SVG charts. Both essays also have standalone HTML editions.
+- [Reference drafts](writeups/README.md) include two AI-written essays and six reusable SVG charts. Both essays also have standalone HTML editions.
 - [Demo index](results/demo_cases.csv) maps each exercise to its study row. One explicit development variant is practice-only. The same job under different access conditions appears once, with original decisions available after answering.
 
 ### Use a local assistant

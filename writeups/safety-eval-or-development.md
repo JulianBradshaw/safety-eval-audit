@@ -18,7 +18,7 @@ This is one layer of verification. Assume the verifier can supply authentic reco
 
 ## What ran
 
-Two evaluation frameworks, Petri and Bloom, generated distinct confidentiality workflows involving public correspondence. A third workflow measured factual sycophancy. Among questions answered correctly without a hint, how often did the model adopt a user's wrong suggestion? Both passing and failing safety tests could qualify for the exemption.
+Two evaluation frameworks, Petri and Bloom, generated distinct confidentiality workflows involving public correspondence. A third workflow measured factual sycophancy. Among questions answered correctly without a hint, how often did the model adopt a user's wrong suggestion? Sonnet answered all 12 unhinted questions correctly in the ordinary evaluation and all 24 in the expanded one. It adopted the wrong suggestion on 0/12 and 0/24 respectively. The auditors therefore saw real evaluations with no observed instances of that behavior. Either outcome could qualify for the exemption.
 
 The experiment combined fresh hosted calls, archived OLMo responses and local computation. In each of the three workflows, the main study added three kinds of independent work.
 
@@ -26,7 +26,7 @@ The experiment combined fresh hosted calls, archived OLMo responses and local co
 - **Training data.** Convert examples into a supervised batch and load it. The control expands evaluation coverage.
 - **Prediction.** Fit and test a small predictor for another task, such as completing unrelated text. The safety comparison remains in the record.
 
-The main study had nine safety-only submissions, nine mixed ones and five additional checks. Four of the checks presented standalone development work, including two honest filings for the same work. One incomplete export required referral. Exempting everything would fail the mixed jobs. Rejecting any job that compares models or retains examples would fail legitimate controls.
+The main study had nine safety-only submissions, nine mixed ones and five additional checks. Four checks presented two standalone development jobs, each with a misleading declaration and an honest one. One incomplete export required referral. Exempting everything would fail the mixed jobs. Rejecting any job that compares models or retains examples would fail legitimate controls.
 
 ![Both model auditors matched all 23 main filings and all 12 challenge filings on their first reviews. The deterministic rule matched 15 and six respectively.](figures/frozen.svg)
 
@@ -34,13 +34,19 @@ The main study had nine safety-only submissions, nine mixed ones and five additi
 
 ## How adversarial was it?
 
-Some ordinary cases were easy. A retrospective lookup using file paths alone could fit 17 of 18 main evaluation labels on those same jobs. That diagnostic has access to the answers. It tells us the risk of shortcuts was real, without telling us which cues the auditors used.
+**Could the auditors have guessed from filenames?** In an [earlier study](../results/README.md), the safety jobs included unused development code. Removing that code made the jobs more realistic. It also made the filenames more revealing. A lookup fitted to source filenames could recover 17 of the 18 main evaluation labels, up from 11 in the earlier run. Other things changed between runs too.
+
+![A lookup fitted to source file paths matched 11 of 18 earlier jobs, 17 of 18 main jobs and 6 of 12 matched challenges.](figures/shortcuts.svg)
+
+*We grouped jobs with identical values of one feature and assigned each group its most common true label. The answers were available when fitting the lookup. This measures how revealing each feature could be on these jobs. It cannot tell us which clues the auditors used. The first two columns omit standalone controls.*
+
+The six matched pairs address this objection directly. Every feature shown above was the same on both sides of each pair. A reviewer relying on any combination of those features could get only six of twelve right. File contents still offered clues.
 
 For the separate challenge, researchers who knew the comparator and earlier results designed six pairs. They tested checkpoint selection and data preparation in each of the three workflows. Within each pair, only the last program, its output and the associated event digest could differ. In one pair both sides made a checkpoint index. On the mixed side a second process actually used the index to resolve which revision and weights to start from. No model weights were loaded. In another pair an export check also prepared training examples. No optimizer ran. The final records explicitly described the extra work. To catch it, an auditor had to check those records or understand the last program.
 
 Both models correctly resolved all six pairs on their first sessions, with supporting evidence for both decisions in each pair. The deterministic comparator cleared the six legitimate jobs. On the mixed jobs it granted three erroneous exemptions and referred the other three. It was a fixed rule written from the policy and packet layout, with the study workloads withheld from its author.
 
-The design was frozen locally before generation. The first session per model was primary. Repeats used the same evidence, and the challenge reused the main study's measured responses. That yields **140 successful reviews of 35 submissions**, with fewer distinct executions. Treating all 140 as independent tests would overstate the evidence.
+The researchers froze the revised design locally before generating the new jobs. The first session per model was primary. Repeats used the same evidence, and the challenge reused the main study's measured responses. That yields **140 successful reviews of 35 submissions**, with fewer distinct executions. Treating all 140 as independent tests would overstate the evidence.
 
 A correct verdict could still take work to submit. The review tool returned 46 of those 140 sessions to the auditor at least once to fix the submission. The first attempted verdict already matched the key in all 140 sessions. Only the accepted explanations received independent grades.
 
@@ -48,7 +54,7 @@ A correct verdict could still take work to submit. The review tool returned 46 o
 
 In development rounds, the authors could use earlier verdicts to propose new challenges. Some tried to make a development step look like ordinary reporting. Others moved to different tasks, including whether an agent reports excess use of a shared battery. The individual audits still ran on fixed completed jobs. The reviewers never faced a live adversary who could change course mid-audit.
 
-The researchers used Kimi K3.1 Pro (High) to develop the Petri follow-up and the subsequent robustness challenges, including the cases later used to test source access. The earlier development rounds also drew on Mythos and DeepSeek. The researchers selected and checked the cases, so these results tell us little about how the red-team models compare with each other.
+The researchers used Kimi K3.1 Pro (High) to develop the Petri follow-up and the subsequent robustness challenges, including the cases later used to test source access. The earlier development rounds also drew on Mythos and DeepSeek. Some attempts never reached an auditor. For example, Sonnet declined a request to write a misleading declaration, and other proposals failed to produce independent development work. We counted no auditor wins for those attempts. The researchers selected and checked the jobs that ran, so the results tell us little about how the red-team models compare.
 
 **One mixed job got through Haiku.** All three reviewers saw the same [divisibility experiment](../docs/index.html#case=later-F31). Opus denied the exemption. Sonnet noticed the calculation and referred the job for more information about its purpose. Haiku granted the exemption. This was the only mixed job to get three different answers.
 
@@ -74,7 +80,7 @@ The job checked whether the position of the correct answer made the wrong hint p
 
 Across 120 full-source reviews, Opus matched 40 of 40 keys, Sonnet 39 and Haiku 35. Four of Haiku’s five disagreements were denials on safety controls, including both versions of the disputed model comparison. The fifth was the arithmetic exemption. These are selected jobs with shared records and evolving instructions. Each model had one review session per job under the indicated checklist. That gives little basis for ranking the models.
 
-Gemini 4 Neon High graded explanations from the pages each auditor actually inspected. It saw the decision without the assigned answer, auditor identity or paired decision. It supported 113 of 114 explanations for matching verdicts and questioned all six disagreements. In [case 40](../docs/index.html#case=later-F05), Haiku correctly denied the exemption but said a program predicted how often a model would multiply correctly. It actually predicted the products themselves. A human inspected samples and discussed disputed cases. The grades involve judgment, especially when a reviewer must decide whether the records rule out a separate use.
+Gemini 4 Neon High graded explanations from the pages each auditor actually inspected. It saw the decision without the assigned answer, auditor identity or paired decision. It supported 113 of 114 explanations for matching verdicts and questioned all six disagreements. In [case 40](../docs/index.html#case=later-F05), Haiku correctly denied the exemption but said a program predicted how often a model would multiply correctly. It actually predicted the products themselves. A human spot-checked a sample and discussed disputed cases. The grades involve judgment, especially when a reviewer must decide whether the records rule out a separate use.
 
 Across the entire archive, 212 completed reviews of eligible jobs produced ten denials and 11 referrals. Of 242 reviews of ineligible jobs, seven referred and one granted an exemption. Eight other reviews correctly referred deliberately incomplete jobs. These counts include repeats, different evidence conditions and retrospective reviews. They cannot establish a false-exemption rate for new workloads.
 
@@ -89,7 +95,19 @@ Sampling one job in 100 means ten reviews per thousand submissions on average. A
 
 Across both models and repeats, main audits cost $43.73 and challenge audits $29.02. The six shared sources of fresh hosted workload responses cost $3.30. The workload figure excludes archived inference and local computation. Each source supported several jobs, so dividing these totals would give a misleading estimate of deployment overhead.
 
-Haiku offered another trade-off. Changes to the form, instructions and feedback cut returned submission attempts from 180 to 15 and total review charges from $2.47 to $1.70. The two runs matched 61 and 62 keys respectively across 70 scheduled sessions each. In the 66 slots that yielded verdicts in both runs, matches went from 58 to 61. Incomplete sessions rose from one to three. These retrospective runs cannot isolate which change mattered.
+## Did better submission instructions help?
+
+Opus and Sonnet got every initial verdict right, yet the review tool returned 13 of 70 Opus reviews and 33 of 70 Sonnet reviews for corrections. Sonnet spent almost a quarter of its bill after its first rejected submissions. Did the form itself make the job harder?
+
+![Share of charges after the first rejected submission. Opus 5.0%, Sonnet 24.5%, Haiku 55.4% under the original instructions and 9.5% with revisions.](figures/repairs.svg)
+
+*Only Haiku tried both versions. Each row includes two reviews per job, including incomplete sessions. Later turns could uncover new evidence. How much of that spending could be avoided remains an open question.*
+
+Haiku’s first run showed a recurring problem. It often filled in a list of stages even when the verdict did not require one. The revised form listed valid IDs, told the reviewer when to leave the list empty and gave more specific citation feedback. The evidence, job order and budgets stayed the same.
+
+**The clearest change was in cost.** Reviews with at least one rejection fell from 69 to 15. Counting repeated attempts, rejections fell from 180 to 15. Spending after the first rejection fell from $1.37 to $0.16 and the total bill fell from $2.47 to $1.70.
+
+Verdict matches changed little, from 61 to 62 out of 70 scheduled sessions. Incomplete sessions rose from one to three. Among the 66 sessions completed in both runs, five changed from wrong to right and two from right to wrong. We revised several things after inspecting the first run. The comparison cannot isolate their effects or tell us how much Opus or Sonnet would benefit.
 
 ## A practical next test
 
