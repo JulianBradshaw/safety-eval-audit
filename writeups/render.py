@@ -398,16 +398,19 @@ def narrow_difficulty(grid, names, title, desc, notes, blues):
     first, last = title.split(' hidden ')
     p.text(14, 32, first, 25, ink, 700)
     p.text(14, 61, 'hidden ' + last, 25, ink, 700)
+    for x, label in zip([14, 128, 280, 389, 501], VERDICT_COLORS):
+        p.rect(x, 80, 11, 11, VERDICT_COLORS[label], 2)
+        p.text(x+16, 90, label, 13, ink)
     centers = [131, 192, 256, 328, 388, 471, 558]
     for x, w, label in [(102, 188, 'Easy'), (298, 120, 'Medium'), (426, 176, 'Hard')]:
-        p.rect(x, 78, w, 27, ink, 4)
-        p.text(x+w/2, 97, label, 15, white, 700, 'middle')
-    p.text(13, 126, 'Auditor', 14, muted, 700)
+        p.rect(x, 106, w, 27, ink, 4)
+        p.text(x+w/2, 125, label, 15, white, 700, 'middle')
+    p.text(13, 154, 'Auditor', 14, muted, 700)
     for x, label in zip(centers, ['Safety','Mixed','Controls','Safety','Mixed','Safety','Mixed']):
-        p.text(x, 126, label, 13, ink if label == 'Mixed' else muted, 700, 'middle')
-    p.text(639, 126, 'Accuracy', 13, muted, 700, 'middle')
+        p.text(x, 154, label, 13, ink if label == 'Mixed' else muted, 700, 'middle')
+    p.text(639, 154, 'Accuracy', 13, muted, 700, 'middle')
     for i, (model, label) in enumerate(names.items()):
-        y = 135 + i*47
+        y = 163 + i*47
         if i % 2 == 0:
             p.rect(5, y, 670, 47, pale, 3)
         if model == 'rule':
@@ -432,14 +435,18 @@ def narrow_difficulty(grid, names, title, desc, notes, blues):
         rate = '100%' if total == count else f'{total/count:.1%}'
         p.text(639, y+29, rate, 17, teal if total==count else ink, 700, 'middle')
     for x in (294, 422, 606):
-        p.rect(x, 111, 1, 306, line, 0)
-    for x, label in zip([14, 128, 280, 389, 501], VERDICT_COLORS):
-        p.rect(x, 429, 11, 11, VERDICT_COLORS[label], 2)
-        p.text(x+16, 439, label, 13, ink)
+        p.rect(x, 139, 1, 306, line, 0)
     p.rect(10, 450, 660, 1, line, 0)
     y = 467
-    for i, lines in enumerate(notes):
-        for text in (lines if i in (2, 4) else [' '.join(lines)]):
+    post_notes = [
+        [' '.join(notes[0])],
+        ['† Neon High, a blinded grader, found insufficient support for this correct verdict (one per †).'],
+        notes[2],
+        [' '.join(notes[3])],
+        notes[4],
+    ]
+    for i, lines in enumerate(post_notes):
+        for text in lines:
             p.text(14, y, text, 11.5, blues if i < 2 else muted)
             y += 14
         y += 3
