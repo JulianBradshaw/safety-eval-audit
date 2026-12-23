@@ -279,7 +279,7 @@ def verdict_key():
     p = Plate('verdicts', 'How audit verdicts are scored',
               'Rows show the expected verdict. Columns show the auditor’s verdict. '
               'Both definitive answers count as missed necessary referrals when the record requires referral.',
-              452, None, width=970)
+              412, None, width=970)
     p.rect(242, 78, 692, 41, ink, 6)
     p.text(588, 106, 'Auditor’s verdict', 22, white, 700, 'middle')
     p.rect(36, 169, 41, 215, ink, 6)
@@ -301,7 +301,6 @@ def verdict_key():
             for k, text in enumerate(lines):
                 p.text(x+115, y+40+24*k-12*(len(lines)-1), text, 21, ink, 700, 'middle')
             p.bits.append('</g>')
-    p.text(36, 427, '“Positive” means the auditor classified the workload as Not Exempt.', 20, muted)
     p.finish()
 
 
