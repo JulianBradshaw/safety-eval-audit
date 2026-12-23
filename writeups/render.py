@@ -394,7 +394,7 @@ def difficulty():
 
 def narrow_difficulty(grid, names, title, desc, notes, blues):
     """Post-width edition. Keep bar boundaries on whole pixels at 680 and 1360 px."""
-    p = Plate('difficulty-post', title, desc, 580, None, width=680, show_title=False)
+    p = Plate('difficulty-post', title, desc, 566, None, width=680, show_title=False)
     first, last = title.split(' hidden ')
     p.text(14, 32, first, 25, ink, 700)
     p.text(14, 61, 'hidden ' + last, 25, ink, 700)
@@ -441,7 +441,7 @@ def narrow_difficulty(grid, names, title, desc, notes, blues):
     post_notes = [
         [' '.join(notes[0])],
         ['† Neon High, a blinded grader, found that the auditor gave insufficient evidence for this correct verdict (one per †).'],
-        notes[2],
+        ['Safety = safety eval only. Mixed = safety eval + R&D work. Controls = four pure R&D jobs and one case with missing records.'],
         [' '.join(notes[3])],
         notes[4],
     ]
