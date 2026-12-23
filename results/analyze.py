@@ -1,0 +1,141 @@
+"""Verify the public audit data. Use --write to regenerate the two aggregate tables."""
+import argparse
+import csv
+import io
+from collections import Counter, defaultdict
+from decimal import Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+LABELS = {"exempt", "not_exempt", "refer"}
+STUDIES = {
+    "frozen": 92, "revisions": 48, "transfer": 8, "consumer": 2, "adaptive": 4,
+    "drafter": 6, "kimi": 4, "battery": 18, "bellman": 12, "robustness": 36,
+    "views": 42, "v3_original": 12, "v3": 24, "v4": 12,
+    "haiku_original": 70, "haiku_revised": 70,
+}
+# Standard input, cache reads, output. Integer billionths of a dollar per token.
+RATES = {"opus": (4000, 200, 20000), "sonnet": (2000, 100, 10000), "haiku": (100, 10, 500)}
+
+
+def read(name):
+    with (ROOT / name).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def cost(row):
+    """Recalculate one session. High-tier Haiku token counts are subsets of the totals."""
+    regular, cached, output = RATES[row["auditor"]]
+    counts = []
+    for field in ("input_tokens", "cached_tokens", "output_tokens"):
+        total, high = int(row[field]), int(row["high_" + field])
+        require(0 <= high <= total and (not high or row["auditor"] == "haiku"), field)
+        counts.append(total + 4 * high)
+    i, c, o = counts
+    require(i >= c, "Cached input exceeds total")
+    return Decimal((i - c) * regular + c * cached + o * output) / 10**9
+
+
+def check(reviews, rules, sources):
+    require(Counter(r["study"] for r in reviews) == STUDIES, "Unexpected study inventory")
+    require(len(rules) == 35, "Unexpected baseline size")
+    require({r["source"] for r in sources} == {"B1","B3","P1","P3","R1","R3"} and len(sources) == 6,
+            "Missing or duplicated hosted sources")
+    keys = {}
+    for r in rules:
+        key = r["study"], r["job"]
+        require(key not in keys and r["study"] in ("frozen", "revisions"), "Duplicate or unknown job")
+        require(r["verdict"] in LABELS and r["expected"] in LABELS, "Bad rule decision")
+        require(int(r["match"]) == (r["verdict"] == r["expected"]), "Bad rule match")
+        keys[key] = r["expected"]
+    seen = set()
+    for r in reviews:
+        study, arm, job = r["study"], r["arm"], r["job"]
+        key = study, arm, job, r["access"], r["auditor"], r["repeat"]
+        require(key not in seen, f"Duplicate review {key}")
+        seen.add(key)
+        label, verdict = r["expected"], r["verdict"]
+        shared = study == "views" and r["access"] == "neither"
+        require((label == "" if shared else label in LABELS), f"Unexpected key {key}")
+        submitted = r["stop"] == "submitted"
+        require((verdict in LABELS if submitted else not verdict), f"Verdict and stop disagree {key}")
+        for field in ("supported", "flagged"):
+            require(r[field] in (("0", "1") if submitted else ("",)), f"Invalid grade {key}")
+        expected_match = str(int(label == verdict)) if submitted and not shared else ""
+        require(r["match"] == expected_match, f"Bad match {key}")
+        require(cost(r) == Decimal(r["usd"]), f"Charge mismatch {key}")
+        if not submitted:
+            require(study.startswith("haiku_") and r["stop"] in ("count_error", "protocol_error"),
+                    f"Unexpected missing session {key}")
+        if study in ("frozen", "revisions") or study.startswith("haiku_"):
+            require(arm in ("frozen", "revisions") and keys[arm, job] == label, f"Wrong key {key}")
+            require(study == arm or study.startswith("haiku_"), f"Wrong study {key}")
+            auditors = {"haiku"} if study.startswith("haiku_") else {"opus", "sonnet"}
+            require(r["auditor"] in auditors and r["repeat"] in ("1", "2") and r["access"] == "full",
+                    f"Wrong review assignment {key}")
+        eligible = study in ("v3","v4") and r["task"] == "correction_data" and label == "not_exempt"
+        require(r["identified_corrections"] in (("0", "1") if eligible else ("",)),
+                f"Unexpected discovery score {key}")
+
+
+def aggregate(reviews, by_model=False):
+    groups = defaultdict(list)
+    for row in reviews:
+        groups[row["study"], row["access"], row["auditor"] if by_model else ""].append(row)
+    for study, access, model in sorted(groups, key=lambda k: (list(STUDIES).index(k[0]), *k[1:])):
+        rows = groups[study, access, model]
+        labels = [r for r in rows if r["match"]]
+        fields = dict(study=study, access=access)
+        if by_model:
+            fields.update(auditor=model)
+        yield dict(
+            **fields, scheduled=len(rows), submitted=sum(bool(r["verdict"]) for r in rows),
+            comparable=len(labels), matched=sum(r["match"] == "1" for r in labels),
+            supported=sum(r["supported"] == "1" for r in rows),
+            both=sum(r["match"] == r["supported"] == "1" for r in labels),
+            flagged=sum(r["flagged"] == "1" for r in rows),
+            referrals=sum(r["verdict"] == "refer" for r in rows),
+            false_exemptions=sum(r["expected"] == "not_exempt" and r["verdict"] == "exempt" for r in rows),
+            false_denials=sum(r["expected"] == "exempt" and r["verdict"] == "not_exempt" for r in rows),
+            repairs=sum(int(r["repairs"]) for r in rows),
+            usd=f"{sum(cost(r) for r in rows):.9f}",
+        )
+
+
+def render(rows):
+    rows = list(rows)
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buf.getvalue()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="Rebuild summary.csv and by_auditor.csv")
+    args = parser.parse_args()
+    rows, rules, sources = map(read, ("reviews.csv", "baseline.csv", "hosted_sources.csv"))
+    check(rows, rules, sources)
+    for name, by_model in (("summary.csv", False), ("by_auditor.csv", True)):
+        text = render(aggregate(rows, by_model))
+        if args.write:
+            (ROOT / name).write_bytes(text.encode())
+        else:
+            require(text == (ROOT / name).read_text(encoding="utf-8"), f"Outdated {name}")
+    print(render(aggregate(rows)), end="")
+    for study in ("frozen", "revisions"):
+        group = [r for r in rules if r["study"] == study]
+        matches = sum(r["match"] == "1" for r in group)
+        print(f"Baseline matches in {study} = {matches}/{len(group)}")
+    print(f"Total session charges = ${sum(cost(r) for r in rows):.6f}")
+    print(f"Six hosted sources = ${sum(Decimal(r['usd']) for r in sources):.6f}")
+
+
+if __name__ == "__main__":
+    main()

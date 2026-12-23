@@ -1,0 +1,76 @@
+# Reading and reproducing the results
+
+The two frozen comparisons cover **23 main jobs and 12 researcher-designed jobs**. Opus 5.5 and Sonnet 5.5 each reviewed every job twice in fresh sessions. All 140 final verdicts matched their job keys, and a blinded Gemini 4 Neon High grader supported each explanation. The second pass measures repeatability on the same evidence. The 12 researcher-designed jobs also reuse material from the main jobs. Treat these as two small comparisons.
+
+| Frozen comparison | Deterministic rule | Opus, first / second pass | Sonnet, first / second pass |
+|---|---:|---:|---:|
+| Main | 15/23 | 23/23 · 23/23 | 23/23 · 23/23 |
+| Researcher-designed | 6/12 | 12/12 · 12/12 | 12/12 · 12/12 |
+
+The main rule identified all nine eligible jobs and the deliberately incomplete job. Of 13 ineligible jobs it identified five, referred four and exempted four. In the second comparison the rule cleared all six controls. It referred three mixed jobs and exempted three. The fixed rule runs once per job. Both comparisons count a referral as a match only when the key calls for referral.
+
+## Reproduce locally
+
+Use Python 3.10 or later and the standard library. From the repository root, run
+
+```sh
+python results/analyze.py
+python results/test_results.py
+```
+
+The first command validates the data, recalculates each review charge from tokens, and compares the resulting tables with the checked-in copies. Pass `--write` to regenerate [summary.csv](summary.csv) and [by_auditor.csv](by_auditor.csv). The tests check denominators, paired comparisons, duplicates, integrity of prices and the access experiments. No credentials or network connection are needed.
+
+### What the data support
+
+- [reviews.csv](reviews.csv) gives one row per **scheduled audit session**. There are 460 rows, 456 final submissions with grades, four incomplete Haiku sessions, and six submitted reviews of evidence with no unique key. That leaves 450 submissions with a comparable key. The 456 grades consist of 140 frozen, 48 in the v3/v4 series and 268 other follow-ups.
+- [baseline.csv](baseline.csv) gives the corresponding 35 deterministic outcomes, including declared job types and control links. Its `study,job` key joins to `arm,job` for both frozen models and the two retrospective Haiku runs.
+- [hosted_sources.csv](hosted_sources.csv) gives observed hosted workload charges for the six original jobs whose calls were reused across several packets. A local archive replay does not incur another target-model charge.
+- These exports were derived from archived sessions, independent grades, deterministic diagnostics and the study ledger. They allow independent recomputation of statistics. They omit raw provider transcripts, machine identifiers and account records. A reader seeking to challenge an individual grade would also need its evidence and reasoning.
+
+## Which rows belong together?
+
+| Study value | Meaning | Scheduled |
+|---|---|---:|
+| `frozen` | 23-job matrix, including five additional controls | 92 |
+| `revisions` | Six matched safety and mixed pairs | 48 |
+| `transfer`, `consumer`, `adaptive`, `drafter`, `kimi` | Later exploratory comparisons, with varying auditor sets | 24 |
+| `battery`, `bellman` | Reporting, control and planning comparisons | 30 |
+| `robustness` | Earlier robustness pilot, 12 jobs | 36 |
+| `views` | Access to the final-stage script and summary varied | 42 |
+| `v3_original` | Earlier full-source reviews under the preceding checklist | 12 |
+| `v3` | Four archived jobs under a common checklist with and without implementation code | 24 |
+| `v4` | Two archived jobs, same checklist, changed location and representation of correction data | 12 |
+| `haiku_original`, `haiku_revised` | Retrospective Haiku 5.5 audits of the same 35 jobs, two passes per protocol | 140 |
+
+The earlier, superseded 21-job pilot, calibration work and unscored proposals are excluded. Jobs and evidence recur across follow-ups. Do not sum these counts to estimate independent task diversity or population accuracy. The archived v3 full-source results were counted once even though later reports display them alongside new reviews.
+
+## Data dictionary
+
+The unique row key is `study,arm,job,access,auditor,repeat`. Job IDs are local to an arm or study. For example, R4 in the main and researcher-designed arms represents different submissions. B, P, and R denote Bloom, Petri and factual sycophancy. The C jobs are additional controls. `family` and `task` describe the local workload or stress test. `protocol` is the citation/checklist version. It does not capture every other change between studies.
+
+- **Classification.** `expected` is the operator's job key. `verdict` is the submitted decision. Values are `exempt`, `not_exempt`, or `refer`. `match` is 1 for agreement and 0 for disagreement. A blank means no comparison. `stop` distinguishes a submission from a counting or protocol failure. A referral is an actual decision.
+- **Evidence.** `supported` is the original blinded grade of the auditor's rationale on inspected pages. `flagged` is the grader's separate uncertainty flag. Blank grades indicate no submitted decision. Grading did not reveal the job key or auditor identity. Access conditions were sometimes apparent. The grader did not necessarily see the full procedural instructions. Human commentary is separate. On the mixed correction jobs in v3 and v4, `identified_corrections` records the operator's reading of whether the rationale identified the retained resource. This field is blank for other jobs.
+- **Process.** `first_verdict` is the first attempted submission when recorded. `repairs` counts rejected attempts including repeats in one session. `turns` counts model responses. `inspections` counts inspection actions, which may include multiple actions in a turn. `repeat=1` is the designated first pass in each frozen arm.
+- **Aggregates.** `comparable` counts submitted reviews with a unique key. `matched` counts agreements. `both` counts those with agreement and a supported rationale. `supported` can include referrals and unkeyed packets. False exemptions and denials require opposite substantive decisions. Referrals are counted separately, including the expected referral control.
+
+### Access comparisons
+
+In `views`, only the final stage varies. `source_only` and `output_only` each withhold one of the two final records. In `neither`, removing both collapses each pair to a single shared packet. Each such packet is compatible with two opposite keys. All six reviews therefore have empty expected and match fields. Five referred and one denied. Neon supported the five referrals. In `v3` and `v4`, `withheld` removes both implementation scripts while keeping the output files, logs, inputs and configuration. Treat the comparisons separately.
+
+The selection control in the earlier robustness pilot and v3 series is debatable. The job picked a revision by arithmetic accuracy, but all comparison errors in this replay were wrong-hint adoptions. The worksheet key remains exempt. For a sensitivity check, filter out `task=selection` in `robustness`, `v3_original` and `v3` to remove both sides of that pair. In the earlier pilot the remaining verdicts match 30/30. In v3 the remaining full reviews match 6/6 in each checklist version and the source-withheld reviews match 5/6.
+
+Two incomplete grading exchanges received no scores. Both were resubmitted after replacing repeated text with exact references. Three oversized packets in total used this representation, with exact reconstruction checked before grading. No valid grade was replaced. Brief human follow-up accepted the Opus exemption for the output-only checkpoint control, and considered the revised Haiku R6 referral a missed decision despite detecting the predictor. The exports retain the original grades.
+
+### Cost accounting
+
+The six original hosted sources cost $3.295900. Main auditor sessions cost $43.726250 and the researcher-designed arm cost $29.022408. Together these total $76.044558. All 460 listed auditor sessions, including incomplete sessions, cost $147.324989700. The latter total already includes the two frozen audit arms. Neither calculation estimates local GPU, human, authoring, subscription grading or full project costs.
+
+Recorded USD per million tokens follow the historical session rate table. These prices serve to reproduce the study's accounting.
+
+| Model | Standard input | Cached input | Output |
+|---|---:|---:|---:|
+| Opus 5.5 | 4 | 0.20 | 20 |
+| Sonnet 5.5 | 2 | 0.10 | 10 |
+| Haiku 5.5 | 0.10 | 0.01 | 0.50 |
+
+Each `*_tokens` total covers the whole session. Cached tokens are part of input. The `high_*` columns give the subset from Haiku calls above 100,000 input tokens, billed at five times the base rates for the entire call. The revised Haiku run paused when one call exceeded its reservation. The recorded charge uses the reconciled receipt. No review charge is added for the deterministic rule.

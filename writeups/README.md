@@ -1,0 +1,23 @@
+# Two readings of the audit experiment
+
+Both essays are AI-written reference drafts. Neither represents a statement by a researcher or an institution.
+
+- **[Can an AI auditor catch development work inside a safety evaluation?](safety-eval-or-development.md)** covers feasibility, the red-team cases, cost and the limits of the claim. [Browser edition](safety-eval-or-development.html)
+- **[An auditor can be right for the wrong reason](what-evidence-buys.md)** follows one review from a correct label to a missing piece of evidence. It considers which records a verifier should collect. [Browser edition](what-evidence-buys.html)
+
+Open either HTML file locally to read or print it. Click a chart to open the original vector graphic. On GitHub, use the Markdown versions.
+
+## Rebuild the charts and HTML
+
+Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates four SVGs and two local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
+
+| Figure | Rows behind the figure |
+|---|---|
+| [Frozen comparisons](figures/frozen.svg) | First sessions from `frozen` and `revisions` plus one deterministic decision per job from [baseline.csv](../results/baseline.csv) |
+| [Exploratory challenges](figures/pressure.svg) | `adaptive`, `drafter`, `transfer`, `consumer`, `kimi`, `battery`, `bellman` and separately `robustness` |
+| [Finding the corrections](figures/corrections.svg) | `v3` and `v4` mixed correction jobs only. Each cell shows whether the auditor's explanation identified the resource |
+| [Evidence for decisions](figures/final-records.svg) | All 42 reviews from `views`, split by the two final records available. A supported referral counts as supported |
+
+The figures use different outcomes. A match compares a submitted verdict with the key. Support is a grader's judgment of the evidence. Discovery is a researcher's assessment of what the explanation identified. The [review table](../results/reviews.csv) keeps these fields separate.
+
+Descriptions of inspected files, the example problem, path-based diagnostics and human judgments draw on local experiment records. The tables reproduce counts and costs. They omit the full transcripts needed to independently reassess every judgment.

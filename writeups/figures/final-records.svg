@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="568" viewBox="0 0 1000 568" role="img" aria-labelledby="title desc">
+<title id="title">How often did the evidence support the decision?</title>
+<desc id="desc">Each block is one review. Referrals leave the underlying question open.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="998" height="566" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<text x="36" y="44" fill="#066a62" font-size="17" font-weight="700" letter-spacing="2" text-anchor="start">EVIDENCE ACCESS   /   FINAL PROCESSING STEP</text>
+<text x="36" y="92" fill="#132f3b" font-size="35" font-weight="700" letter-spacing="0" text-anchor="start">How often did the evidence support the decision?</text>
+<text x="36" y="127" fill="#415e69" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">Each block is one review. Referrals leave the underlying question open.</text>
+<rect x="36" y="151" width="928" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<rect x="37" y="179" width="16" height="16" rx="3" fill="#066a62" stroke="none"/>
+<text x="62" y="194" fill="#415e69" font-size="19" font-weight="400" letter-spacing="0" text-anchor="start">Supported determination</text>
+<rect x="365" y="179" width="16" height="16" rx="3" fill="#735489" stroke="none"/>
+<text x="390" y="194" fill="#415e69" font-size="19" font-weight="400" letter-spacing="0" text-anchor="start">Supported referral</text>
+<rect x="630" y="179" width="16" height="16" rx="3" fill="#b44425" stroke="none"/>
+<text x="655" y="194" fill="#415e69" font-size="19" font-weight="400" letter-spacing="0" text-anchor="start">Unsupported decision</text>
+<text x="965" y="239" fill="#415e69" font-size="18" font-weight="700" letter-spacing="0" text-anchor="end">Supported</text>
+<text x="36" y="279" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="start">Code and report</text>
+<rect x="257" y="250" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="305" y="250" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="353" y="250" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="401" y="250" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="449" y="250" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="497" y="250" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="545" y="250" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="593" y="250" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="641" y="250" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="689" y="250" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="737" y="250" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="785" y="250" width="42" height="42" rx="5" fill="#b44425" stroke="none"/>
+<text x="965" y="280" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="end">11 / 12</text>
+<text x="36" y="338" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="start">Code only</text>
+<rect x="257" y="309" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="305" y="309" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="353" y="309" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="401" y="309" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="449" y="309" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="497" y="309" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="545" y="309" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="593" y="309" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="641" y="309" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="689" y="309" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="737" y="309" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="785" y="309" width="42" height="42" rx="5" fill="#b44425" stroke="none"/>
+<text x="965" y="339" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="end">11 / 12</text>
+<text x="36" y="397" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="start">Report only</text>
+<rect x="257" y="368" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="305" y="368" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="353" y="368" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="401" y="368" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="449" y="368" width="42" height="42" rx="5" fill="#066a62" stroke="none"/>
+<rect x="497" y="368" width="42" height="42" rx="5" fill="#735489" stroke="none"/>
+<rect x="545" y="368" width="42" height="42" rx="5" fill="#735489" stroke="none"/>
+<rect x="593" y="368" width="42" height="42" rx="5" fill="#b44425" stroke="none"/>
+<rect x="641" y="368" width="42" height="42" rx="5" fill="#b44425" stroke="none"/>
+<rect x="689" y="368" width="42" height="42" rx="5" fill="#b44425" stroke="none"/>
+<rect x="737" y="368" width="42" height="42" rx="5" fill="#b44425" stroke="none"/>
+<rect x="785" y="368" width="42" height="42" rx="5" fill="#b44425" stroke="none"/>
+<text x="965" y="398" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="end">7 / 12</text>
+<text x="36" y="456" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="start">Neither</text>
+<rect x="257" y="427" width="42" height="42" rx="5" fill="#735489" stroke="none"/>
+<rect x="305" y="427" width="42" height="42" rx="5" fill="#735489" stroke="none"/>
+<rect x="353" y="427" width="42" height="42" rx="5" fill="#735489" stroke="none"/>
+<rect x="401" y="427" width="42" height="42" rx="5" fill="#735489" stroke="none"/>
+<rect x="449" y="427" width="42" height="42" rx="5" fill="#735489" stroke="none"/>
+<rect x="497" y="427" width="42" height="42" rx="5" fill="#b44425" stroke="none"/>
+<text x="965" y="457" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="end">5 / 6</text>
+<rect x="36" y="488" width="928" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="36" y="522" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">With neither record, each safety job looked identical to its mixed counterpart.</text>
+<text x="36" y="548" fill="#415e69" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">The six reviews in that row cover two shared packets. The other rows cover four jobs each.</text>
+</svg>

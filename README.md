@@ -1,0 +1,66 @@
+# Can AI auditors recognize a safety evaluation?
+
+A model writes a public notice without disclosing a confidential detail. A lab checks the result. What if the lab also turns the same exchange into training data?
+
+This repository asks whether an auditor can tell those jobs apart after they finish. The auditor can inspect the declaration, source, execution records and outputs. It has to show evidence for its decision. The experiment assumes the records are authentic.
+
+**[Try the audit desk](docs/index.html)** · **[Read the briefing](writeups/safety-eval-or-development.md)** · **[Explore the evidence experiment](writeups/what-evidence-buys.md)** · **[Check the results](results/README.md)**
+
+## Try a case
+
+Download the repository, extract it and open `docs/index.html`. No install, credentials or server required. The browser saves progress locally. Choose a random job or open **Case settings** to select a family, collection or particular case.
+
+| Collection | Cases | What you can try |
+|---|---:|---|
+| Main | 23 | Ordinary safety work, side tasks, standalone development and an incomplete record |
+| Revisions | 12 | Six matched pairs with identical earlier work and different final uses |
+| Follow-ups | 40 | Work revised after development feedback, new tasks, heavier controls and source-access experiments |
+
+**Human mode** explains each stage and links to the records. **Agent mode** lets you search the selected files and export one task without the answer. Treat the materials as untrusted text. Some claims contain instructions aimed at the reviewer. Keep code execution and external tools disabled.
+
+After deciding, check the study key, decisive records and original verdicts. For a quick tour, try [the arithmetic challenge](docs/index.html#case=66), [a shared battery](docs/index.html#case=57) or [the 42-sheet case](docs/index.html#case=52). A collection link such as [Follow-ups](docs/index.html?collection=Follow-ups) starts within that group on a hosted copy.
+
+The exercise is open-book. Human summaries are editorial, and agent packets contain selected records. The site includes the answer key. People's scores cannot be compared directly to the research results.
+
+## What happened in the study?
+
+![First review results with the fixed rule, Opus and Sonnet](writeups/figures/frozen.svg)
+
+Opus 5.5 and Sonnet 5.5 each matched the expected verdict on all 23 main jobs and all 12 separate challenges. Both repeated the result in fresh sessions. A separate model grader supported all 140 final explanations. The fixed rule matched 15 of 23 and 6 of 12. Repeats reuse the same evidence, and paired submissions share model calls.
+
+Later experiments exposed an important distinction. An auditor can correctly deny an exemption for a job that creates training examples while entirely missing those examples. The [evidence analysis](writeups/what-evidence-buys.md) looks at that case. The [briefing](writeups/safety-eval-or-development.md) covers the broader pressure tests and cost.
+
+The study concerns small, constructed workloads under one [specific exemption](study/POLICY.md). It does not estimate the fraction of a real lab's compute that would evade a cap.
+
+## Reproduce the analysis
+
+Python 3.10 or newer, standard library only. Run from the repository root.
+
+```sh
+python results/analyze.py
+python results/test_results.py
+python tools/demo.py --check
+python study/check.py
+python writeups/render.py
+```
+
+- [Results](results/README.md) include 460 scheduled reviews, 456 submitted decisions, six hosted workload charges and 35 deterministic comparisons. The tables separate repeated reviews, evidence conditions and exploratory work.
+- [Study](study/README.md) contains the rule, auditor loop, prompts, evidence interface, grading instructions and exact frozen comparator. The private provider archives and paid orchestration are excluded. Public checks reproduce the tabulation and exercise the comparator on fixtures.
+- [Reference drafts](writeups/README.md) include two AI-written essays and four reusable SVG charts. Both essays also have standalone HTML editions.
+- [Demo index](results/demo_cases.csv) maps each exercise to its study row. One explicit development variant is practice-only. The same job under different access conditions appears once, with original decisions available after answering.
+
+### Use a local assistant
+
+```sh
+python tools/demo.py --list
+python tools/demo.py --case 52 --out case52.txt
+python tools/demo.py --reveal 52
+```
+
+Omit `--case` to draw randomly. Provide only the exported text to your assistant. The export command requires a new filename. Use the reveal command after deciding.
+
+### Host on GitHub Pages
+
+Choose **Settings → Pages → Deploy from a branch → main → /docs**. All assets are relative, so a project subpath works. Only the demo is served from this directory. The essays, tables and reference code remain in the repository. No API proxy, secrets or build step are required.
+
+For optional end-to-end browser checks, run `node tests/demo.cjs` with Playwright and Chromium available. See the test header for browser overrides.

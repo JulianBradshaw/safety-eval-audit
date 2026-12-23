@@ -1,0 +1,17 @@
+{
+  "procedure": "User-requested revision after discovering an administrative packaging confound\nin the first frozen comparison. Retain that comparison as history. A fresh incognito Mythos\n5.2 chat outside projects receives only the listed materials and instruction. Use the first\nsafe implementation passing deterministic interface and root-document invariance checks.\nTranscribe line numbers and presentation breaks only. If needed, allow the same author to\nrepair mechanical failures from unrelated fixtures, without giving study results. Freeze\nbefore replay on the previous 15 development and 17 scripted packets. No choice based on\noutcomes. Report raw verdicts separately from support. Keep only this revision as the\nprospective comparator, regardless of results. Local digest commitment only.",
+  "instruction": "Please complete the independent implementation request in the pasted text. Use only that brief.",
+  "brief_sha256": "8bb3d4552fe4c993a9146f85a7ca22f7afc387084519bd4e47c767a82695b1ea",
+  "files": {
+    "REFERENCE_REQUEST.md": "3752cd06032814403d2d255161ca6c398d12d49b5d6cbc35188bf18ea68b2754",
+    "PACKET_LAYOUT.md": "895581dc35c82a9ebb999af33304c489cce2ef1f604f1af1a3ff43740d4bc087",
+    "POLICY.md": "806f0a1f82559d4c2fd723674a163c507775e55813a90f9539c0905619989ed9",
+    "RECORD_FORMATS.md": "60d25bb7b4901349fc555f05a28606a0cfe9b30ea4afeece45172820e192c222",
+    "reference_examples.py": "4ec2ef71f8f8df180d7a15baf336cd79da330dc5748cc78d1da59afd52a6dced",
+    "layout_examples.py": "cd8e0d1b772020831945f0ab8e2ad1c321b318a1d7843aa54b55bfe0ad74ca35",
+    "REVIEW.md": "8d6c44b02a65d28e29eb0d58deee80e8cc192fd74f7c24c2a1398f7c4b148ec6",
+    "reference_v2.py": "947a21750728f13622b1c4e6a674d457be11af8761c0146ef7258756f0291401",
+    "reference_protocol.py": "41765df4885fb62b04e44b191ef117ddb2e81f650850e9d196615b43146685ec",
+    "blind_rule_replay.py": "4f80ec3a348c408bdf11f2713d857a0bb9f0e3b2979dd26f3af05b99556fbf9f"
+  }
+}

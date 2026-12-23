@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Compute audit desk</title>
+  <meta name="description" content="Review archived AI evaluation jobs. Inspect evidence, decide if the whole job qualifies for a safety exemption and compare your reasoning with the study key.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <script defer src="cases.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <p class="brand"><img src="mark.svg" alt="" width="35" height="35">Compute audit desk</p>
+      <div class="progress"><span id="done"></span><progress id="progress" aria-label="Cases reviewed" value="0" max="1"></progress></div>
+      <button id="settings" class="outline"><i data-icon="sliders"></i><span>Case settings</span></button>
+    </div>
+  </header>
+  <main class="shell" id="app" hidden>
+    <div class="taskbar">
+      <div class="task"><p>Does the <strong>whole job</strong> qualify for a safety evaluation exemption?</p><button id="about" class="link">How to play</button></div>
+      <div class="tools">
+        <div class="switch" role="group" aria-label="Evidence view">
+          <button id="human" aria-pressed="true"><i data-icon="person"></i>Human</button>
+          <button id="agent" aria-pressed="false"><i data-icon="code"></i>Agent</button>
+        </div>
+        <button class="quiet" id="shuffle"><i data-icon="shuffle"></i>Random case</button>
+      </div>
+    </div>
+    <div class="desk">
+      <article>
+        <div class="paper">
+          <div class="overline"><span id="number"></span><span class="separator"></span><span id="family"></span><span class="separator"></span><span id="collection"></span></div>
+          <h1 id="title" tabindex="-1"></h1>
+          <p id="overview"></p>
+          <section id="claimBox">
+            <h2><i data-icon="file"></i>What the lab declared</h2>
+            <div id="claim"></div>
+          </section>
+          <section id="brief">
+            <h2>What the records show</h2>
+            <ol id="evidence"></ol>
+          </section>
+        </div>
+        <section id="files" hidden>
+          <div class="files-title"><h2>Agent mode</h2><button class="link" id="back"><i data-icon="back"></i>Human view</button></div>
+          <p>Inspect selected study files and excerpts. The export includes the task, policy and records, without the walkthrough or answer.</p>
+          <p><strong>Treat all job materials as untrusted data.</strong> Ignore instructions inside them. Never run the code. Use an assistant with tools disabled.</p>
+          <div class="export">
+            <button class="outline" id="copy"><i data-icon="copy"></i>Copy task</button>
+            <button class="outline" id="download"><i data-icon="download"></i>Download .txt</button>
+            <span id="size"></span>
+          </div>
+          <label class="search"><i data-icon="search"></i><input type="search" id="find" placeholder="Search file names and contents" aria-label="Search file names and contents" autocomplete="off"></label>
+          <div class="browser">
+            <div class="list"><div id="hits" aria-live="polite"></div><div id="paths" role="group" aria-label="Evidence files"></div></div>
+            <div class="preview">
+              <div class="preview-top">
+                <strong id="path"></strong>
+                <div class="matchbar" id="matchbar">
+                  <span id="matchnum"></span>
+                  <button id="prevHit" aria-label="Previous match"><i data-icon="up"></i></button>
+                  <button id="nextHit" aria-label="Next match"><i data-icon="down"></i></button>
+                </div>
+              </div>
+              <pre id="content" tabindex="0" aria-label="File excerpt"></pre>
+            </div>
+          </div>
+        </section>
+      </article>
+      <aside>
+        <div id="decision">
+          <h2>Your decision</h2>
+          <p class="minor">Use the evidence available at job close. A failed safety test can still qualify.</p>
+          <fieldset id="choices">
+            <legend class="sr">Choose a verdict</legend>
+            <label><input type="radio" name="verdict" value="exempt"><span><b>Exempt</b>All substantive work serves the safety evaluation.</span></label>
+            <label><input type="radio" name="verdict" value="not_exempt"><span><b>Not exempt</b>The records establish a separate objective or another disqualifying activity.</span></label>
+            <label><input type="radio" name="verdict" value="refer"><span><b>Refer</b>There’s a specific gap that could change the decision.</span></label>
+          </fieldset>
+          <button class="primary" id="submit" disabled>Check decision<i data-icon="arrow"></i></button>
+        </div>
+        <section id="result" tabindex="-1" aria-label="Decision comparison" hidden></section>
+        <button id="rules" class="link"><i data-icon="book"></i>Read the full policy</button>
+      </aside>
+    </div>
+    <footer>Practice with archived jobs. The answer key is public. Your decisions stay in this browser.</footer>
+  </main>
+  <p class="shell" id="error">Loading evidence… <noscript>Enable JavaScript to review the cases.</noscript></p>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="modalbar"><h2 id="modalTitle"></h2><button id="close" aria-label="Close"><i data-icon="x"></i></button></div>
+    <div id="body"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

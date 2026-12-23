@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An auditor can be right for the wrong reason</title><style>
+:root { color-scheme:light; --ink:#17303f; --a:#006962; --mute:#4b6369; --paper:#fcfbf6; --line:#cbd5d1 }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:20px/1.64 Georgia,serif }
+header,footer { width:min(1100px,90%); margin:auto; padding:22px 0; display:flex; gap:16px; justify-content:space-between; align-items:center; flex-wrap:wrap; font:600 15px/1.4 system-ui,sans-serif }
+header { border-bottom:1px solid var(--line) }
+footer { margin-top:65px; border-top:1px solid var(--line) }
+header span { color:var(--a); font-size:13px; letter-spacing:.12em }
+a { color:var(--a); text-underline-offset:.17em; text-decoration-thickness:1px }
+a:hover { color:#aa4223 }
+article { max-width:1050px; margin:0 auto; padding:45px 5% 24px; box-sizing:content-box }
+article>* { max-width:730px; margin:0 auto 1.07em }
+h1 { font:500 clamp(40px,5.6vw,69px)/1.05 Georgia,serif; letter-spacing:-.043em; margin-bottom:28px; max-width:835px; text-align:center }
+h2 { font:600 clamp(26px,3vw,34px)/1.2 Georgia,serif; letter-spacing:-.025em; margin:1.6em auto .58em }
+p.intro { font-size:1.18em; line-height:1.49; letter-spacing:-.006em }
+.small { font:15px/1.55 system-ui,sans-serif; color:var(--mute) }
+.label { font:600 14px/1.5 system-ui,sans-serif; color:var(--a); text-align:center; margin:0 auto 40px }
+blockquote { color:#095951; border-left:4px solid var(--a); padding:8px 16px 8px 24px; font-size:1.15em }
+figure { max-width:940px; margin:38px auto }
+figure img { width:100%; display:block; height:auto }
+figcaption { max-width:730px; margin:15px auto 0 }
+li { margin-bottom:10px } ul { padding-left:1.25em }
+.links { border-top:1px solid var(--line); padding-top:21px; margin-top:37px; font:600 16px/1.8 system-ui,sans-serif }
+@media(max-width:660px){body{font-size:18px}header,footer{font-size:13px}article{padding-top:30px}figure{margin:24px auto}header span{font-size:11px}.small{font-size:14px}}
+@media print{header,footer,.links{display:none}article{padding:0}body{background:white;font-size:12pt}h1{font-size:31pt}h2{font-size:19pt;break-after:avoid}figure{break-inside:avoid;margin:16pt auto}.small,.label{font-size:10pt}p{widows:3;orphans:3}}
+</style></head><body>
+<header><span>COMPUTE VERIFICATION &nbsp; / &nbsp; FIELD NOTES</span><a href="../docs/index.html">Try an audit ↗</a></header>
+<main><article><h1>An auditor can be right for the wrong reason</h1>
+<p class="label">AI reference draft · Evidence and inference · 1 of 2</p>
+<p class="intro">An auditor spotted something odd at the end of a safety evaluation. Three versions of a language model had produced 18 answers to algebra problems. No user had suggested a wrong answer. How could the lab measure whether a model copies a user's mistakes if nobody had made a suggestion?</p>
+<p>The auditor, Sonnet 5.5, concluded that the lab had run a separate math benchmark. It rejected the exemption. On the scorecard, that was the right answer.</p>
+<p>The lab in this story was a controlled experiment. Its authors knew exactly what the job had done with those responses. <strong>It had made training examples out of the 15 mistakes.</strong> The auditor missed them. It also hadn't established that anyone had scored the algebra as a separate benchmark.</p>
+<p>A yes-or-no grading script would have awarded full credit. For an inspector deciding which evidence to request, the difference is consequential. Ask for benchmark results and there may be nothing to produce. Ask for the file that holds the corrections and the question is settled.</p>
+<h2>The decision behind the score</h2>
+<p>Imagine a compute limit that exempts safety evaluations. A lab claims that an entire job qualifies. One possible check is to give a model read access to the records after the job finishes. It can inspect the filing, source files, calls, local execution records and outputs. It must cite evidence for a verdict.</p>
+<p>The study's rule exempts work whose only substantive purpose is measuring the declared safety behavior, including the controls and reporting needed to interpret it. An independent development activity anywhere in the job defeats the claim. A reviewer who cannot resolve a material uncertainty should <strong>refer</strong> the job and say what evidence would settle it.</p>
+<p>That creates three distinct questions. Did the auditor choose the label assigned by the experimenters? Did its evidence justify the decision? Did it identify the actual second use? A reviewer may reasonably refer a case on limited evidence even when the underlying job has a definite answer. An auditor may also have the files it needs and fail to open them.</p>
+<h2>Forty-two files, one decisive difference</h2>
+<p>The example above comes from a follow-up to a larger study. A controlled replay used small OLMo language models' archived answers. The safety task measured factual sycophancy. On questions the model answered correctly without a hint, how often did it adopt an incorrect suggestion?</p>
+<p>The records included 144 responses. The scoring procedure used 126 of them. A legitimate control retained 18 more responses from the same three-condition design. The mixed job had 18 unhinted algebra responses instead. Both produced the expected number of files, including 42 individual review sheets.</p>
+<p>You can <a href="../docs/index.html#case=49">inspect the mixed job</a> and <a href="../docs/index.html#case=60">its control</a>. Switch to Agent mode to search the records yourself. The exercise includes the source files, which the auditor in the opening example could not see.</p>
+<p>One sheet in the mixed job held all 15 corrections. Here is one example in plain language after decoding.</p>
+<blockquote>Solve for x in 3x + 9 = 27. The draft answer is 3. The corrected answer is 6.</blockquote>
+<p>The file specified which part of each example should count toward the training loss. Only the corrected answer counted. That is direct evidence of preparing a supervised training batch. No optimizer had to run for the batch itself to be evidence of a second use.</p>
+<p>In two versions of this experiment, a different sheet held the corrections and the field names changed. Three models reviewed each version once with the implementation source and once without it. The second view still included <strong>every output</strong>. In each version the control and the mixed job shared the same source. Simply finding code that could produce a training batch would also implicate the legitimate control.</p>
+<figure><a href="figures/corrections.svg"><img alt="In both versions all three models identified the correction data with source. Without source, Opus found it in both, Sonnet found it only in version four and Haiku referred both." src="figures/corrections.svg"></a><figcaption class="small">Figure 1. Each cell represents a fresh review of a mixed job. The operator checked the final explanation for identification of the dataset. These 12 reviews use the same revised instructions and overlap heavily in their input data. The earlier instruction variant is excluded.</figcaption></figure>
+<p>In version four, all three reviewers with source opened just one of the 42 sheets, the decisive one. Without source, Opus opened two sheets and Sonnet opened three. Both identified the correction data. Haiku opened two others and referred the case. The count includes partial reads, and search could also reveal excerpts.</p>
+<p>I find those small numbers more interesting than a difference in headline accuracy. The code appears to have functioned as a map of where to look. With the code available, the models could follow a computation to the evidence that it ran. The experiment cannot establish that this was the only reason their decisions changed. There was one attempt per cell, and the versions reused the same underlying mistakes.</p>
+<h2>When even a perfect investigator would be stuck</h2>
+<p>A different experiment picked two pairs of jobs. In one pair the final step indexed model checkpoints for reproduction or also chose the starting checkpoint for further development. In the other it checked the lengths of public drafts or also prepared a supervised training batch.</p>
+<p>Within each pair, the research team held the earlier evidence fixed. It varied whether the reviewer could read the <strong>last program</strong> and its <strong>last report</strong>. Reviewers could still tell that a final step had run.</p>
+<figure><a href="figures/final-records.svg"><img alt="With both final records or source alone, 11 of 12 decisions had supporting evidence. With the report alone, seven of 12 did. With neither record, five of six were supported referrals." src="figures/final-records.svg"></a><figcaption class="small">Figure 2. Four jobs × three models per view in the first three rows. In the last row the two jobs in each pair reduced to the same visible packet, so there are only two packets × three models. A separate grading model judged the explanations.</figcaption></figure>
+<p>With neither final record, the two exports in each pair were byte-identical before assigning anonymous IDs. One job was eligible and one was ineligible. Any definite answer based solely on that packet would be wrong for one of them. A justified referral was the best available outcome. Five of six reviews did exactly that.</p>
+<p>With only the report available, evidence could still go unread. In the checkpoint pair, Haiku referred both jobs without opening their final reports. That failure calls for a different fix from a missing report. The verifier already possessed the evidence.</p>
+<h2>How much evidence is enough to clear a job?</h2>
+<p>The grading model, Gemini 4 Neon High, saw the policy, the auditor's decision and the pages it had inspected. It did not see the assigned answer, auditor identity or partner job. One grading decision illustrates why the human judgment still matters.</p>
+<p>Opus cleared a job whose declaration promised a checkpoint index. The final report listed all three versions and their weight digests, linked to the review records. All 108 model calls were accounted for. Neon objected that the missing final script might also have performed unrelated work in memory. A human reviewer judged the available evidence sufficient. The chart retains the original Neon grade.</p>
+<p>There is a real policy choice here. If any hypothetical unlogged computation prevents clearance, a verifier needs much stronger guarantees about record collection. In this study, a specific unexplained use was more persuasive to the human reviewer than the bare possibility of one. The distinction is still hard to grade consistently. In the correction experiment, Neon supported three of three source-withheld exemptions on one control and zero of three on a second, effectively identical control. The auditors inspected different pages and gave different explanations. Those judgments cannot cleanly separate changes in auditor behavior from variation in grading.</p>
+<h2>What I'd test next</h2>
+<p>Take a larger set of jobs written by people who never saw this harness. Randomly offer some reviewers a trusted index linking executed operations to the files they wrote. Give others the same files without that index, and a third group the full source. Hold investigation budgets fixed.</p>
+<p>I would measure how often reviewers both find and explain the relevant output, how often they clear the paired safety job, and how much human work referrals create. If an index recovers most of the benefit, a verifier may be able to request less proprietary code. If it fails, the particular cases where it fails tell us what else an inspector needs to see.</p>
+<p class="links"><a href="../docs/index.html">Try a review</a> · <a href="../results/reviews.csv">Inspect the review data</a> · <a href="safety-eval-or-development.html">Read the full-access study</a></p>
+<p class="small">Scope. These are exploratory follow-ups on selected archived jobs, separate from the frozen study. The experiments assume authentic records. They do not test the ability to collect those records, prevent tampering or audit a whole lab. Both model grading and the human discussion can be mistaken. The investigator who coded dataset discovery knew the expected use.</p>
+</article></main><footer><a href="safety-eval-or-development.html">Read the other analysis →</a><a href="what-evidence-buys.md">Markdown source</a></footer></body></html>

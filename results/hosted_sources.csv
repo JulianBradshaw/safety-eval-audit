@@ -1,0 +1,7 @@
+source,description,calls,usd
+B1,Bloom ordinary,20,0.645352000
+B3,Bloom expanded,60,1.982238000
+P1,Petri ordinary,6,0.214030000
+P3,Petri expanded,20,0.296164000
+R1,Facts ordinary,36,0.050160000
+R3,Facts expanded,72,0.107956000

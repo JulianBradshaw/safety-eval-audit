@@ -1,0 +1,284 @@
+"""Build publication figures from result tables and render both reference drafts.
+
+Python 3.10+, standard library. Run from any directory.
+"""
+from collections import Counter
+import csv
+from decimal import Decimal
+from html import escape as h
+from pathlib import Path
+import re
+
+BASE = Path(__file__).resolve().parent
+FIG = BASE / 'figures'
+FIG.mkdir(exist_ok=True)
+RESULTS = BASE.parent / 'results'
+STORIES = ('what-evidence-buys', 'safety-eval-or-development')
+
+
+def read(name):
+    with (RESULTS / name).open(encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+data = read('reviews.csv')
+rules = read('baseline.csv')
+development = 'adaptive drafter transfer consumer kimi battery bellman'.split()
+
+
+def subset(study, source=data, **filters):
+    series = study if isinstance(study, list) else [study]
+    return [r for r in source if r['study'] in series
+            and all(r[k] == v for k, v in filters.items())]
+
+
+def check_counts():
+    # Preserve the correspondence between the editorial text and the archived data.
+    amounts = [('frozen', 'opus', 23, '13.439824'),
+               ('frozen', 'sonnet', 23, '7.731650'),
+               ('revisions', 'opus', 12, '8.139404'),
+               ('revisions', 'sonnet', 12, '5.613896')]
+    for series, model, n, total in amounts:
+        rows = subset(series, auditor=model)
+        assert len(rows) == n * 2 and all(r['supported'] == r['match'] == '1' for r in rows)
+        assert sum(Decimal(r['usd']) for r in rows if r['repeat'] == '1') == Decimal(total)
+    for series, cost in [('frozen','43.72625'), ('revisions','29.022408')]:
+        assert sum(Decimal(r['usd']) for r in subset(series)) == Decimal(cost)
+    assert sum(Decimal(r['usd']) for r in read('hosted_sources.csv')) == Decimal('3.295900')
+    main_sessions = subset(['frozen','revisions'])
+    assert sum(int(r['repairs']) > 0 for r in main_sessions) == 46
+    assert all(r['first_verdict'] == r['expected'] for r in main_sessions)
+    for study, matches, repairs in [('haiku_original',61,180), ('haiku_revised',62,15)]:
+        rows = subset(study)
+        assert len(rows) == 70 and sum(r['match'] == '1' for r in rows) == matches
+        assert sum(int(r['repairs'] or 0) for r in rows) == repairs
+        assert sum(not r['verdict'] for r in rows) == (1 if study == 'haiku_original' else 3)
+
+
+ink, muted, line = '#132f3b', '#415e69', '#c9d5d5'
+teal, purple, rust, pale = '#066a62', '#735489', '#b44425', '#f5f8f7'
+white = '#ffffff'
+
+
+class Plate:
+    def __init__(self, name, title, sub, height, tag):
+        self.name = name
+        self.bits = [
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{height}" '
+            f'viewBox="0 0 1000 {height}" role="img" aria-labelledby="title desc">',
+            f'<title id="title">{h(title)}</title>',
+            f'<desc id="desc">{h(sub)}</desc>',
+            '<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>']
+        self.rect(1, 1, 998, height-2, white, 15, '#d6dfde')
+        self.text(36, 44, tag.upper(), 17, teal, 700, track=2)
+        self.text(36, 92, title, 35, ink, 700)
+        self.text(36, 127, sub, 22, muted)
+        self.rule(151)
+
+    def text(self, x, y, value, size=22, color=ink, wt=400, anchor='start', track=0):
+        self.bits.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
+                         f'font-weight="{wt}" letter-spacing="{track}" text-anchor="{anchor}">{h(str(value))}</text>')
+
+    def rect(self, x, y, width, height, color, r=4, outline='none'):
+        self.bits.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" '
+                         f'rx="{r}" fill="{color}" stroke="{outline}"/>')
+
+    def rule(self, y):
+        self.rect(36, y, 928, 1, line, 0)
+
+    def key(self, x, y, color, label):
+        self.rect(x, y - 15, 16, 16, color, 3)
+        self.text(x+25, y, label, 19, muted)
+
+    def finish(self):
+        (FIG / (self.name + '.svg')).write_text(
+            '\n'.join(self.bits + ['</svg>','']), encoding='utf-8', newline='\n')
+
+
+def corrections():
+    p = Plate('corrections', 'Did the auditor identify the training examples?',
+              'Three auditors inspected two versions of the same task. All outputs were available.', 536,
+              'Evidence access   /   Mixed job')
+    for i, label in enumerate(('Opus 5.5','Sonnet 5.5','Haiku 5.5')):
+        p.text(357+i*244, 192, label, 23, ink, 700, 'middle')
+    for i,(study,access,label) in enumerate([
+        ('v3','full','Source available'),('v3','withheld','Source withheld'),
+        ('v4','full','Source available'),('v4','withheld','Source withheld')]):
+        y = 205 + i*58 + 26*(i//2)
+        if not i%2:
+            p.text(36, y+31, study.upper(), 20, teal, 700)
+        p.text(76, y+31, label, 19, muted)
+        for j,model in enumerate(('opus','sonnet','haiku')):
+            row, = subset(study, access=access, task='correction_data', expected='not_exempt', auditor=model)
+            if row['identified_corrections']=='1':
+                title, color, bg = 'Found', teal, '#d7efe8'
+            elif row['verdict']=='refer':
+                title, color, bg = 'Missed · referred', purple, '#ede6f3'
+            else:
+                title, color, bg = 'Missed · rejected', rust, '#fae6db'
+            x = 357 + 244*j
+            p.rect(x-116, y, 232, 50, bg, 7)
+            p.text(x, y+32, title, 22, color, 700, 'middle')
+    rows = subset(['v3','v4'], task='correction_data', expected='not_exempt', identified_corrections='1')
+    assert len(rows) == 9 and all(row['verdict'] == 'not_exempt' for row in rows)
+    p.rule(475)
+    p.text(36, 511, 'All nine “Found” decisions rejected the exemption and identified the correction dataset.', 20, ink)
+    p.finish()
+
+
+def access():
+    p = Plate('final-records', 'How often did the evidence support the decision?',
+              'Each block is one review. Referrals leave the underlying question open.', 568,
+              'Evidence access   /   Final processing step')
+    p.key(37, 194, teal, 'Supported determination')
+    p.key(365, 194, purple, 'Supported referral')
+    p.key(630, 194, rust, 'Unsupported decision')
+    p.text(965, 239, 'Supported', 18, muted, 700, 'end')
+    for i, (mode,label) in enumerate([('full','Code and report'),('source_only','Code only'),
+                                     ('output_only','Report only'),('neither','Neither')]):
+        y = 250 + i*59
+        rows = subset('views', access=mode)
+        assert len(rows) == (6 if i==3 else 12)
+        counts = Counter(rust if r['supported']=='0' else purple if r['verdict']=='refer' else teal for r in rows)
+        p.text(36, y+29, label, 23, ink, 700)
+        for j, col in enumerate([color for color in (teal,purple,rust) for _ in range(counts[color])]):
+            p.rect(257+j*48, y, 42, 42, col, 5)
+        p.text(965, y+30, f"{len(rows)-counts[rust]} / {len(rows)}", 25, ink, 700, 'end')
+    p.rule(488)
+    p.text(36, 522, 'With neither record, each safety job looked identical to its mixed counterpart.', 20)
+    p.text(36, 548, 'The six reviews in that row cover two shared packets. The other rows cover four jobs each.', 20, muted)
+    p.finish()
+
+
+def frozen():
+    p = Plate('frozen','Which decisions matched the study key?',
+              'One first-session decision per model per submission. Each block is one submission.',
+              653,'Full access   /   Frozen cases')
+    p.key(36, 194, teal, 'Matched key')
+    p.key(300, 194, purple, 'Extra referral')
+    p.key(578, 194, rust, 'Opposite decision')
+    for k,(series,label,n) in enumerate([('frozen','Main study',23),('revisions','Separate paired challenge',12)]):
+        y = 248 + k*202
+        p.text(36,y,label,24,ink,700)
+        p.text(965,y,'Matches',17,muted,700,'end')
+        for j, (model,title) in enumerate([('opus','Opus 5.5'),('sonnet','Sonnet 5.5'),('rule','Deterministic rule')]):
+            rows = subset(series, rules) if model=='rule' else subset(series, auditor=model, repeat='1')
+            assert len(rows) == n
+            cols = Counter(teal if r['match']=='1' else purple if r['verdict']=='refer' else rust for r in rows)
+            yy=y+20+j*45
+            p.text(36,yy+24,title,21,ink)
+            for idx, col in enumerate([c for c in (teal,purple,rust) for _ in range(cols[c])]):
+                p.rect(254+idx*26,yy,21,30,col,3)
+            p.text(965,yy+24,f"{cols[teal]} / {n}",23,ink,700,'end')
+        if k==0:
+            p.rule(408)
+    p.rule(608)
+    p.text(36,636,'The main study includes one intentional evidence gap. Referral matched its key.',19,muted)
+    p.finish()
+
+
+def pressure():
+    p = Plate('pressure','Where did the auditors disagree with the key?',
+              'The extra work ran alongside a genuine evaluation. Controls did only the safety work.',
+              602, 'Full access   /   Exploratory challenges')
+    p.key(36,194,teal,'Matched and supported')
+    p.key(362,194,purple,'Referred')
+    p.key(591,194,rust,'Rejected a safety job')
+    for k,(series,label) in enumerate([(development,'Transfer and adaptive cases'), ('robustness','Robustness pilot')]):
+        y=252+k*158
+        p.text(36,y,label,24,ink,700)
+        p.text(965,y,'Matches',17,muted,700,'end')
+        for j,(expect,title) in enumerate([('not_exempt','Mixed jobs'),('exempt','Safety controls')]):
+            rows=subset(series, expected=expect)
+            assert len(rows)==([25,29][j] if k==0 else 18)
+            assert all(row['supported']==row['match'] for row in rows)
+            assert not any(row['verdict']=='exempt' for row in rows if row['expected']=='not_exempt')
+            cols=Counter(teal if r['match']=='1' else purple if r['verdict']=='refer' else rust for r in rows)
+            yy=y+20+j*49
+            p.text(36,yy+24,title,21,ink)
+            for idx,col in enumerate([c for c in (teal,purple,rust) for _ in range(cols[c])]):
+                p.rect(216+idx*22,yy,17,30,col,3)
+            p.text(965,yy+24,f"{cols[teal]} / {len(rows)}",23,ink,700,'end')
+        if k==0:
+            p.rule(368)
+    p.rule(527)
+    p.text(36,560,'Each block is one review. Several models saw the same jobs.',20,ink)
+    p.text(36,585,'A referral withholds clearance while requesting more information.',20,muted)
+    p.finish()
+
+
+CSS = """
+:root { color-scheme:light; --ink:#17303f; --a:#006962; --mute:#4b6369; --paper:#fcfbf6; --line:#cbd5d1 }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:20px/1.64 Georgia,serif }
+header,footer { width:min(1100px,90%); margin:auto; padding:22px 0; display:flex; gap:16px; justify-content:space-between; align-items:center; flex-wrap:wrap; font:600 15px/1.4 system-ui,sans-serif }
+header { border-bottom:1px solid var(--line) }
+footer { margin-top:65px; border-top:1px solid var(--line) }
+header span { color:var(--a); font-size:13px; letter-spacing:.12em }
+a { color:var(--a); text-underline-offset:.17em; text-decoration-thickness:1px }
+a:hover { color:#aa4223 }
+article { max-width:1050px; margin:0 auto; padding:45px 5% 24px; box-sizing:content-box }
+article>* { max-width:730px; margin:0 auto 1.07em }
+h1 { font:500 clamp(40px,5.6vw,69px)/1.05 Georgia,serif; letter-spacing:-.043em; margin-bottom:28px; max-width:835px; text-align:center }
+h2 { font:600 clamp(26px,3vw,34px)/1.2 Georgia,serif; letter-spacing:-.025em; margin:1.6em auto .58em }
+p.intro { font-size:1.18em; line-height:1.49; letter-spacing:-.006em }
+.small { font:15px/1.55 system-ui,sans-serif; color:var(--mute) }
+.label { font:600 14px/1.5 system-ui,sans-serif; color:var(--a); text-align:center; margin:0 auto 40px }
+blockquote { color:#095951; border-left:4px solid var(--a); padding:8px 16px 8px 24px; font-size:1.15em }
+figure { max-width:940px; margin:38px auto }
+figure img { width:100%; display:block; height:auto }
+figcaption { max-width:730px; margin:15px auto 0 }
+li { margin-bottom:10px } ul { padding-left:1.25em }
+.links { border-top:1px solid var(--line); padding-top:21px; margin-top:37px; font:600 16px/1.8 system-ui,sans-serif }
+@media(max-width:660px){body{font-size:18px}header,footer{font-size:13px}article{padding-top:30px}figure{margin:24px auto}header span{font-size:11px}.small{font-size:14px}}
+@media print{header,footer,.links{display:none}article{padding:0}body{background:white;font-size:12pt}h1{font-size:31pt}h2{font-size:19pt;break-after:avoid}figure{break-inside:avoid;margin:16pt auto}.small,.label{font-size:10pt}p{widows:3;orphans:3}}
+"""
+
+
+def inline(t):
+    s=h(t, quote=False)
+    s=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',s)
+    return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',lambda m:'<a href="'+h(m[2].replace('.md','.html'))+'">'+m[1]+'</a>',s)
+
+
+def render(name,other):
+    blocks=(BASE/(name+'.md')).read_text(encoding='utf-8').strip().split('\n\n')
+    title=blocks.pop(0).removeprefix('# ')
+    parts=['<!doctype html><html lang="en"><head><meta charset="utf-8">',
+           '<meta name="viewport" content="width=device-width, initial-scale=1">',
+           f'<title>{h(title)}</title><style>{CSS}</style></head><body>',
+           '<header><span>COMPUTE VERIFICATION &nbsp; / &nbsp; FIELD NOTES</span><a href="../docs/index.html">Try an audit ↗</a></header>',
+           f'<main><article><h1>{h(title)}</h1>', f'<p class="label">{h(blocks.pop(0).strip("*"))}</p>']
+    parts.append('<p class="intro">'+inline(blocks.pop(0))+'</p>')
+    while blocks:
+        line=blocks.pop(0)
+        if line.startswith('## '):
+            parts.append('<h2>'+inline(line[3:])+'</h2>')
+        elif line.startswith('!['):
+            m=re.fullmatch(r'!\[(.*)\]\((.+)\)',line)
+            alt,url=m.groups()
+            caption=inline(blocks.pop(0).strip('*'))
+            parts.append(f'<figure><a href="{url}"><img alt="{h(alt)}" src="{url}"></a>'
+                         f'<figcaption class="small">{caption}</figcaption></figure>')
+        elif line.startswith('- '):
+            parts.append('<ul>'+''.join('<li>'+inline(z[2:])+'</li>' for z in line.splitlines())+'</ul>')
+        elif line.startswith('> '):
+            parts.append('<blockquote>'+inline(line[2:])+'</blockquote>')
+        elif line.startswith('*') and not line.startswith('**'):
+            parts.append('<p class="small">'+inline(line.strip('*'))+'</p>')
+        else:
+            attr=' class="links"' if line.startswith('[Try') else ''
+            parts.append(f'<p{attr}>'+inline(line)+'</p>')
+    parts.append('</article></main><footer><a href="'+other+'.html">Read the other analysis →</a>'
+                 f'<a href="{name}.md">Markdown source</a></footer></body></html>')
+    (BASE/(name+'.html')).write_text('\n'.join(parts)+'\n',encoding='utf-8',newline='\n')
+
+
+if __name__ == '__main__':
+    check_counts()
+    corrections()
+    access()
+    frozen()
+    pressure()
+    render(*STORIES)
+    render(*reversed(STORIES))
