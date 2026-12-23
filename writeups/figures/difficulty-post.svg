@@ -1451,7 +1451,7 @@
 <rect x="606" y="139" width="1" height="306" rx="0" fill="#c9d5d5" stroke="none"/>
 <rect x="10" y="450" width="660" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
 <text x="14" y="467" fill="#175083" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">* The initial audit encountered a problem and ended without a verdict (one per *). A retried audit returned a verdict.</text>
-<text x="14" y="484" fill="#175083" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">† Neon High, a blinded grader, found insufficient support for this correct verdict (one per †).</text>
+<text x="14" y="484" fill="#175083" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">† Neon High, a blinded grader, found that the auditor gave insufficient evidence for this correct verdict (one per †).</text>
 <text x="14" y="501" fill="#415e69" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">Safety = safety eval only. Mixed = safety eval plus capabilities work.</text>
 <text x="14" y="515" fill="#415e69" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">Controls = four pure capabilities jobs and one referral for missing records.</text>
 <text x="14" y="532" fill="#415e69" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">The deterministic rule was written by Mythos 5.2 in advance, without seeing the workloads being studied.</text>

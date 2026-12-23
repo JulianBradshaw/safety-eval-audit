@@ -440,7 +440,7 @@ def narrow_difficulty(grid, names, title, desc, notes, blues):
     y = 467
     post_notes = [
         [' '.join(notes[0])],
-        ['† Neon High, a blinded grader, found insufficient support for this correct verdict (one per †).'],
+        ['† Neon High, a blinded grader, found that the auditor gave insufficient evidence for this correct verdict (one per †).'],
         notes[2],
         [' '.join(notes[3])],
         notes[4],
