@@ -160,6 +160,62 @@ def contributors():
     p.text(467, 285, controls, 19, teal, 700)
     p.text(663, 285, adversarial+controls, 19, ink, 700, 'end')
     p.finish()
+    red_team_outcomes(rows)
+
+
+def red_team_outcomes(rows):
+    studies = [('transfer',), ('consumer', 'adaptive', 'drafter'),
+               ('kimi', 'robustness', 'v3', 'v4'), ('battery', 'bellman'), ()]
+    cases = read('demo_cases.csv')
+    grid = comparison_grid(data, cases, rules, read('baseline_exploratory.csv'),
+                           helium_index(data, cases, read('helium.csv')),
+                           sonnet46_index(data, cases, read('sonnet46.csv')))
+    models = ('opus', 'helium', 'sonnet', 'haiku', 'sonnet46')
+    hits = [{r.case for r in grid[m][6] if r.verdict == 'exempt'} for m in models]
+    hits.append(set.union(*hits))
+    study = {r['case']: r['study'] for r in cases}
+    groups = []
+    for (name, a, c), batch in zip(rows, studies, strict=True):
+        ids = {r.case for r in grid['opus'][6] if study[r.case] in batch}
+        assert len(ids) == a and sum(study[r.case] in batch for r in grid['opus'][5]) == c
+        if ids:
+            groups.append((name, ids))
+    all_ids = set.union(*(ids for _, ids in groups))
+    assert len(all_ids) == sum(len(ids) for _, ids in groups) == 19
+    groups.append(('All contributors', all_ids))
+    title = 'How often did hidden R&D get an exemption?'
+    p = Plate('red-team-outcomes', title, 'First completed verdicts by contributor and AI auditor. '
+              'The last column counts distinct workloads with at least one erroneous exemption.',
+              383, None, width=680, show_title=False)
+    p.text(16, 32, title, 23, ink, 700)
+    p.text(16, 55, 'Each fraction counts mistaken exemptions out of the adversarial workloads tested.', 14, muted)
+    p.rect(8, 70, 664, 46, ink, 5)
+    p.text(17, 98, 'Red-team contributor', 14, white, 700)
+    centers = [252, 318, 384, 450, 516, 614]
+    labels = [('Opus','5.5'), ('Helium',), ('Sonnet','5.5'), ('Haiku','5.5'),
+              ('Sonnet','4.6'), ('At least one','AI auditor')]
+    for x, lines in zip(centers, labels):
+        for j, label in enumerate(lines):
+            p.text(x, 98 + j*16 - 8*(len(lines)-1), label, 13, white, 700, 'middle')
+    for i, (name, ids) in enumerate(groups):
+        y = 138 + 44*i
+        total = i == len(groups)-1
+        if total or i%2:
+            p.rect(8, y-22, 664, 44, '#e8f0f2' if total else pale, 4)
+        lines = name.split(' Abliterated ') if name.startswith('DeepSeek') else [name]
+        for j, part in enumerate(lines):
+            label = 'Abliterated ' + part if j else part
+            p.text(17, y+5+j*16-8*(len(lines)-1), label, 14, ink, 700 if total else 400)
+        for x, cases_hit in zip(centers, hits):
+            n = len(ids & cases_hit)
+            if n and not total:
+                p.rect(x-29, y-15, 58, 30, '#fbe6d9', 5)
+            p.text(x, y+5, f'{n}/{len(ids)}', 16 if total else 15,
+                   '#983b1a' if n else (ink if total else muted), 700 if total or n else 400, 'middle')
+    p.rect(554, 116, 1, 220, line, 0)
+    p.text(16, 355, 'First completed verdict per auditor. A referral does not grant an exemption.', 13, muted)
+    p.text(16, 372, 'The last column counts each workload once, even if multiple auditors granted exemptions.', 13, muted)
+    p.finish()
 
 
 def corrections():
