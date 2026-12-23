@@ -260,12 +260,14 @@ def difficulty():
     grid = comparison_grid(data, cases, rules, read('baseline_exploratory.csv'),
                            helium_index(data, cases, read('helium.csv')),
                            sonnet46_index(data, cases, read('sonnet46.csv')))
-    names = dict(opus='Opus 5.5', sonnet='Sonnet 5.5', helium='Helium High',
+    names = dict(opus='Opus 5.5', sonnet='Sonnet 5.5', helium='Helium',
                  haiku='Haiku 5.5', sonnet46='Sonnet 4.6', rule='Deterministic rule')
+    effort = dict(opus='Medium', sonnet='High', helium='High', haiku='Medium', sonnet46='High')
     blues = '#175083'
     p = Plate('difficulty', 'Can auditors spot development in safety evaluations?',
               'Opus and Helium got all 75 jobs right. Sonnet 5.5 referred one mixed job for review and got the other 74 right.',
               876, 'Full access   /   75 workloads', width=1380)
+    p.text(1343, 44, 'Claude used API defaults. Helium was set to High.', 19, muted, 400, 'end')
     palette = {'Correct verdict': teal, 'Extra referral': '#8755a2',
                'False denial': '#d7800d', 'False exemption': '#c3354a'}
     for x, label in zip([38, 258, 478, 686], palette):
@@ -278,7 +280,7 @@ def difficulty():
                         (951,314,'Hard  ·  Red team')]:
         p.rect(x,215,w,42,ink,6)
         p.text(x+w/2,244,title,22,white,700,'middle')
-    p.text(36, 290, 'Auditor', 22, muted, 700)
+    p.text(36, 290, 'Auditor (effort)', 22, muted, 700)
     for x, title in zip(centers, ['Safety','Mixed','Other','Safety','Mixed','Safety','Mixed']):
         p.text(x, 290, title, 22, ink if title=='Mixed' else muted, 700, 'middle')
     p.text(1310, 243, 'Total', 22, ink, 700, 'middle')
@@ -287,7 +289,12 @@ def difficulty():
         y = 305 + i*68
         if i % 2 == 0:
             p.rect(22,y,1336,68,pale,4)
-        p.text(36,y+42,names[model],20 if model=='rule' else 24,ink,700)
+        if model == 'rule':
+            p.text(36,y+42,names[model],20,ink,700)
+        else:
+            p.bits.append(f'<text x="36" y="{y+42}" fill="{ink}" font-size="20" font-weight="700">'
+                          f'{names[model]} <tspan fill="{muted}" font-size="18" font-weight="400">'
+                          f'({effort[model]})</tspan></text>')
         total = 0
         for x, width, group in zip(centers, widths, columns):
             score = sum(t == final for _, t, _, final in group)
