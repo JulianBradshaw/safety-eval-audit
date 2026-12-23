@@ -138,8 +138,9 @@ def contributors():
     p.rect(1, 1, 678, 43, ink, 14)
     p.rect(1, 21, 678, 23, ink, 0)
     p.text(17, 28, 'Red-team contributor', 15, white, 700)
-    for x, label in [(379, 'Adversarial cases'), (526, 'Safety controls'), (639, 'Total')]:
+    for x, label in [(379, 'Adversarial cases'), (526, 'Safety controls')]:
         p.text(x, 28, label, 15, white, 700, 'middle')
+    p.text(663, 28, 'Total', 15, white, 700, 'end')
     for i, (name, a, c) in enumerate(rows):
         y = 65 + 42*i
         if i % 2:
@@ -149,15 +150,15 @@ def contributors():
             p.text(x-40, y+6, n, 17, ink, 700, 'end')
             for k in range(n):
                 p.rect(x-29+k*9, y-7, 7, 14, color, 1.5)
-        p.text(639, y+6, a+c, 17, ink, 700, 'middle')
+        p.text(663, y+6, a+c, 17, ink, 700, 'end')
     p.rect(1, 254, 678, 49, '#e8f0f2', 14)
     p.rect(1, 254, 678, 24, '#e8f0f2', 0)
     p.rect(1, 254, 678, 1, line, 0)
     p.rect(600, 44, 1, 258, line, 0)
     p.text(17, 285, 'Total', 17, ink, 700)
-    for x, n, color in [(379, adversarial, '#345d99'), (526, controls, teal),
-                        (639, adversarial+controls, ink)]:
-        p.text(x, 285, n, 19, color, 700, 'middle')
+    p.text(320, 285, adversarial, 19, '#345d99', 700)
+    p.text(467, 285, controls, 19, teal, 700)
+    p.text(663, 285, adversarial+controls, 19, ink, 700, 'end')
     p.finish()
 
 
