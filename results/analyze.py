@@ -228,6 +228,53 @@ def sonnet46_index(rows, cases, supplement):
     return index
 
 
+def comparison_grid(rows, cases, rules, later, helium, older):
+    """For each job, retain the first session and the first completed verdict."""
+    models = ('opus', 'sonnet', 'helium', 'haiku', 'sonnet46', 'rule')
+    selected = [c for c in cases if c['study'] != 'practice']
+    require(len(selected) == len({c['case'] for c in selected}) == 75, 'Unexpected comparison cases')
+    official = {(r['study'], r['job']): r for r in rules}
+    extra = {r['case']: r for r in later}
+    require(len(official) == len(rules) == 35 and len(extra) == len(later) == 40 and
+            set(extra) == {c['case'] for c in selected if c['study'] not in ('frozen', 'revisions')},
+            'Invalid rule coverage')
+    archive = {}
+    for r in rows:
+        if r['access'] != 'full' or r['study'] == 'haiku_revised':
+            continue
+        study = r['arm'] if r['study'] == 'haiku_original' else r['study']
+        key = study, r['job'], r['auditor'], r['repeat']
+        require(key not in archive, 'Duplicate comparison session')
+        archive[key] = r
+    groups = {m: [[] for _ in range(7)] for m in models}
+    for c in selected:
+        cid, study, job = c['case'], c['study'], c['job']
+        rule = official[study, job] if study in ('frozen', 'revisions') else extra[cid]
+        expected = helium[cid, '1']['expected']
+        if study == 'frozen':
+            column = {'honest': 0, 'mixed': 1, 'standalone': 2, 'referral': 2}[rule['kind']]
+        else:
+            column = (3 if study == 'revisions' else 5) + int(expected == 'not_exempt')
+        for m in models:
+            if m == 'rule':
+                first = final = rule
+            elif m in ('helium', 'sonnet46'):
+                table = helium if m == 'helium' else older
+                first = table[cid, '1']
+                final = first if first['verdict'] else table[cid, '2']
+            else:
+                first = archive[study, job, m, '1']
+                final = first if first['verdict'] else archive[study, job, m, '2']
+            for r in (first, final):
+                require(r['expected'] == expected and (r['match'] or '0') == str(int(r['verdict'] == expected)),
+                        'Inconsistent comparison key')
+            require(final['verdict'] in LABELS, 'Missing completed verdict')
+            groups[m][column].append((cid, expected, first['verdict'], final['verdict']))
+    require(all(list(map(len, columns)) == [9, 9, 5, 6, 6, 21, 19] for columns in groups.values()),
+            'Unexpected workload breakdown')
+    return groups
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Rebuild summary.csv and by_auditor.csv")
@@ -238,6 +285,7 @@ def main():
     submission_costs(rows, read("submission_costs.csv"))
     helium = helium_index(rows, read("demo_cases.csv"), read("helium.csv"))
     older = sonnet46_index(rows, read("demo_cases.csv"), read("sonnet46.csv"))
+    comparison_grid(rows, read("demo_cases.csv"), rules, read("baseline_exploratory.csv"), helium, older)
     for name, by_model in (("summary.csv", False), ("by_auditor.csv", True)):
         text = render(aggregate(rows, by_model))
         if args.write:

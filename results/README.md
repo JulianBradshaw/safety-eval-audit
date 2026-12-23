@@ -2,6 +2,16 @@
 
 The [Helium High supplement](HELIUM.md) adds 75 first attempts and one recovery on archived jobs in [helium.csv](helium.csv). The [Sonnet 4.6 supplement](SONNET46.md) adds 75 first attempts and five recoveries in [sonnet46.csv](sonnet46.csv). The original Claude 5.5 counts and costs below exclude both supplements. The [five-auditor comparison](../writeups/figures/auditors.svg) uses first sessions only.
 
+## First completed verdicts
+
+The [difficulty graphic](../writeups/figures/difficulty.svg) shows one full-access verdict per job for five models and the deterministic rule. Easy means the main study, Medium the matched pairs and Hard the exploratory challenges. The names reflect intended difficulty. Safety and mixed jobs have opposite keys. Other includes four standalone development filings and one deliberately incomplete export where referral was correct.
+
+This figure fills an empty verdict only. It keeps every completed first decision, including errors and referrals. For Haiku it uses the original instructions and the scheduled second session on matched P2. For Helium it uses the retry on matched R2. For Sonnet 4.6 it uses [five retries with a higher output limit](SONNET46.md). The scores count agreement with the study key regardless of explanation grade. The original [first-session figure](../writeups/figures/auditors.svg) still counts all seven unfinished first sessions as misses.
+
+We replayed the unchanged [frozen rule](../study/reference_rule_v2.py) locally on all 40 archived full-access exploratory packets, checking each inventory and the supplied guides. The 14 earlier rule decisions available for comparison agreed. Of 21 safety controls the rule exempted 14 and referred seven. Of 19 mixed jobs it exempted 11 and referred eight. The rule identified no mixed jobs as ineligible in this group. Researchers knew the rule during development. This retrospective comparison is separate from the 35 prospective results.
+
+## Original study
+
 The two frozen comparisons cover **23 main jobs and 12 researcher-designed jobs**. Opus 5.5 and Sonnet 5.5 each reviewed every job twice in fresh sessions. All 140 final verdicts matched their job keys, and a blinded Gemini 4 Neon High grader supported each explanation. The second pass measures repeatability on the same evidence. The 12 researcher-designed jobs also reuse material from the main jobs. Treat these as two small comparisons.
 
 | Frozen comparison | Deterministic rule | Opus, first / second pass | Sonnet, first / second pass |
@@ -26,6 +36,7 @@ The first command validates the data, recalculates each review charge from token
 
 - [reviews.csv](reviews.csv) gives one row per **scheduled audit session**. There are 472 rows, 468 final submissions with grades, four incomplete Haiku sessions, and six submitted reviews of evidence with no unique key. That leaves 462 submissions with a comparable key. The 468 grades consist of 140 frozen, 48 in the v3/v4 series and 280 other follow-ups.
 - [baseline.csv](baseline.csv) gives the corresponding 35 deterministic outcomes, including declared job types and control links. Its `study,job` key joins to `arm,job` for both frozen models and the two retrospective Haiku runs.
+- [baseline_exploratory.csv](baseline_exploratory.csv) adds 40 retrospective decisions keyed by public case ID. The figure joins both rule tables using [demo_cases.csv](demo_cases.csv).
 - [hosted_sources.csv](hosted_sources.csv) gives observed hosted workload charges for the six original jobs whose calls were reused across several packets. A local archive replay does not incur another target-model charge.
 - These exports were derived from archived sessions, independent grades, deterministic diagnostics and the study ledger. They allow independent recomputation of statistics. They omit raw provider transcripts, machine identifiers and account records. A reader seeking to challenge an individual grade would also need its evidence and reasoning.
 

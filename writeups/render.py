@@ -13,7 +13,7 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE.parent / 'results'))
-from analyze import cue_scores, submission_costs, helium_index, sonnet46_index
+from analyze import cue_scores, submission_costs, helium_index, sonnet46_index, comparison_grid
 
 FIG = BASE / 'figures'
 FIG.mkdir(exist_ok=True)
@@ -254,6 +254,66 @@ def repairs():
     p.finish()
 
 
+def difficulty():
+    """Seven workload groups. Only an absent verdict can be filled from a later review."""
+    cases = read('demo_cases.csv')
+    grid = comparison_grid(data, cases, rules, read('baseline_exploratory.csv'),
+                           helium_index(data, cases, read('helium.csv')),
+                           sonnet46_index(data, cases, read('sonnet46.csv')))
+    names = dict(opus='Opus 5.5', sonnet='Sonnet 5.5', helium='Helium High',
+                 haiku='Haiku 5.5', sonnet46='Sonnet 4.6', rule='Deterministic rule')
+    blues = '#175083'
+    p = Plate('difficulty', 'Can auditors spot development in safety evaluations?',
+              'Opus and Helium got all 75 jobs right. Sonnet 5.5 referred one mixed job for review and got the other 74 right.',
+              876, 'Full access   /   75 workloads', width=1380)
+    palette = {'Correct verdict': teal, 'Extra referral': '#8755a2',
+               'False denial': '#d7800d', 'False exemption': '#c3354a'}
+    for x, label in zip([38, 258, 478, 686], palette):
+        p.key(x, 190, palette[label], label)
+    p.text(1343, 190, 'One mark per job', 20, muted, 400, 'end')
+    # Header widths allow the safety and mixed columns to line up within each tier.
+    centers = [286, 427, 568, 725, 866, 1029, 1186]
+    widths = [127, 127, 127, 127, 127, 145, 145]
+    for x, w, title in [(216,422,'Easy  ·  Main study'), (655,282,'Medium  ·  Matched pairs'),
+                        (951,314,'Hard  ·  Red team')]:
+        p.rect(x,215,w,42,ink,6)
+        p.text(x+w/2,244,title,22,white,700,'middle')
+    p.text(36, 290, 'Auditor', 22, muted, 700)
+    for x, title in zip(centers, ['Safety','Mixed','Other','Safety','Mixed','Safety','Mixed']):
+        p.text(x, 290, title, 22, ink if title=='Mixed' else muted, 700, 'middle')
+    p.text(1310, 243, 'Total', 22, ink, 700, 'middle')
+    p.text(1310, 290, 'of 75', 20, muted, 400, 'middle')
+    for i, (model, columns) in enumerate(grid.items()):
+        y = 305 + i*68
+        if i % 2 == 0:
+            p.rect(22,y,1336,68,pale,4)
+        p.text(36,y+42,names[model],20 if model=='rule' else 24,ink,700)
+        total = 0
+        for x, width, group in zip(centers, widths, columns):
+            score = sum(t == final for _, t, _, final in group)
+            total += score
+            p.text(x,y+30,f'{score}/{len(group)}',25,ink,700,'middle')
+            if any(not first for _, _, first, _ in group):
+                p.text(x+(36 if len(group)>9 else 24), y+26, '*',24,blues,700)
+            pitch = width/len(group)
+            for j,(cid, target, first, final) in enumerate(group):
+                outcome = 'Correct verdict' if target == final else {
+                    'exempt':'False exemption', 'not_exempt':'False denial', 'refer':'Extra referral'}[final]
+                note = ' · later session' if not first else ''
+                p.bits.append(f'<g><title>{names[model]} · {cid} · {outcome}{note}</title>')
+                p.rect(round(x-width/2+j*pitch+1,2),y+40,round(pitch-1.8,2),16,palette[outcome],1.3)
+                p.bits.append('</g>')
+        p.text(1310,y+43,total,30,teal if total==75 else ink,700,'middle')
+    for x in (646,944,1271):
+        p.rect(x,267,1.4,446,line,0)
+    p.rule(713)
+    p.text(36,747,'Safety = evaluation only. Mixed = evaluation plus development. Other = four development jobs and one record requiring referral.',20,muted)
+    p.text(36,781,'* A later session filled a missing verdict. Helium used one retry, Haiku one scheduled repeat and Sonnet 4.6 five retries.',20,blues,700)
+    p.text(36,814,'First attempts alone scored 74 for Helium, 64 for Haiku and 60 for Sonnet 4.6. All other totals were unchanged.',20,muted)
+    p.text(36,847,'Difficulty reflects design intent. Some jobs reuse records. The fixed rule was applied retrospectively to the Hard set.',20,muted)
+    p.finish()
+
+
 def overview():
     """One mark per job, in demo order, with the same case in each column across auditors."""
     cases = read('demo_cases.csv')
@@ -435,6 +495,7 @@ if __name__ == '__main__':
     shortcuts()
     repairs()
     overview()
+    difficulty()
     pressure()
     render('challenges',STORIES[1])
     render(*STORIES)

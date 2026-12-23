@@ -16,6 +16,23 @@ class Results(unittest.TestCase):
         cls.rules = analysis.read("baseline.csv")
         cls.sources = analysis.read("hosted_sources.csv")
 
+    def test_comparison_grid(self):
+        cases = analysis.read("demo_cases.csv")
+        helium = analysis.helium_index(self.rows, cases, analysis.read("helium.csv"))
+        older = analysis.sonnet46_index(self.rows, cases, analysis.read("sonnet46.csv"))
+        later = analysis.read("baseline_exploratory.csv")
+        grid = analysis.comparison_grid(self.rows, cases, self.rules, later, helium, older)
+        for m, counts in {"opus": (75, 75), "sonnet": (74, 74), "helium": (74, 75),
+                          "haiku": (64, 65), "sonnet46": (60, 64), "rule": (35, 35)}.items():
+            jobs = [row for col in grid[m] for row in col]
+            self.assertEqual(tuple(sum(row[1] == row[i] for row in jobs) for i in (2, 3)), counts)
+            self.assertTrue(all(not first or first == final for _, _, first, final in jobs))
+        self.assertEqual([sum(row[1] == row[3] for row in col) for col in grid["rule"]],
+                         [9, 3, 3, 6, 0, 14, 0])
+        self.assertEqual(sum(row[3] == "refer" for row in grid["rule"][6]), 8)
+        with self.assertRaises(ValueError):
+            analysis.comparison_grid(self.rows, cases, self.rules, later[:-1], helium, older)
+
     def test_helium_supplement(self):
         cases, data = analysis.read("demo_cases.csv"), analysis.read("helium.csv")
         index = analysis.helium_index(self.rows, cases, data)

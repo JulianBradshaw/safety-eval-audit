@@ -26,6 +26,8 @@ The exercise is open-book. Human summaries are editorial, and agent packets cont
 
 ![First sessions across 75 jobs. Opus 5.5 matched 75 verdicts, Sonnet 5.5 and Helium each matched 74, Haiku 5.5 matched 64 and Sonnet 4.6 matched 60.](writeups/figures/auditors.svg)
 
+[Compare safety-only and mixed jobs by difficulty](writeups/figures/difficulty.svg) · [How partial reviews and retries are counted](results/README.md#first-completed-verdicts)
+
 Opus 5.5 and Sonnet 5.5 each matched the expected verdict on all 23 main jobs and all 12 separate challenges. Both repeated the result in fresh sessions. A separate model grader supported all 140 final explanations. The [fixed rule](writeups/figures/frozen.svg) matched 15 of 23 and 6 of 12. Across these two comparisons it referred seven ineligible submissions and exempted seven. The challenge designers knew the rule. Repeats reuse the same evidence, and paired submissions share model calls.
 
 On 40 exploratory jobs with full access, Opus matched 40 keys, Sonnet 5.5 matched 39 and Haiku 35. In [one case](docs/index.html#case=later-F31) Haiku granted an exemption for work that independently learned divisibility rules. The other two auditors disagreed about whether the record justified a denial or a referral.
@@ -50,7 +52,7 @@ python study/check.py
 python writeups/render.py
 ```
 
-- [Results](results/README.md) include 472 scheduled Claude 5.5 reviews, 468 submitted decisions, six hosted workload charges and 35 deterministic comparisons. The [Helium data](results/helium.csv) separately record 75 first attempts and one retry. The [Sonnet 4.6 data](results/sonnet46.csv) record 75 first attempts and five retries.
+- [Results](results/README.md) include 472 scheduled Claude 5.5 reviews, 468 submitted decisions, six hosted workload charges and 35 original deterministic comparisons plus [40 retrospective decisions](results/baseline_exploratory.csv). The [Helium data](results/helium.csv) separately record 75 first attempts and one retry. The [Sonnet 4.6 data](results/sonnet46.csv) record 75 first attempts and five retries.
 - [Study](study/README.md) contains the rule, auditor loop, prompts, evidence interface, grading instructions and exact frozen comparator. The private provider archives and paid orchestration are excluded. Public checks reproduce the tabulation and exercise the comparator on fixtures.
 - [Reference drafts](writeups/README.md) include two AI-written essays and seven reusable SVG charts. Both essays also have standalone HTML editions.
 - [Demo index](results/demo_cases.csv) maps each exercise to its study row. One explicit development variant is practice-only. The same job under different access conditions appears once, with original decisions available after answering.
