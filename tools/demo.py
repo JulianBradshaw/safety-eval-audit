@@ -30,6 +30,9 @@ def compare(data, update=False):
     supplement = rows("helium.csv")
     helium = {(r["case"], r["attempt"]): r for r in supplement}
     assert len(helium) == len(supplement) == 76
+    older = rows("sonnet46.csv")
+    sonnet46 = {(r["case"], r["attempt"]): r for r in older}
+    assert len(older) == len(sonnet46) == 80
     cases = data["cases"]
     ids = [item["id"] for item in cases]
     assert len(set(ids)) == len(ids) == 76
@@ -63,6 +66,13 @@ def compare(data, update=False):
                 assert r["expected"] == item["verdict"]
                 entries.append({k: r[k] for k in ("verdict", "supported", "stop")})
             verdicts["helium"] = entries
+            first = sonnet46[item["id"], "1"]
+            attempts = [first]
+            if first["stop"] != "submitted":
+                attempts.append(sonnet46[item["id"], "2"])
+            assert all(r["expected"] == item["verdict"] for r in attempts)
+            verdicts["sonnet46"] = [{k: r[k] for k in ("verdict", "supported", "flagged", "stop")}
+                                     for r in attempts]
         for r in baseline:
             if (r["study"], r["job"]) == (study, job):
                 assert r["expected"] == item["verdict"]

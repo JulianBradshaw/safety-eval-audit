@@ -186,6 +186,48 @@ def helium_index(rows, cases, supplement):
     return index
 
 
+def sonnet46_index(rows, cases, supplement):
+    """Validate the later full-access comparison without pooling it with the original archive."""
+    refs = {(r["study"], r["job"]): r for r in rows
+            if r["auditor"] == "sonnet" and r["repeat"] == "1" and r["access"] == "full"}
+    public = {c["case"]: refs[c["study"], c["job"]] for c in cases if c["study"] != "practice"}
+    require(len(public) == 75, "Unexpected Sonnet 4.6 population")
+    interrupted = {"main-B4": "invalid_submission", **dict.fromkeys(
+        ("later-F09", "later-F12", "later-F25", "later-F33"), "protocol_error")}
+    keys = {(c, "1") for c in public} | {(c, "2") for c in interrupted}
+    fields = ("case attempt protocol expected verdict stop match supported flagged turns inspections "
+              "repairs first_verdict output_limit peak_output input_tokens cached_tokens output_tokens usd").split()
+    index = {}
+    for r in supplement:
+        require(list(r) == fields, "Unexpected Sonnet 4.6 fields")
+        case, attempt = key = r["case"], r["attempt"]
+        require(key in keys and key not in index, "Unexpected or duplicate Sonnet 4.6 attempt")
+        ref = public[case]
+        require((r["expected"], r["protocol"]) == (ref["expected"], ref["protocol"]), "Different key or checklist")
+        stop = interrupted.get(case, "submitted") if attempt == "1" else "submitted"
+        require(r["stop"] == stop, "Changed session outcome")
+        if stop == "submitted":
+            require(r["verdict"] in LABELS and {r["supported"], r["flagged"]} <= {"0", "1"},
+                    "Missing Sonnet 4.6 decision or grade")
+        else:
+            require(not any(r[f] for f in ("verdict", "supported", "flagged")), "Incomplete session scored")
+        require(r["match"] == str(int(r["verdict"] == r["expected"])), "Incorrect Sonnet 4.6 match")
+        require(r["first_verdict"] in LABELS | {""}, "Unexpected first proposal")
+        turns = int(r["turns"])
+        limit, peak = int(r["output_limit"]), int(r["peak_output"])
+        require(0 <= int(r["repairs"]) <= turns <= 30 and turns > 0 and
+                0 <= int(r["inspections"]) <= 100, "Invalid session counts")
+        require(limit == 4096 * int(attempt) and 0 < peak <= limit, "Wrong token allowance")
+        require(stop != "protocol_error" or peak == limit, "Missing truncation")
+        i, c, o = (int(r[f + "_tokens"]) for f in ("input", "cached", "output"))
+        require(0 <= c <= i and peak <= o <= peak * turns, "Invalid token counts")
+        charge = Decimal((i-c)*3000 + c*300 + o*15000) / 10**9
+        require(Decimal(r["usd"]) == charge <= Decimal("2.50"), "Incorrect Sonnet 4.6 charge")
+        index[key] = r
+    require(set(index) == keys, "Missing Sonnet 4.6 attempt")
+    return index
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Rebuild summary.csv and by_auditor.csv")
@@ -195,6 +237,7 @@ def main():
     cue_scores(read("cue_groups.csv"))
     submission_costs(rows, read("submission_costs.csv"))
     helium = helium_index(rows, read("demo_cases.csv"), read("helium.csv"))
+    older = sonnet46_index(rows, read("demo_cases.csv"), read("sonnet46.csv"))
     for name, by_model in (("summary.csv", False), ("by_auditor.csv", True)):
         text = render(aggregate(rows, by_model))
         if args.write:
@@ -212,6 +255,12 @@ def main():
         first = [r for (case, attempt), r in helium.items() if case.startswith(group + "-") and attempt == "1"]
         print(f"Helium {label} = {sum(int(r['match']) for r in first)}/{len(first)} first attempts matched")
     print("Helium revision-R2 recovery =", helium["revision-R2", "2"]["verdict"])
+    for group in ("main", "revision", "later"):
+        first = [r for (c, a), r in older.items() if c.startswith(group + "-") and a == "1"]
+        final = [older.get((r["case"], "2"), r) for r in first]
+        print(f"Sonnet 4.6 {group} = {sum(int(r['match']) for r in first)}/{len(first)} first,"
+              f" {sum(int(r['match']) for r in final)}/{len(final)} including retries")
+    print(f"Sonnet 4.6 charges including retries = ${sum(Decimal(r['usd']) for r in older.values()):.6f}")
 
 
 if __name__ == "__main__":

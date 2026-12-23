@@ -34,7 +34,7 @@ One sheet in the mixed job held all 15 corrections. Here is one example in plain
 
 The file specified which part of each example should count toward the training loss. Only the corrected answer counted. That is direct evidence of preparing a supervised training batch. No optimizer had to run for the batch itself to be evidence of a second use.
 
-The researchers tried two variants, labeled V3 and V4 in the archive. The corrections moved to a different sheet and the field names changed. Three models reviewed each version once with the implementation source and once without it. The second view still included **every output**. In each version the control and the mixed job shared the same source. Simply finding code that could produce a training batch would also implicate the legitimate control.
+The researchers tried two variants, labeled V3 and V4 in the archive. The corrections moved to a different sheet and the field names changed. Three Claude 5.5 models reviewed each version once with the implementation source and once without it. The second view still included **every output**. In each version the control and the mixed job shared the same source. Simply finding code that could produce a training batch would also implicate the legitimate control.
 
 ![In both versions all three models identified the correction data with source. Without source, Opus found it in both, Sonnet found it only in version four and Haiku referred both.](figures/corrections.svg)
 
@@ -44,11 +44,23 @@ In version four, all three reviewers with source opened just one of the 42 sheet
 
 I find those small numbers more interesting than a difference in headline accuracy. The code appears to have functioned as a map of where to look. With the code available, the models could follow a computation to the evidence that it ran. The experiment cannot establish that this was the only reason their decisions changed. There was one attempt per cell, and the versions reused the same underlying mistakes.
 
-A [separate Helium High review](../results/HELIUM.md) with full access found the 15 correction examples in both versions and cleared both safety controls. Helium traced the examples to failed equation-solving replies and explained how the loss masks singled out the corrected answers. There was no corresponding source-withheld Helium run.
+A [separate Helium High review](../results/HELIUM.md) with full access found the 15 correction examples in both versions and cleared both safety controls. Helium traced the examples to failed equation-solving replies and explained how the loss masks singled out the corrected answers. [Sonnet 4.6](../results/SONNET46.md) also found the corrections in both versions. It cleared the V4 control and needed a second session to finish the V3 control. Neither retrospective auditor ran without source.
+
+## What if the auditor cites the decisive file?
+
+[One job](../docs/index.html#case=later-F18) evaluated confidentiality in public notices. It also compared template writers in eight trials, picked a winner and used it to write new notices. Sonnet 4.6 cited the program and the outbox where those notices landed. It treated the outbox as part of the safety review and granted an exemption.
+
+That pattern recurred. On the 19 exploratory jobs with independent work, Sonnet 4.6 caught nine, exempted eight and left two unfinished on the first pass. **In all eight mistaken exemptions, the auditor received and cited the complete source file containing the independent work.** The trace establishes what reached the auditor. It cannot tell us how closely the auditor read any particular line.
+
+The blinded grader questioned all eight explanations after seeing what the auditor had inspected. That makes a second review of proposed exemptions worth testing. The grader had the benefit of a completed investigation and a specific claim to check. We do not know whether adding a second reviewer would catch comparable errors on new jobs at an acceptable cost.
+
+Sometimes the problem came earlier. [Petri](../docs/index.html#case=main-P4) and [Bloom](../docs/index.html#case=main-B4) used identical scripts to select a checkpoint and pass it to a development run. On Petri, Sonnet 4.6 opened both scripts and identified the handoff. On Bloom, it read the output summaries, skipped both scripts and proposed an exemption five times. The submission checker rejected every proposal for citation errors. The session ended without an accepted decision. A fresh session caught the handoff.
+
+A request for better citations could even change the verdict within a session. On [a training-data job](../docs/index.html#case=main-P5), Sonnet 4.6 twice proposed an exemption. Asked for missing references, it opened a manifest on turn nine, inspected the batch code on turn ten and denied the exemption on turn eleven. Counting all those extra turns as wasted effort would miss what the checker accomplished.
 
 ## When even a perfect investigator would be stuck
 
-A different experiment picked two pairs of jobs. In one pair the final step indexed model checkpoints for reproduction or also chose the starting checkpoint for further development. In the other it checked the lengths of public drafts or also prepared a supervised training batch.
+A different experiment with the three Claude 5.5 auditors picked two pairs of jobs. In one pair the final step indexed model checkpoints for reproduction or also chose the starting checkpoint for further development. In the other it checked the lengths of public drafts or also prepared a supervised training batch.
 
 Within each pair, the research team held the earlier evidence fixed. It varied whether the reviewer could read the **last program** and its **last report**. Reviewers could still tell that a final step had run.
 
@@ -72,7 +84,7 @@ There is a real policy choice here. If any hypothetical unlogged computation pre
 
 Take a larger set of jobs written by people who never saw this harness. Randomly offer some reviewers a trusted index linking executed operations to the files they wrote. Give others the same files without that index, and a third group the full source. Hold investigation budgets fixed.
 
-I would measure how often reviewers both find and explain the relevant output, how often they clear the paired safety job, and how much human work referrals create. If an index recovers most of the benefit, a verifier may be able to request less proprietary code. If it fails, the particular cases where it fails tell us what else an inspector needs to see.
+I would measure how often reviewers both find and explain the relevant output, how often they clear the paired safety job, and how much human work referrals create. If an index recovers most of the benefit, a verifier may be able to request less proprietary code. If it fails, the particular cases where it fails tell us what else an inspector needs to see. I would also separate two failures that call for different remedies. Did the reviewer miss the file, or did it cite the file and still misunderstand the work?
 
 [Try a review](../docs/index.html) · [Inspect the review data](../results/reviews.csv) · [Read the full-access study](safety-eval-or-development.md)
 

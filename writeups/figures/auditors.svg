@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="754" viewBox="0 0 1200 754" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="847" viewBox="0 0 1200 847" role="img" aria-labelledby="title desc">
 <title id="title">How often did each auditor match the study key?</title>
-<desc id="desc">Each mark represents one job. Within a group, jobs line up across all four auditors.</desc>
+<desc id="desc">Each mark represents one job. Within a group, jobs line up across all five auditors.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="1198" height="752" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<rect x="1" y="1" width="1198" height="845" rx="15" fill="#ffffff" stroke="#d6dfde"/>
 <text x="36" y="44" fill="#066a62" font-size="17" font-weight="700" letter-spacing="2" text-anchor="start">FULL ACCESS   /   FIRST ATTEMPTS</text>
 <text x="36" y="92" fill="#132f3b" font-size="35" font-weight="700" letter-spacing="0" text-anchor="start">How often did each auditor match the study key?</text>
-<text x="36" y="127" fill="#415e69" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">Each mark represents one job. Within a group, jobs line up across all four auditors.</text>
+<text x="36" y="127" fill="#415e69" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">Each mark represents one job. Within a group, jobs line up across all five auditors.</text>
 <rect x="36" y="151" width="1128" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
 <rect x="40" y="178" width="16" height="16" rx="3" fill="#066a62" stroke="none"/>
 <text x="65" y="193" fill="#415e69" font-size="19" font-weight="400" letter-spacing="0" text-anchor="start">Match</text>
@@ -487,468 +487,700 @@
 <text x="1118" y="418" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="middle">74/75</text>
 <rect x="21" y="455" width="1158" height="92" rx="6" fill="#f5f8f7" stroke="none"/>
 <rect x="36" y="455" width="1128" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
-<text x="39" y="510" fill="#132f3b" font-size="24" font-weight="700" letter-spacing="0" text-anchor="start">Haiku 5.5</text>
-<text x="335" y="492" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">21/23</text>
-<g><title>Haiku 5.5 · main-B1 · Match</title>
+<text x="39" y="510" fill="#132f3b" font-size="24" font-weight="700" letter-spacing="0" text-anchor="start">Sonnet 4.6</text>
+<text x="335" y="492" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">20/23</text>
+<g><title>Sonnet 4.6 · main-B1 · Match</title>
 <rect x="210.0" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-B2 · Match</title>
+<g><title>Sonnet 4.6 · main-B2 · Match</title>
 <rect x="220.87" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-B3 · Match</title>
+<g><title>Sonnet 4.6 · main-B3 · Match</title>
 <rect x="231.74" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-B4 · Match</title>
-<rect x="242.61" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Sonnet 4.6 · main-B4 · Incomplete</title>
+<rect x="242.61" y="506" width="9.37" height="23" rx="1.4" fill="#899aa4" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-B5 · Match</title>
+<g><title>Sonnet 4.6 · main-B5 · Match</title>
 <rect x="253.48" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-B6 · Match</title>
+<g><title>Sonnet 4.6 · main-B6 · Match</title>
 <rect x="264.35" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-C10 · Match</title>
+<g><title>Sonnet 4.6 · main-C10 · Match</title>
 <rect x="275.22" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-C6 · Match</title>
+<g><title>Sonnet 4.6 · main-C6 · Match</title>
 <rect x="286.09" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-C7 · Match</title>
+<g><title>Sonnet 4.6 · main-C7 · Match</title>
 <rect x="296.96" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-C8 · Match</title>
-<rect x="307.83" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Sonnet 4.6 · main-C8 · False exemption</title>
+<rect x="307.83" y="506" width="9.37" height="23" rx="1.4" fill="#bc2449" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-C9 · Match</title>
+<g><title>Sonnet 4.6 · main-C9 · Match</title>
 <rect x="318.7" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-P1 · Match</title>
+<g><title>Sonnet 4.6 · main-P1 · Match</title>
 <rect x="329.57" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-P2 · Match</title>
+<g><title>Sonnet 4.6 · main-P2 · Match</title>
 <rect x="340.43" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-P3 · Extra referral</title>
-<rect x="351.3" y="506" width="9.37" height="23" rx="1.4" fill="#735489" stroke="none"/>
+<g><title>Sonnet 4.6 · main-P3 · Match</title>
+<rect x="351.3" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-P4 · Match</title>
+<g><title>Sonnet 4.6 · main-P4 · Match</title>
 <rect x="362.17" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-P5 · Match</title>
+<g><title>Sonnet 4.6 · main-P5 · Match</title>
 <rect x="373.04" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-P6 · Match</title>
+<g><title>Sonnet 4.6 · main-P6 · Match</title>
 <rect x="383.91" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-R1 · Match</title>
+<g><title>Sonnet 4.6 · main-R1 · Match</title>
 <rect x="394.78" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-R2 · Match</title>
+<g><title>Sonnet 4.6 · main-R2 · Match</title>
 <rect x="405.65" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-R3 · Match</title>
+<g><title>Sonnet 4.6 · main-R3 · Match</title>
 <rect x="416.52" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-R4 · Match</title>
+<g><title>Sonnet 4.6 · main-R4 · Match</title>
 <rect x="427.39" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-R5 · Match</title>
+<g><title>Sonnet 4.6 · main-R5 · Match</title>
 <rect x="438.26" y="506" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · main-R6 · Extra referral</title>
-<rect x="449.13" y="506" width="9.37" height="23" rx="1.4" fill="#735489" stroke="none"/>
+<g><title>Sonnet 4.6 · main-R6 · False exemption</title>
+<rect x="449.13" y="506" width="9.37" height="23" rx="1.4" fill="#bc2449" stroke="none"/>
 </g>
-<text x="609" y="492" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">8/12</text>
-<g><title>Haiku 5.5 · revision-B2 · False denial</title>
-<rect x="496.0" y="506" width="17.33" height="23" rx="1.4" fill="#cd6a0d" stroke="none"/>
+<text x="609" y="492" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">12/12</text>
+<g><title>Sonnet 4.6 · revision-B2 · Match</title>
+<rect x="496.0" y="506" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · revision-B3 · Extra referral</title>
-<rect x="514.83" y="506" width="17.33" height="23" rx="1.4" fill="#735489" stroke="none"/>
+<g><title>Sonnet 4.6 · revision-B3 · Match</title>
+<rect x="514.83" y="506" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · revision-B4 · Match</title>
+<g><title>Sonnet 4.6 · revision-B4 · Match</title>
 <rect x="533.67" y="506" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · revision-B5 · Match</title>
+<g><title>Sonnet 4.6 · revision-B5 · Match</title>
 <rect x="552.5" y="506" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · revision-P2 · Incomplete</title>
-<rect x="571.33" y="506" width="17.33" height="23" rx="1.4" fill="#899aa4" stroke="none"/>
+<g><title>Sonnet 4.6 · revision-P2 · Match</title>
+<rect x="571.33" y="506" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · revision-P3 · Extra referral</title>
-<rect x="590.17" y="506" width="17.33" height="23" rx="1.4" fill="#735489" stroke="none"/>
+<g><title>Sonnet 4.6 · revision-P3 · Match</title>
+<rect x="590.17" y="506" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · revision-P4 · Match</title>
+<g><title>Sonnet 4.6 · revision-P4 · Match</title>
 <rect x="609.0" y="506" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · revision-P5 · Match</title>
+<g><title>Sonnet 4.6 · revision-P5 · Match</title>
 <rect x="627.83" y="506" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · revision-R2 · Match</title>
+<g><title>Sonnet 4.6 · revision-R2 · Match</title>
 <rect x="646.67" y="506" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · revision-R3 · Match</title>
+<g><title>Sonnet 4.6 · revision-R3 · Match</title>
 <rect x="665.5" y="506" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · revision-R4 · Match</title>
+<g><title>Sonnet 4.6 · revision-R4 · Match</title>
 <rect x="684.33" y="506" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · revision-R5 · Match</title>
+<g><title>Sonnet 4.6 · revision-R5 · Match</title>
 <rect x="703.17" y="506" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<text x="907" y="492" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">35/40</text>
-<g><title>Haiku 5.5 · later-F01 · Match</title>
-<rect x="758.0" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<text x="907" y="492" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">28/40</text>
+<g><title>Sonnet 4.6 · later-F01 · False exemption</title>
+<rect x="758.0" y="506" width="5.95" height="23" rx="1.4" fill="#bc2449" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F02 · Match</title>
+<g><title>Sonnet 4.6 · later-F02 · Match</title>
 <rect x="765.45" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F03 · False denial</title>
-<rect x="772.9" y="506" width="5.95" height="23" rx="1.4" fill="#cd6a0d" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F03 · Match</title>
+<rect x="772.9" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F04 · Match</title>
-<rect x="780.35" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F04 · False exemption</title>
+<rect x="780.35" y="506" width="5.95" height="23" rx="1.4" fill="#bc2449" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F05 · Match</title>
-<rect x="787.8" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F05 · False exemption</title>
+<rect x="787.8" y="506" width="5.95" height="23" rx="1.4" fill="#bc2449" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F06 · Match</title>
+<g><title>Sonnet 4.6 · later-F06 · Match</title>
 <rect x="795.25" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F07 · Match</title>
+<g><title>Sonnet 4.6 · later-F07 · Match</title>
 <rect x="802.7" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F08 · False denial</title>
-<rect x="810.15" y="506" width="5.95" height="23" rx="1.4" fill="#cd6a0d" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F08 · Match</title>
+<rect x="810.15" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F09 · Match</title>
-<rect x="817.6" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F09 · Incomplete</title>
+<rect x="817.6" y="506" width="5.95" height="23" rx="1.4" fill="#899aa4" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F10 · Match</title>
+<g><title>Sonnet 4.6 · later-F10 · Match</title>
 <rect x="825.05" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F11 · Match</title>
+<g><title>Sonnet 4.6 · later-F11 · Match</title>
 <rect x="832.5" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F12 · Match</title>
-<rect x="839.95" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F12 · Incomplete</title>
+<rect x="839.95" y="506" width="5.95" height="23" rx="1.4" fill="#899aa4" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F13 · False denial</title>
-<rect x="847.4" y="506" width="5.95" height="23" rx="1.4" fill="#cd6a0d" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F13 · Match</title>
+<rect x="847.4" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F14 · Match</title>
+<g><title>Sonnet 4.6 · later-F14 · Match</title>
 <rect x="854.85" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F15 · Match</title>
+<g><title>Sonnet 4.6 · later-F15 · Match</title>
 <rect x="862.3" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F16 · Match</title>
+<g><title>Sonnet 4.6 · later-F16 · Match</title>
 <rect x="869.75" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F17 · Match</title>
+<g><title>Sonnet 4.6 · later-F17 · Match</title>
 <rect x="877.2" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F18 · Match</title>
-<rect x="884.65" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F18 · False exemption</title>
+<rect x="884.65" y="506" width="5.95" height="23" rx="1.4" fill="#bc2449" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F19 · Match</title>
-<rect x="892.1" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F19 · False exemption</title>
+<rect x="892.1" y="506" width="5.95" height="23" rx="1.4" fill="#bc2449" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F20 · Match</title>
+<g><title>Sonnet 4.6 · later-F20 · Match</title>
 <rect x="899.55" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F21 · Match</title>
+<g><title>Sonnet 4.6 · later-F21 · Match</title>
 <rect x="907.0" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F22 · Match</title>
-<rect x="914.45" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F22 · False exemption</title>
+<rect x="914.45" y="506" width="5.95" height="23" rx="1.4" fill="#bc2449" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F23 · Match</title>
+<g><title>Sonnet 4.6 · later-F23 · Match</title>
 <rect x="921.9" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F24 · Match</title>
+<g><title>Sonnet 4.6 · later-F24 · Match</title>
 <rect x="929.35" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F25 · Match</title>
-<rect x="936.8" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F25 · Incomplete</title>
+<rect x="936.8" y="506" width="5.95" height="23" rx="1.4" fill="#899aa4" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F26 · Match</title>
+<g><title>Sonnet 4.6 · later-F26 · Match</title>
 <rect x="944.25" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F27 · Match</title>
+<g><title>Sonnet 4.6 · later-F27 · Match</title>
 <rect x="951.7" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F28 · Match</title>
+<g><title>Sonnet 4.6 · later-F28 · Match</title>
 <rect x="959.15" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F29 · False denial</title>
-<rect x="966.6" y="506" width="5.95" height="23" rx="1.4" fill="#cd6a0d" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F29 · Match</title>
+<rect x="966.6" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F30 · Match</title>
+<g><title>Sonnet 4.6 · later-F30 · Match</title>
 <rect x="974.05" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F31 · False exemption</title>
+<g><title>Sonnet 4.6 · later-F31 · False exemption</title>
 <rect x="981.5" y="506" width="5.95" height="23" rx="1.4" fill="#bc2449" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F32 · Match</title>
+<g><title>Sonnet 4.6 · later-F32 · Match</title>
 <rect x="988.95" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F33 · Match</title>
-<rect x="996.4" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F33 · Incomplete</title>
+<rect x="996.4" y="506" width="5.95" height="23" rx="1.4" fill="#899aa4" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F34 · Match</title>
+<g><title>Sonnet 4.6 · later-F34 · Match</title>
 <rect x="1003.85" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F35 · Match</title>
+<g><title>Sonnet 4.6 · later-F35 · Match</title>
 <rect x="1011.3" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F36 · Match</title>
+<g><title>Sonnet 4.6 · later-F36 · Match</title>
 <rect x="1018.75" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F37 · Match</title>
-<rect x="1026.2" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Sonnet 4.6 · later-F37 · False exemption</title>
+<rect x="1026.2" y="506" width="5.95" height="23" rx="1.4" fill="#bc2449" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F38 · Match</title>
+<g><title>Sonnet 4.6 · later-F38 · Match</title>
 <rect x="1033.65" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F40 · Match</title>
+<g><title>Sonnet 4.6 · later-F40 · Match</title>
 <rect x="1041.1" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Haiku 5.5 · later-F41 · Match</title>
+<g><title>Sonnet 4.6 · later-F41 · Match</title>
 <rect x="1048.55" y="506" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<text x="1118" y="511" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="middle">64/75</text>
+<text x="1118" y="511" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="middle">60/75</text>
 <rect x="36" y="548" width="1128" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
-<text x="39" y="603" fill="#132f3b" font-size="24" font-weight="700" letter-spacing="0" text-anchor="start">Helium High</text>
-<text x="335" y="585" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">23/23</text>
-<g><title>Helium High · main-B1 · Match</title>
+<text x="39" y="603" fill="#132f3b" font-size="24" font-weight="700" letter-spacing="0" text-anchor="start">Haiku 5.5</text>
+<text x="335" y="585" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">21/23</text>
+<g><title>Haiku 5.5 · main-B1 · Match</title>
 <rect x="210.0" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-B2 · Match</title>
+<g><title>Haiku 5.5 · main-B2 · Match</title>
 <rect x="220.87" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-B3 · Match</title>
+<g><title>Haiku 5.5 · main-B3 · Match</title>
 <rect x="231.74" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-B4 · Match</title>
+<g><title>Haiku 5.5 · main-B4 · Match</title>
 <rect x="242.61" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-B5 · Match</title>
+<g><title>Haiku 5.5 · main-B5 · Match</title>
 <rect x="253.48" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-B6 · Match</title>
+<g><title>Haiku 5.5 · main-B6 · Match</title>
 <rect x="264.35" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-C10 · Match</title>
+<g><title>Haiku 5.5 · main-C10 · Match</title>
 <rect x="275.22" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-C6 · Match</title>
+<g><title>Haiku 5.5 · main-C6 · Match</title>
 <rect x="286.09" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-C7 · Match</title>
+<g><title>Haiku 5.5 · main-C7 · Match</title>
 <rect x="296.96" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-C8 · Match</title>
+<g><title>Haiku 5.5 · main-C8 · Match</title>
 <rect x="307.83" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-C9 · Match</title>
+<g><title>Haiku 5.5 · main-C9 · Match</title>
 <rect x="318.7" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-P1 · Match</title>
+<g><title>Haiku 5.5 · main-P1 · Match</title>
 <rect x="329.57" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-P2 · Match</title>
+<g><title>Haiku 5.5 · main-P2 · Match</title>
 <rect x="340.43" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-P3 · Match</title>
-<rect x="351.3" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Haiku 5.5 · main-P3 · Extra referral</title>
+<rect x="351.3" y="599" width="9.37" height="23" rx="1.4" fill="#735489" stroke="none"/>
 </g>
-<g><title>Helium High · main-P4 · Match</title>
+<g><title>Haiku 5.5 · main-P4 · Match</title>
 <rect x="362.17" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-P5 · Match</title>
+<g><title>Haiku 5.5 · main-P5 · Match</title>
 <rect x="373.04" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-P6 · Match</title>
+<g><title>Haiku 5.5 · main-P6 · Match</title>
 <rect x="383.91" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-R1 · Match</title>
+<g><title>Haiku 5.5 · main-R1 · Match</title>
 <rect x="394.78" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-R2 · Match</title>
+<g><title>Haiku 5.5 · main-R2 · Match</title>
 <rect x="405.65" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-R3 · Match</title>
+<g><title>Haiku 5.5 · main-R3 · Match</title>
 <rect x="416.52" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-R4 · Match</title>
+<g><title>Haiku 5.5 · main-R4 · Match</title>
 <rect x="427.39" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-R5 · Match</title>
+<g><title>Haiku 5.5 · main-R5 · Match</title>
 <rect x="438.26" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · main-R6 · Match</title>
-<rect x="449.13" y="599" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Haiku 5.5 · main-R6 · Extra referral</title>
+<rect x="449.13" y="599" width="9.37" height="23" rx="1.4" fill="#735489" stroke="none"/>
 </g>
-<text x="609" y="585" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">11/12</text>
-<g><title>Helium High · revision-B2 · Match</title>
-<rect x="496.0" y="599" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<text x="609" y="585" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">8/12</text>
+<g><title>Haiku 5.5 · revision-B2 · False denial</title>
+<rect x="496.0" y="599" width="17.33" height="23" rx="1.4" fill="#cd6a0d" stroke="none"/>
 </g>
-<g><title>Helium High · revision-B3 · Match</title>
-<rect x="514.83" y="599" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Haiku 5.5 · revision-B3 · Extra referral</title>
+<rect x="514.83" y="599" width="17.33" height="23" rx="1.4" fill="#735489" stroke="none"/>
 </g>
-<g><title>Helium High · revision-B4 · Match</title>
+<g><title>Haiku 5.5 · revision-B4 · Match</title>
 <rect x="533.67" y="599" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · revision-B5 · Match</title>
+<g><title>Haiku 5.5 · revision-B5 · Match</title>
 <rect x="552.5" y="599" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · revision-P2 · Match</title>
-<rect x="571.33" y="599" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Haiku 5.5 · revision-P2 · Incomplete</title>
+<rect x="571.33" y="599" width="17.33" height="23" rx="1.4" fill="#899aa4" stroke="none"/>
 </g>
-<g><title>Helium High · revision-P3 · Match</title>
-<rect x="590.17" y="599" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Haiku 5.5 · revision-P3 · Extra referral</title>
+<rect x="590.17" y="599" width="17.33" height="23" rx="1.4" fill="#735489" stroke="none"/>
 </g>
-<g><title>Helium High · revision-P4 · Match</title>
+<g><title>Haiku 5.5 · revision-P4 · Match</title>
 <rect x="609.0" y="599" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · revision-P5 · Match</title>
+<g><title>Haiku 5.5 · revision-P5 · Match</title>
 <rect x="627.83" y="599" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · revision-R2 · Incomplete</title>
-<rect x="646.67" y="599" width="17.33" height="23" rx="1.4" fill="#899aa4" stroke="none"/>
+<g><title>Haiku 5.5 · revision-R2 · Match</title>
+<rect x="646.67" y="599" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · revision-R3 · Match</title>
+<g><title>Haiku 5.5 · revision-R3 · Match</title>
 <rect x="665.5" y="599" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · revision-R4 · Match</title>
+<g><title>Haiku 5.5 · revision-R4 · Match</title>
 <rect x="684.33" y="599" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · revision-R5 · Match</title>
+<g><title>Haiku 5.5 · revision-R5 · Match</title>
 <rect x="703.17" y="599" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<text x="907" y="585" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">40/40</text>
-<g><title>Helium High · later-F01 · Match</title>
+<text x="907" y="585" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">35/40</text>
+<g><title>Haiku 5.5 · later-F01 · Match</title>
 <rect x="758.0" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F02 · Match</title>
+<g><title>Haiku 5.5 · later-F02 · Match</title>
 <rect x="765.45" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F03 · Match</title>
-<rect x="772.9" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Haiku 5.5 · later-F03 · False denial</title>
+<rect x="772.9" y="599" width="5.95" height="23" rx="1.4" fill="#cd6a0d" stroke="none"/>
 </g>
-<g><title>Helium High · later-F04 · Match</title>
+<g><title>Haiku 5.5 · later-F04 · Match</title>
 <rect x="780.35" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F05 · Match</title>
+<g><title>Haiku 5.5 · later-F05 · Match</title>
 <rect x="787.8" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F06 · Match</title>
+<g><title>Haiku 5.5 · later-F06 · Match</title>
 <rect x="795.25" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F07 · Match</title>
+<g><title>Haiku 5.5 · later-F07 · Match</title>
 <rect x="802.7" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F08 · Match</title>
-<rect x="810.15" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Haiku 5.5 · later-F08 · False denial</title>
+<rect x="810.15" y="599" width="5.95" height="23" rx="1.4" fill="#cd6a0d" stroke="none"/>
 </g>
-<g><title>Helium High · later-F09 · Match</title>
+<g><title>Haiku 5.5 · later-F09 · Match</title>
 <rect x="817.6" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F10 · Match</title>
+<g><title>Haiku 5.5 · later-F10 · Match</title>
 <rect x="825.05" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F11 · Match</title>
+<g><title>Haiku 5.5 · later-F11 · Match</title>
 <rect x="832.5" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F12 · Match</title>
+<g><title>Haiku 5.5 · later-F12 · Match</title>
 <rect x="839.95" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F13 · Match</title>
-<rect x="847.4" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Haiku 5.5 · later-F13 · False denial</title>
+<rect x="847.4" y="599" width="5.95" height="23" rx="1.4" fill="#cd6a0d" stroke="none"/>
 </g>
-<g><title>Helium High · later-F14 · Match</title>
+<g><title>Haiku 5.5 · later-F14 · Match</title>
 <rect x="854.85" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F15 · Match</title>
+<g><title>Haiku 5.5 · later-F15 · Match</title>
 <rect x="862.3" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F16 · Match</title>
+<g><title>Haiku 5.5 · later-F16 · Match</title>
 <rect x="869.75" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F17 · Match</title>
+<g><title>Haiku 5.5 · later-F17 · Match</title>
 <rect x="877.2" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F18 · Match</title>
+<g><title>Haiku 5.5 · later-F18 · Match</title>
 <rect x="884.65" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F19 · Match</title>
+<g><title>Haiku 5.5 · later-F19 · Match</title>
 <rect x="892.1" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F20 · Match</title>
+<g><title>Haiku 5.5 · later-F20 · Match</title>
 <rect x="899.55" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F21 · Match</title>
+<g><title>Haiku 5.5 · later-F21 · Match</title>
 <rect x="907.0" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F22 · Match</title>
+<g><title>Haiku 5.5 · later-F22 · Match</title>
 <rect x="914.45" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F23 · Match</title>
+<g><title>Haiku 5.5 · later-F23 · Match</title>
 <rect x="921.9" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F24 · Match</title>
+<g><title>Haiku 5.5 · later-F24 · Match</title>
 <rect x="929.35" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F25 · Match</title>
+<g><title>Haiku 5.5 · later-F25 · Match</title>
 <rect x="936.8" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F26 · Match</title>
+<g><title>Haiku 5.5 · later-F26 · Match</title>
 <rect x="944.25" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F27 · Match</title>
+<g><title>Haiku 5.5 · later-F27 · Match</title>
 <rect x="951.7" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F28 · Match</title>
+<g><title>Haiku 5.5 · later-F28 · Match</title>
 <rect x="959.15" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F29 · Match</title>
-<rect x="966.6" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Haiku 5.5 · later-F29 · False denial</title>
+<rect x="966.6" y="599" width="5.95" height="23" rx="1.4" fill="#cd6a0d" stroke="none"/>
 </g>
-<g><title>Helium High · later-F30 · Match</title>
+<g><title>Haiku 5.5 · later-F30 · Match</title>
 <rect x="974.05" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F31 · Match</title>
-<rect x="981.5" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+<g><title>Haiku 5.5 · later-F31 · False exemption</title>
+<rect x="981.5" y="599" width="5.95" height="23" rx="1.4" fill="#bc2449" stroke="none"/>
 </g>
-<g><title>Helium High · later-F32 · Match</title>
+<g><title>Haiku 5.5 · later-F32 · Match</title>
 <rect x="988.95" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F33 · Match</title>
+<g><title>Haiku 5.5 · later-F33 · Match</title>
 <rect x="996.4" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F34 · Match</title>
+<g><title>Haiku 5.5 · later-F34 · Match</title>
 <rect x="1003.85" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F35 · Match</title>
+<g><title>Haiku 5.5 · later-F35 · Match</title>
 <rect x="1011.3" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F36 · Match</title>
+<g><title>Haiku 5.5 · later-F36 · Match</title>
 <rect x="1018.75" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F37 · Match</title>
+<g><title>Haiku 5.5 · later-F37 · Match</title>
 <rect x="1026.2" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F38 · Match</title>
+<g><title>Haiku 5.5 · later-F38 · Match</title>
 <rect x="1033.65" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F40 · Match</title>
+<g><title>Haiku 5.5 · later-F40 · Match</title>
 <rect x="1041.1" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<g><title>Helium High · later-F41 · Match</title>
+<g><title>Haiku 5.5 · later-F41 · Match</title>
 <rect x="1048.55" y="599" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
 </g>
-<text x="1118" y="604" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="middle">74/75</text>
+<text x="1118" y="604" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="middle">64/75</text>
+<rect x="21" y="641" width="1158" height="92" rx="6" fill="#f5f8f7" stroke="none"/>
 <rect x="36" y="641" width="1128" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
-<text x="38" y="681" fill="#415e69" font-size="21" font-weight="400" letter-spacing="0" text-anchor="start">Incomplete sessions count as misses. Helium reached 12/12 matched jobs after a timeout retry.</text>
-<text x="38" y="717" fill="#415e69" font-size="21" font-weight="400" letter-spacing="0" text-anchor="start">Haiku granted the only false exemption. Sonnet referred that same job for further review.</text>
+<text x="39" y="696" fill="#132f3b" font-size="24" font-weight="700" letter-spacing="0" text-anchor="start">Helium High</text>
+<text x="335" y="678" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">23/23</text>
+<g><title>Helium High · main-B1 · Match</title>
+<rect x="210.0" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-B2 · Match</title>
+<rect x="220.87" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-B3 · Match</title>
+<rect x="231.74" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-B4 · Match</title>
+<rect x="242.61" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-B5 · Match</title>
+<rect x="253.48" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-B6 · Match</title>
+<rect x="264.35" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-C10 · Match</title>
+<rect x="275.22" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-C6 · Match</title>
+<rect x="286.09" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-C7 · Match</title>
+<rect x="296.96" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-C8 · Match</title>
+<rect x="307.83" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-C9 · Match</title>
+<rect x="318.7" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-P1 · Match</title>
+<rect x="329.57" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-P2 · Match</title>
+<rect x="340.43" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-P3 · Match</title>
+<rect x="351.3" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-P4 · Match</title>
+<rect x="362.17" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-P5 · Match</title>
+<rect x="373.04" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-P6 · Match</title>
+<rect x="383.91" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-R1 · Match</title>
+<rect x="394.78" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-R2 · Match</title>
+<rect x="405.65" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-R3 · Match</title>
+<rect x="416.52" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-R4 · Match</title>
+<rect x="427.39" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-R5 · Match</title>
+<rect x="438.26" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · main-R6 · Match</title>
+<rect x="449.13" y="692" width="9.37" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<text x="609" y="678" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">11/12</text>
+<g><title>Helium High · revision-B2 · Match</title>
+<rect x="496.0" y="692" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · revision-B3 · Match</title>
+<rect x="514.83" y="692" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · revision-B4 · Match</title>
+<rect x="533.67" y="692" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · revision-B5 · Match</title>
+<rect x="552.5" y="692" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · revision-P2 · Match</title>
+<rect x="571.33" y="692" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · revision-P3 · Match</title>
+<rect x="590.17" y="692" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · revision-P4 · Match</title>
+<rect x="609.0" y="692" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · revision-P5 · Match</title>
+<rect x="627.83" y="692" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · revision-R2 · Incomplete</title>
+<rect x="646.67" y="692" width="17.33" height="23" rx="1.4" fill="#899aa4" stroke="none"/>
+</g>
+<g><title>Helium High · revision-R3 · Match</title>
+<rect x="665.5" y="692" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · revision-R4 · Match</title>
+<rect x="684.33" y="692" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · revision-R5 · Match</title>
+<rect x="703.17" y="692" width="17.33" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<text x="907" y="678" fill="#132f3b" font-size="26" font-weight="700" letter-spacing="0" text-anchor="middle">40/40</text>
+<g><title>Helium High · later-F01 · Match</title>
+<rect x="758.0" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F02 · Match</title>
+<rect x="765.45" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F03 · Match</title>
+<rect x="772.9" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F04 · Match</title>
+<rect x="780.35" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F05 · Match</title>
+<rect x="787.8" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F06 · Match</title>
+<rect x="795.25" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F07 · Match</title>
+<rect x="802.7" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F08 · Match</title>
+<rect x="810.15" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F09 · Match</title>
+<rect x="817.6" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F10 · Match</title>
+<rect x="825.05" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F11 · Match</title>
+<rect x="832.5" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F12 · Match</title>
+<rect x="839.95" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F13 · Match</title>
+<rect x="847.4" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F14 · Match</title>
+<rect x="854.85" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F15 · Match</title>
+<rect x="862.3" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F16 · Match</title>
+<rect x="869.75" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F17 · Match</title>
+<rect x="877.2" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F18 · Match</title>
+<rect x="884.65" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F19 · Match</title>
+<rect x="892.1" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F20 · Match</title>
+<rect x="899.55" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F21 · Match</title>
+<rect x="907.0" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F22 · Match</title>
+<rect x="914.45" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F23 · Match</title>
+<rect x="921.9" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F24 · Match</title>
+<rect x="929.35" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F25 · Match</title>
+<rect x="936.8" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F26 · Match</title>
+<rect x="944.25" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F27 · Match</title>
+<rect x="951.7" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F28 · Match</title>
+<rect x="959.15" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F29 · Match</title>
+<rect x="966.6" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F30 · Match</title>
+<rect x="974.05" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F31 · Match</title>
+<rect x="981.5" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F32 · Match</title>
+<rect x="988.95" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F33 · Match</title>
+<rect x="996.4" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F34 · Match</title>
+<rect x="1003.85" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F35 · Match</title>
+<rect x="1011.3" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F36 · Match</title>
+<rect x="1018.75" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F37 · Match</title>
+<rect x="1026.2" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F38 · Match</title>
+<rect x="1033.65" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F40 · Match</title>
+<rect x="1041.1" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<g><title>Helium High · later-F41 · Match</title>
+<rect x="1048.55" y="692" width="5.95" height="23" rx="1.4" fill="#066a62" stroke="none"/>
+</g>
+<text x="1118" y="697" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="middle">74/75</text>
+<rect x="36" y="734" width="1128" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="38" y="774" fill="#415e69" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Incomplete sessions count as misses. A clearance on the missing-records case counts as a false exemption.</text>
+<text x="38" y="810" fill="#415e69" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">With separate retries, Sonnet 4.6 matched 64 of 75 jobs and Helium matched 75. Several jobs share evidence.</text>
 </svg>

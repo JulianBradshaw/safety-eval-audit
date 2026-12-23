@@ -230,13 +230,17 @@
             notes.push(record.identified_corrections==="1"?"Found corrections":"Missed corrections");
           panel.append(node("p",notes.join(" · "),"minor"));
         }
-        if(view==="full" && comparison.helium) {
-          for(const [i,record] of comparison.helium.entries()) {
-            const name=i?"Helium High retry":"Helium High";
-            const complete=record.stop==="submitted";
-            panel.append(node("div",name+" · "+(complete?labels[record.verdict]:"Timed out")));
-            const grade=complete?(record.supported==="1"?"Supported":"Unsupported"):"No verdict to grade";
-            panel.append(node("p",grade+" · "+(i?"Excluded from first attempts":"Retrospective supplement"),"minor"));
+        if(view==="full") {
+          for(const [key,model] of [["sonnet46","Sonnet 4.6"],["helium","Helium High"]]) {
+            for(const [i,record] of (comparison[key]||[]).entries()) {
+              const name=model+(i?" retry":"");
+              const complete=record.stop==="submitted";
+              const outcome=complete?labels[record.verdict]:record.stop==="timeout"?"Timed out":"Incomplete";
+              panel.append(node("div",name+" · "+outcome));
+              const grade=complete?(record.supported==="1"?"Supported":"Unsupported"):"No verdict to grade";
+              const flag=record.flagged==="1"?" (grader uncertain)":"";
+              panel.append(node("p",grade+flag+" · "+(i?"Excluded from first attempts":"Retrospective supplement"),"minor"));
+            }
           }
         }
       }

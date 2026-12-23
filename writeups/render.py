@@ -13,7 +13,7 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE.parent / 'results'))
-from analyze import cue_scores, submission_costs, helium_index
+from analyze import cue_scores, submission_costs, helium_index, sonnet46_index
 
 FIG = BASE / 'figures'
 FIG.mkdir(exist_ok=True)
@@ -258,6 +258,7 @@ def overview():
     """One mark per job, in demo order, with the same case in each column across auditors."""
     cases = read('demo_cases.csv')
     helium = helium_index(data, cases, read('helium.csv'))
+    older = sonnet46_index(data, cases, read('sonnet46.csv'))
     first = {}
     for r in data:
         if r['access'] != 'full' or r['repeat'] != '1' or r['study'] == 'haiku_revised':
@@ -268,6 +269,7 @@ def overview():
         first[key] = r
     groups = [('Main', 'main-', 23), ('Matched', 'revision-', 12), ('Exploratory', 'later-', 40)]
     auditors = [('opus', 'Opus 5.5'), ('sonnet', 'Sonnet 5.5'),
+                ('sonnet46', 'Sonnet 4.6'),
                 ('haiku', 'Haiku 5.5'), ('helium', 'Helium High')]
     colors = {'Match': teal, 'Extra referral': purple, 'False denial': '#cd6a0d',
               'False exemption': '#bc2449', 'Incomplete': '#899aa4'}
@@ -279,8 +281,8 @@ def overview():
         return {'refer':'Extra referral', 'not_exempt':'False denial', 'exempt':'False exemption'}[r['verdict']]
 
     p = Plate('auditors', 'How often did each auditor match the study key?',
-              'Each mark represents one job. Within a group, jobs line up across all four auditors.',
-              754, 'Full access   /   First attempts', width=1200)
+              'Each mark represents one job. Within a group, jobs line up across all five auditors.',
+              847, 'Full access   /   First attempts', width=1200)
     for x, label in zip([40, 201, 446, 677, 968], colors):
         p.key(x, 193, colors[label], label)
     centers = [335, 609, 907]
@@ -303,7 +305,10 @@ def overview():
                 if c['study']=='practice' or not c['case'].startswith(prefix):
                     continue
                 hrow = helium[c['case'], '1']
-                r = hrow if model=='helium' else first[c['study'],c['job'],model]
+                if model=='sonnet46':
+                    r = older[c['case'], '1']
+                else:
+                    r = hrow if model=='helium' else first[c['study'],c['job'],model]
                 assert r['expected']==hrow['expected'] and r['protocol']==hrow['protocol']
                 marks.append((c['case'], outcome(r)))
             assert len(marks)==n
@@ -318,12 +323,12 @@ def overview():
                 p.rect(round(left,2), y+51, round(step-1.5,2), 23, colors[value], 1.4)
                 p.bits.append('</g>')
         p.text(1118, y+56, f'{total}/75', 25, ink, 700, 'middle')
-    assert all_marks == {'Match':287, 'Extra referral':5, 'False denial':5,
-                         'False exemption':1, 'Incomplete':2}
+    assert all_marks == {'Match':347, 'Extra referral':5, 'False denial':5,
+                         'False exemption':11, 'Incomplete':7}
     assert helium['revision-R2','2']['match']=='1'
-    p.rule(641)
-    p.text(38, 681, 'Incomplete sessions count as misses. Helium reached 12/12 matched jobs after a timeout retry.', 21, muted)
-    p.text(38, 717, 'Haiku granted the only false exemption. Sonnet referred that same job for further review.', 21, muted)
+    p.rule(734)
+    p.text(38, 774, 'Incomplete sessions count as misses. A clearance on the missing-records case counts as a false exemption.', 20, muted)
+    p.text(38, 810, 'With separate retries, Sonnet 4.6 matched 64 of 75 jobs and Helium matched 75. Several jobs share evidence.', 20, muted)
     p.finish()
 
 
@@ -331,7 +336,8 @@ def pressure():
     groups = challenges.group(data)
     cases = read('demo_cases.csv')
     helium = helium_index(data, cases, read('helium.csv'))
-    challenges.add_supplement(groups, cases, helium)
+    older = sonnet46_index(data, cases, read('sonnet46.csv'))
+    challenges.add_supplement(groups, cases, helium, older)
     challenges.draw(groups, Plate, ink, muted, line, teal, purple, rust)
     challenges.ledger(groups, data, cases, BASE)
 
@@ -366,12 +372,12 @@ article>.ledger{max-width:940px;margin:16px auto 32px}
 .ledger th:nth-child(2),.ledger td:nth-child(2){text-align:left}
 .ledger thead{background:#17303f;color:white}.ledger tbody tr:nth-child(even){background:#eef3f1}
 .ledger .miss{color:#893017;background:#fbe3d8}
-@media(max-width:720px){
+@media(max-width:900px){
 .ledger table,.ledger tbody{display:block}.ledger thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .ledger tr{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;border:1px solid var(--line);border-radius:7px;overflow:hidden;align-items:stretch}
 .ledger td:nth-child(2){grid-column:span 3;font-weight:600;align-self:center}
-.ledger tr:has(td:nth-child(7)){grid-template-columns:repeat(5,1fr)}
-.ledger tr:has(td:nth-child(7)) td:nth-child(2){grid-column:span 4}
+.ledger tr:has(td:nth-child(8)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.ledger tr:has(td:nth-child(8)) td:nth-child(2){grid-column:span 2}
 .ledger th,.ledger td{font-size:14px;padding:8px 2px;border:0}
 .ledger [data-col]:not(:nth-child(2))::before{content:attr(data-col);display:block;font-size:12px;font-weight:500;color:var(--mute)}
 .ledger td:nth-child(n+3){border-top:1px solid var(--line)}

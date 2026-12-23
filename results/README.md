@@ -1,6 +1,6 @@
 # Reading and reproducing the results
 
-The [Helium High supplement](HELIUM.md) adds 75 first attempts and one recovery on archived jobs. Its [separate table](helium.csv) keeps the original Claude denominators, evidence comparisons and API charges below unchanged.
+The [Helium High supplement](HELIUM.md) adds 75 first attempts and one recovery on archived jobs in [helium.csv](helium.csv). The [Sonnet 4.6 supplement](SONNET46.md) adds 75 first attempts and five recoveries in [sonnet46.csv](sonnet46.csv). The original Claude 5.5 counts and costs below exclude both supplements. The [five-auditor comparison](../writeups/figures/auditors.svg) uses first sessions only.
 
 The two frozen comparisons cover **23 main jobs and 12 researcher-designed jobs**. Opus 5.5 and Sonnet 5.5 each reviewed every job twice in fresh sessions. All 140 final verdicts matched their job keys, and a blinded Gemini 4 Neon High grader supported each explanation. The second pass measures repeatability on the same evidence. The 12 researcher-designed jobs also reuse material from the main jobs. Treat these as two small comparisons.
 
@@ -31,7 +31,7 @@ The first command validates the data, recalculates each review charge from token
 
 ## Explore the individual challenges
 
-[The challenge supplement](../writeups/challenges.md) maps verdicts to demo cases and distinguishes label agreement from the independent assessment of the explanation. [challenges.csv](challenges.csv) contains 120 full-access exploratory reviews plus 12 earlier V3 reviews and 18 source-withheld reviews. These rows already appear in reviews.csv. The additional columns describe the section, challenge and case number. Regenerate them with `python writeups/render.py`.
+[The challenge supplement](../writeups/challenges.md) maps verdicts to demo cases and distinguishes label agreement from the independent assessment of the explanation. [challenges.csv](challenges.csv) contains 120 Claude 5.5 full-access exploratory reviews plus 12 earlier V3 reviews and 18 source-withheld reviews. These rows already appear in reviews.csv. The additional columns describe the section, challenge and case number. Regenerate them with `python writeups/render.py`. The comparison also draws 40 first sessions from each supplement by public case ID.
 
 ## Which rows belong together?
 

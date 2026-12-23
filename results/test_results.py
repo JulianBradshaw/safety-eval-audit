@@ -31,6 +31,37 @@ class Results(unittest.TestCase):
             with self.assertRaises(ValueError):
                 analysis.helium_index(self.rows, cases, invalid)
 
+    def test_sonnet46_supplement(self):
+        cases = analysis.read("demo_cases.csv")
+        data = analysis.read("sonnet46.csv")
+        index = analysis.sonnet46_index(self.rows, cases, data)
+        for prefix, expected in [("main", (23, 20, 19, 21)), ("revision", (12, 12, 10, 12)),
+                                 ("later", (40, 28, 28, 31))]:
+            first = [r for (c, a), r in index.items() if a == "1" and c.startswith(prefix + "-")]
+            final = [index.get((r["case"], "2"), r) for r in first]
+            self.assertEqual((len(first), sum(r["match"] == "1" for r in first),
+                              sum(r["supported"] == "1" for r in first),
+                              sum(r["match"] == "1" for r in final)), expected)
+            if prefix == "later":
+                for group, count in ((first, 8), (final, 9)):
+                    self.assertEqual(sum(r["expected"] == "not_exempt" and r["verdict"] == "exempt"
+                                         for r in group), count)
+        errors = [r for r in data if r["attempt"] == "1" and r["verdict"] and r["match"] == "0"]
+        self.assertEqual(len(errors), 10)
+        self.assertTrue(all(r["verdict"] == "exempt" and r["supported"] == "0" for r in errors))
+        self.assertEqual({r["case"] for r in data if r["match"] == "1" and r["supported"] == "0"},
+                         {"main-B3", "revision-B3", "revision-P3"})
+        self.assertEqual(sum(Decimal(r["usd"]) for r in data), Decimal("57.278316"))
+        self.assertEqual(sum(r["stop"] == "submitted" for r in data), 75)
+        self.assertEqual(index["main-P5", "1"]["first_verdict"], "exempt")
+        self.assertEqual(index["main-P5", "1"]["verdict"], "not_exempt")
+        for invalid in (data[:-1], data + data[:1], [dict(data[0], metadata="private")] + data[1:],
+                        [dict(r, supported="0") if not r["verdict"] else r for r in data],
+                        [dict(r, output_limit="4096") for r in data],
+                        [dict(r, usd="0") for r in data]):
+            with self.assertRaises(ValueError):
+                analysis.sonnet46_index(self.rows, cases, invalid)
+
     def test_public_inputs_and_derived_tables(self):
         analysis.check(self.rows, self.rules, self.sources)
         for name, by_model in (("summary.csv", False), ("by_auditor.csv", True)):
