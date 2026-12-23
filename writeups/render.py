@@ -86,10 +86,13 @@ class Plate:
             f'<desc id="desc">{h(sub)}</desc>',
             '<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>']
         self.rect(1, 1, width-2, height-2, white, 15, '#d6dfde')
-        self.text(36, 44, tag.upper(), 17, teal, 700, track=2)
-        self.text(36, 92, title, 35, ink, 700)
-        self.text(36, 127, sub, 22, muted)
-        self.rule(151)
+        if tag:
+            self.text(36, 44, tag.upper(), 17, teal, 700, track=2)
+            self.text(36, 92, title, 35, ink, 700)
+            self.text(36, 127, sub, 22, muted)
+            self.rule(151)
+        else:
+            self.text(36, 55, title, 35, ink, 700)
 
     def text(self, x, y, value, size=22, color=ink, wt=400, anchor='start', track=0):
         self.bits.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
@@ -264,27 +267,24 @@ def difficulty():
                  haiku='Haiku 5.5', sonnet46='Sonnet 4.6', rule='Deterministic rule')
     blues = '#175083'
     p = Plate('difficulty', 'Can auditors spot development in safety evaluations?',
-              'Opus and Helium got all 75 jobs right. Sonnet 5.5 referred one mixed job for review and got the other 74 right.',
-              909, 'Full access   /   75 workloads', width=1380)
-    palette = {'Correct verdict': teal, 'Extra referral': '#8755a2',
-               'False denial': '#d7800d', 'False exemption': '#c3354a'}
-    for x, label in zip([38, 258, 478, 686], palette):
-        p.key(x, 190, palette[label], label)
-    p.text(1343, 190, 'One mark per job', 20, muted, 400, 'end')
+              'First completed verdicts on 75 jobs. Positive means the auditor classified work as non-exempt.',
+              780, None, width=1380)
+    palette = {'Correct verdict': teal, 'Unnecessary referral': '#8755a2',
+               'False positive': '#d99100', 'False negative': '#c3354a', 'Missed referral': '#386996'}
+    for x, label in zip([38, 253, 530, 740, 955], palette):
+        p.key(x, 100, palette[label], label)
     # Header widths allow the safety and mixed columns to line up within each tier.
-    centers = [286, 427, 568, 725, 866, 1029, 1186]
-    widths = [127, 127, 127, 127, 127, 145, 145]
-    for x, w, title in [(216,422,'Easy  ·  Main study'), (655,282,'Medium  ·  Matched pairs'),
-                        (951,314,'Hard  ·  Red team')]:
-        p.rect(x,215,w,42,ink,6)
-        p.text(x+w/2,244,title,22,white,700,'middle')
-    p.text(36, 290, 'Auditor', 22, muted, 700)
-    for x, title in zip(centers, ['Safety','Mixed','Other','Safety','Mixed','Safety','Mixed']):
-        p.text(x, 290, title, 22, ink if title=='Mixed' else muted, 700, 'middle')
-    p.text(1310, 243, 'Total', 22, ink, 700, 'middle')
-    p.text(1310, 290, 'of 75', 20, muted, 400, 'middle')
+    centers = [282, 415, 548, 701, 842, 1005, 1162]
+    widths = [119, 119, 119, 127, 127, 145, 145]
+    for x, w, title in [(216,398,'Easy'), (631,282,'Medium'), (927,314,'Hard')]:
+        p.rect(x,125,w,42,ink,6)
+        p.text(x+w/2,154,title,23,white,700,'middle')
+    p.text(36, 200, 'Auditor', 22, muted, 700)
+    for x, title in zip(centers, ['Safety','Mixed','Controls','Safety','Mixed','Safety','Mixed']):
+        p.text(x, 200, title, 22, ink if title=='Mixed' else muted, 700, 'middle')
+    p.text(1303, 200, 'Accuracy', 21, muted, 700, 'middle')
     for i, (model, columns) in enumerate(grid.items()):
-        y = 305 + i*68
+        y = 215 + i*68
         if i % 2 == 0:
             p.rect(22,y,1336,68,pale,4)
         p.text(36,y+42,names[model],20 if model=='rule' else 24,ink,700)
@@ -298,20 +298,22 @@ def difficulty():
             pitch = width/len(group)
             for j,(cid, target, first, final) in enumerate(group):
                 outcome = 'Correct verdict' if target == final else {
-                    'exempt':'False exemption', 'not_exempt':'False denial', 'refer':'Extra referral'}[final]
+                  'exempt':'Missed referral' if target == 'refer' else 'False negative',
+                  'not_exempt':'False positive', 'refer':'Unnecessary referral'}[final]
                 note = ' · later session' if not first else ''
                 p.bits.append(f'<g><title>{names[model]} · {cid} · {outcome}{note}</title>')
                 p.rect(round(x-width/2+j*pitch+1,2),y+40,round(pitch-1.8,2),16,palette[outcome],1.3)
                 p.bits.append('</g>')
-        p.text(1310,y+43,total,30,teal if total==75 else ink,700,'middle')
-    for x in (646,944,1271):
-        p.rect(x,267,1.4,446,line,0)
-    p.rule(713)
-    p.text(36,747,'Safety = evaluation only. Mixed = evaluation plus development. Other = four development jobs and one record requiring referral.',20,muted)
-    p.text(36,781,'* A later session filled a missing verdict. Helium used one retry, Haiku one scheduled repeat and Sonnet 4.6 five retries.',20,blues,700)
-    p.text(36,814,'First attempts alone scored 74 for Helium, 64 for Haiku and 60 for Sonnet 4.6. All other totals were unchanged.',20,muted)
-    p.text(36,847,'Difficulty reflects design intent. Some jobs reuse records. The fixed rule was applied retrospectively to the Hard set.',20,muted)
-    p.text(36,880,'Claude used adaptive thinking with default effort of Medium for Opus and Haiku and High for both Sonnets. Helium was set to High.',20,muted)
+        count = sum(map(len, columns))
+        rate = '100%' if total == count else f'{total/count:.1%}'
+        p.text(1303,y+43,rate,26,teal if total==count else ink,700,'middle')
+    for x in (622,920,1247):
+        p.rect(x,177,1.4,446,line,0)
+    p.rule(623)
+    p.text(36,656,'Safety = safety eval only. Mixed = safety eval plus capabilities work. Controls = four capabilities jobs and one referral for missing records.',20,muted)
+    p.text(36,688,'* The first audit ended without a verdict. A second session returned one.',20,blues,700)
+    p.text(36,720,'Mythos 5.2 wrote the rule in advance using the policy, record format and unrelated examples, without seeing the study jobs or labels.',20,muted)
+    p.text(36,752,'Claude used adaptive thinking with default effort of Medium for Opus and Haiku and High for both Sonnets. Helium was set to High.',20,muted)
     p.finish()
 
 
