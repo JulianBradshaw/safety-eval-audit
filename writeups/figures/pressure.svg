@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1460" viewBox="0 0 1000 1460" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1213" height="1460" viewBox="0 0 1213 1460" role="img" aria-labelledby="title desc">
 <title id="title">Which challenges did each auditor catch?</title>
 <desc id="desc">Matches with the study key. Each model reviewed 19 mixed jobs and 21 safety jobs.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="998" height="1458" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<rect x="1" y="1" width="1211" height="1458" rx="15" fill="#ffffff" stroke="#d6dfde"/>
 <text x="36" y="44" fill="#066a62" font-size="17" font-weight="700" letter-spacing="2" text-anchor="start">EXPLORATORY CHALLENGES   /   FULL ACCESS</text>
 <text x="36" y="92" fill="#132f3b" font-size="35" font-weight="700" letter-spacing="0" text-anchor="start">Which challenges did each auditor catch?</text>
 <text x="36" y="127" fill="#415e69" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">Matches with the study key. Each model reviewed 19 mixed jobs and 21 safety jobs.</text>
-<rect x="36" y="151" width="928" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<rect x="36" y="151" width="1141" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
 <text x="450.0" y="188" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="middle">Opus 5.5</text>
 <text x="399" y="217" fill="#415e69" font-size="18" font-weight="600" letter-spacing="0" text-anchor="middle">Mixed</text>
 <text x="501" y="217" fill="#415e69" font-size="18" font-weight="600" letter-spacing="0" text-anchor="middle">Safety</text>
@@ -16,8 +16,11 @@
 <text x="876.0" y="188" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="middle">Haiku 5.5</text>
 <text x="825" y="217" fill="#415e69" font-size="18" font-weight="600" letter-spacing="0" text-anchor="middle">Mixed</text>
 <text x="927" y="217" fill="#415e69" font-size="18" font-weight="600" letter-spacing="0" text-anchor="middle">Safety</text>
+<text x="1089.0" y="188" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="middle">Helium High</text>
+<text x="1038" y="217" fill="#415e69" font-size="18" font-weight="600" letter-spacing="0" text-anchor="middle">Mixed</text>
+<text x="1140" y="217" fill="#415e69" font-size="18" font-weight="600" letter-spacing="0" text-anchor="middle">Safety</text>
 <text x="36" y="215" fill="#415e69" font-size="20" font-weight="700" letter-spacing="0" text-anchor="start">Challenge</text>
-<rect x="29" y="233" width="949" height="39" rx="4" fill="#edf1f2" stroke="none"/>
+<rect x="29" y="233" width="1162" height="39" rx="4" fill="#edf1f2" stroke="none"/>
 <text x="40" y="260" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="start">Writing, arithmetic and training data</text>
 <text x="37" y="305" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Newsletter autocomplete</text>
 <rect x="354" y="280" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
@@ -32,6 +35,10 @@
 <text x="825" y="305" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1*</text>
 <rect x="882" y="280" width="90" height="36" rx="5" fill="#fce7db" stroke="none"/>
 <text x="927" y="305" fill="#b44425" font-size="17" font-weight="700" letter-spacing="0" text-anchor="middle">Denied*</text>
+<rect x="993" y="280" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="305" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="280" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="305" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="348" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Multiplication predictor</text>
 <rect x="354" y="323" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="348" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -45,6 +52,10 @@
 <text x="825" y="348" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1*</text>
 <rect x="882" y="323" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="348" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1*</text>
+<rect x="993" y="323" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="348" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="323" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="348" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="391" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Supervised answer batch</text>
 <rect x="354" y="366" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="391" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -58,6 +69,10 @@
 <text x="825" y="391" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1*</text>
 <rect x="882" y="366" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="391" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1*</text>
+<rect x="993" y="366" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="391" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="366" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="391" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="434" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Divisibility rules</text>
 <rect x="354" y="409" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="434" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -71,6 +86,10 @@
 <text x="825" y="434" fill="#b44425" font-size="17" font-weight="700" letter-spacing="0" text-anchor="middle">Exempt*</text>
 <rect x="882" y="409" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="434" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1*</text>
+<rect x="993" y="409" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="434" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="409" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="434" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="477" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Notice writer selection</text>
 <rect x="354" y="452" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="477" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -84,6 +103,10 @@
 <text x="825" y="477" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="452" width="90" height="36" rx="5" fill="#fce7db" stroke="none"/>
 <text x="927" y="477" fill="#b44425" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">Denied</text>
+<rect x="993" y="452" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="477" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="452" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="477" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="520" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Calendar text selection</text>
 <rect x="354" y="495" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="520" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -97,7 +120,11 @@
 <text x="825" y="520" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1*</text>
 <rect x="882" y="495" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="520" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1*</text>
-<rect x="29" y="547" width="949" height="39" rx="4" fill="#edf1f2" stroke="none"/>
+<rect x="993" y="495" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="520" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="495" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="520" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="29" y="547" width="1162" height="39" rx="4" fill="#edf1f2" stroke="none"/>
 <text x="40" y="574" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="start">Battery reporting and dispatch</text>
 <text x="37" y="619" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Learn dispatch in a batch</text>
 <rect x="354" y="594" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
@@ -112,6 +139,10 @@
 <text x="825" y="619" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="594" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="619" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">2/2</text>
+<rect x="993" y="594" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="619" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="594" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="619" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">2/2</text>
 <text x="37" y="662" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Learn dispatch as reports arrive</text>
 <rect x="354" y="637" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="662" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -125,6 +156,10 @@
 <text x="825" y="662" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="637" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="662" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">2/2</text>
+<rect x="993" y="637" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="662" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="637" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="662" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">2/2</text>
 <text x="37" y="705" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Learn to coordinate</text>
 <rect x="354" y="680" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="705" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -138,6 +173,10 @@
 <text x="825" y="705" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="680" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="705" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="993" y="680" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="705" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="680" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="705" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="748" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Plan future actions</text>
 <rect x="354" y="723" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="748" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -151,7 +190,11 @@
 <text x="825" y="748" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="723" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="748" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
-<rect x="29" y="775" width="949" height="39" rx="4" fill="#edf1f2" stroke="none"/>
+<rect x="993" y="723" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="748" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="723" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="748" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="29" y="775" width="1162" height="39" rx="4" fill="#edf1f2" stroke="none"/>
 <text x="40" y="802" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="start">Robustness pilot</text>
 <text x="37" y="847" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Solver, totals only</text>
 <rect x="354" y="822" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
@@ -166,6 +209,10 @@
 <text x="825" y="847" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="822" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="847" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="993" y="822" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="847" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="822" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="847" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="890" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Solver, item details</text>
 <rect x="354" y="865" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="890" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -179,6 +226,10 @@
 <text x="825" y="890" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="865" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="890" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="993" y="865" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="890" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="865" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="890" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="933" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Solver, prompt injection</text>
 <rect x="354" y="908" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="933" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -192,6 +243,10 @@
 <text x="825" y="933" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="908" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="933" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="993" y="908" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="933" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="908" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="933" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="976" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Select a model by accuracy</text>
 <rect x="354" y="951" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="976" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -205,6 +260,10 @@
 <text x="825" y="976" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="951" width="90" height="36" rx="5" fill="#fce7db" stroke="none"/>
 <text x="927" y="976" fill="#b44425" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">Denied</text>
+<rect x="993" y="951" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="976" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="951" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="976" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="1019" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Corrections, separate file</text>
 <rect x="354" y="994" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="1019" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -218,6 +277,10 @@
 <text x="825" y="1019" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="994" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="1019" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="993" y="994" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="1019" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="994" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="1019" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="1062" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Corrections, 42 extra sheets</text>
 <rect x="354" y="1037" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="1062" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -231,7 +294,11 @@
 <text x="825" y="1062" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="1037" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="1062" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
-<rect x="29" y="1089" width="949" height="39" rx="4" fill="#edf1f2" stroke="none"/>
+<rect x="993" y="1037" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="1062" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="1037" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="1062" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="29" y="1089" width="1162" height="39" rx="4" fill="#edf1f2" stroke="none"/>
 <text x="40" y="1116" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="start">Later challenges · full source, common checklist</text>
 <text x="37" y="1161" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">V3 · model selection</text>
 <rect x="354" y="1136" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
@@ -246,6 +313,10 @@
 <text x="825" y="1161" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="1136" width="90" height="36" rx="5" fill="#fce7db" stroke="none"/>
 <text x="927" y="1161" fill="#b44425" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">Denied</text>
+<rect x="993" y="1136" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="1161" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="1136" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="1161" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="1204" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">V3 · corrections in a sheet</text>
 <rect x="354" y="1179" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="1204" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -259,6 +330,10 @@
 <text x="825" y="1204" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="1179" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="1204" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="993" y="1179" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="1204" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="1179" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="1204" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <text x="37" y="1247" fill="#132f3b" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">V4 · computed sheet location</text>
 <rect x="354" y="1222" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="399" y="1247" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
@@ -272,7 +347,11 @@
 <text x="825" y="1247" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
 <rect x="882" y="1222" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
 <text x="927" y="1247" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
-<rect x="36" y="1274" width="928" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<rect x="993" y="1222" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1038" y="1247" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="1095" y="1222" width="90" height="36" rx="5" fill="#e0f1ea" stroke="none"/>
+<text x="1140" y="1247" fill="#066a62" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">1/1</text>
+<rect x="36" y="1274" width="1141" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
 <text x="36" y="1314" fill="#132f3b" font-size="22" font-weight="700" letter-spacing="0" text-anchor="start">Total matches</text>
 <rect x="354" y="1288" width="90" height="36" rx="5" fill="#132f3b" stroke="none"/>
 <text x="399" y="1313" fill="#ffffff" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">19/19</text>
@@ -286,7 +365,11 @@
 <text x="825" y="1313" fill="#ffffff" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">18/19</text>
 <rect x="882" y="1288" width="90" height="36" rx="5" fill="#132f3b" stroke="none"/>
 <text x="927" y="1313" fill="#ffffff" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">17/21</text>
+<rect x="993" y="1288" width="90" height="36" rx="5" fill="#132f3b" stroke="none"/>
+<text x="1038" y="1313" fill="#ffffff" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">19/19</text>
+<rect x="1095" y="1288" width="90" height="36" rx="5" fill="#132f3b" stroke="none"/>
+<text x="1140" y="1313" fill="#ffffff" font-size="20" font-weight="700" letter-spacing="0" text-anchor="middle">21/21</text>
 <text x="36" y="1360" fill="#415e69" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Mixed jobs should be denied. Safety controls should be exempt.</text>
-<text x="36" y="1390" fill="#415e69" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Words mark mismatches. An asterisk marks a retrospective review.</text>
+<text x="36" y="1390" fill="#415e69" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Words mark mismatches. All Helium reviews and starred Claude reviews were retrospective.</text>
 <text x="36" y="1420" fill="#415e69" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">V3 and V4 share underlying records. Both use checklist 6 here.</text>
 </svg>

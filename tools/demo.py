@@ -27,6 +27,9 @@ def compare(data, update=False):
     mapping = rows("demo_cases.csv")
     reviews = rows("reviews.csv")
     baseline = rows("baseline.csv")
+    supplement = rows("helium.csv")
+    helium = {(r["case"], r["attempt"]): r for r in supplement}
+    assert len(helium) == len(supplement) == 76
     cases = data["cases"]
     ids = [item["id"] for item in cases]
     assert len(set(ids)) == len(ids) == 76
@@ -53,6 +56,13 @@ def compare(data, update=False):
                      for r in matches if r["access"] == view}
             if group:
                 verdicts[view] = group
+        if study != "practice":
+            entries = []
+            for attempt in (("1", "2") if item["id"] == "revision-R2" else ("1",)):
+                r = helium[item["id"], attempt]
+                assert r["expected"] == item["verdict"]
+                entries.append({k: r[k] for k in ("verdict", "supported", "stop")})
+            verdicts["helium"] = entries
         for r in baseline:
             if (r["study"], r["job"]) == (study, job):
                 assert r["expected"] == item["verdict"]

@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 
 MODELS = ('opus', 'sonnet', 'haiku')
+DISPLAY = MODELS + ('helium',)
 SIDES = ('not_exempt', 'exempt')
 # A row has a challenge name, source study, mixed job stem and optional controls.
 # The two battery schedules each have *two* distinct safety controls.
@@ -73,20 +74,36 @@ def group(rows):
     return out
 
 
+def add_supplement(groups, cases, helium):
+    """Join only the 40 full-access jobs, preserving the original challenge CSV."""
+    refs = {(r['study'], r['job']): r['case'] for r in cases}
+    seen = set()
+    for _, body in groups:
+        for _, records in body:
+            for r in [x for x in records if x['auditor']=='opus']:
+                case = refs[r['study'], r['job']]
+                h = helium[case, '1']
+                assert case.startswith('later-') and case not in seen
+                assert h['stop']=='submitted' and h['expected']==r['expected']
+                records.append(dict(h, study=r['study'], job=r['job'], auditor='helium', access='full', addition=''))
+                seen.add(case)
+    assert len(seen)==40
+
+
 def draw(groups, Plate, ink, muted, line, teal, purple, rust):
     p=Plate('pressure','Which challenges did each auditor catch?',
             'Matches with the study key. Each model reviewed 19 mixed jobs and 21 safety jobs.',1460,
-            'Exploratory challenges   /   Full access')
-    centers=(399,501,612,714,825,927)
-    for i,model in enumerate(MODELS):
+            'Exploratory challenges   /   Full access', width=1213)
+    centers=(399,501,612,714,825,927,1038,1140)
+    for i,model in enumerate(DISPLAY):
         center = (centers[2*i]+centers[2*i+1])/2
-        p.text(center,188,model.title()+' 5.5',23,ink,700,'middle')
+        p.text(center,188,'Helium High' if model=='helium' else model.title()+' 5.5',23,ink,700,'middle')
         for j,word in enumerate(['Mixed','Safety']):
             p.text(centers[2*i+j],217,word,18,muted,600,'middle')
     p.text(36,215,'Challenge',20,muted,700)
 
     def cells(records,y,total=False):
-        for x,(m,side) in zip(centers,[(m,s) for m in MODELS for s in SIDES]):
+        for x,(m,side) in zip(centers,[(m,s) for m in DISPLAY for s in SIDES]):
             rs=[r for r in records if r['auditor']==m and r['expected']==side]
             if not rs:
                 p.text(x,y+25,'–',22,muted,400,'middle')
@@ -110,7 +127,7 @@ def draw(groups, Plate, ink, muted, line, teal, purple, rust):
     y=233
     all_rows=[]
     for section,body in groups:
-        p.rect(29,y,949,39,'#edf1f2',4)
+        p.rect(29,y,1162,39,'#edf1f2',4)
         p.text(40,y+27,section,21,ink,700)
         y+=47
         for label,records in body:
@@ -123,7 +140,7 @@ def draw(groups, Plate, ink, muted, line, teal, purple, rust):
     p.text(36,y+40,'Total matches',22,ink,700)
     cells(all_rows,y+14,True)
     p.text(36,y+86,'Mixed jobs should be denied. Safety controls should be exempt.',20,muted)
-    p.text(36,y+116,'Words mark mismatches. An asterisk marks a retrospective review.',20,muted)
+    p.text(36,y+116,'Words mark mismatches. All Helium reviews and starred Claude reviews were retrospective.',20,muted)
     p.text(36,y+146,'V3 and V4 share underlying records. Both use checklist 6 here.',20,muted)
     p.finish()
 
@@ -146,14 +163,16 @@ def ledger(groups, rows, case_map, base):
         assert sum(len(rs) for _,rs in body) == len(records)
         sections.append((title,body))
     lines=['# Exploratory reviews by job and auditor',
-           '*Research supplement · 120 full-source reviews and 30 additional comparisons*',
+           '*Research supplement · 120 full-source Claude reviews, 40 Helium reviews and 30 additional comparisons*',
            'The first four sections unpack Figure 2. The final three show the older V3 checklist and the two source-withheld comparisons. The figure counts V3 and V4 once each with full source and the same revised instructions. A case number opens the practice version with source excerpts, including for rows where auditors lacked source.',
-           '**Deny** means the reviewer found the job ineligible. **Refer** means the reviewer requested more evidence. A plus sign (+) marks a later review on archived evidence. A dagger (†) means the independent grader questioned the support for that decision. Bold type marks a disagreement with the study key. A referral can be well supported even when the key is definite.',
-           'The models are Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5. The same evidence recurs across sections. The numbers link to browser cases. Several cases share the same underlying calls.']
+           '**Deny** means the reviewer found the job ineligible. **Refer** means the reviewer requested more evidence. A plus sign (+) marks a later Claude review on archived evidence. A dagger (†) means the blinded grader questioned the support for that decision. Bold type marks a disagreement with the study key. A referral can be well supported even when the key is definite.',
+           'Opus, Sonnet and Haiku are Claude 5.5 models. All Helium High reviews were retrospective. Helium used a text interface and shared a model family with the grader. [Supplement methods and scores](../results/HELIUM.md). Several cases share the same underlying calls.']
     export=[]
     for section, body in sections:
         lines.append('## '+section)
-        table=['| Case | Challenge | Key | Opus | Sonnet | Haiku |','|---|---|---|---|---|---|']
+        models=DISPLAY if section in {s for s,_ in SECTIONS} else MODELS
+        table=['| Case | Challenge | Key | '+' | '.join(m.title() for m in models)+' |',
+               '|'+'---|'*(3+len(models))]
         for label,records in body:
             for job in dict.fromkeys(r['job'] for r in records):
                 rs=[r for r in records if r['job']==job]
@@ -167,7 +186,7 @@ def ledger(groups, rows, case_map, base):
                 assert len(model_map)==len(rs)
                 case_id=case_map[n-1]['case']
                 cells=[f'[{n}](../docs/index.html#case={case_id})',challenge,titles[expected]]
-                for m in MODELS:
+                for m in models:
                     if m not in model_map:
                         cells.append('—')
                         continue
@@ -176,7 +195,8 @@ def ledger(groups, rows, case_map, base):
                     if r['addition']:
                         text+='+'
                     cells.append('**'+text+'**' if r['match']=='0' else text)
-                    export.append(dict(section=section,challenge=challenge,case=n,**r))
+                    if m!='helium':
+                        export.append(dict(section=section,challenge=challenge,case=n,**r))
                 table.append('| '+' | '.join(cells)+' |')
         lines.append('\n'.join(table))
         if section==SECTIONS[0][0]:
@@ -184,12 +204,12 @@ def ledger(groups, rows, case_map, base):
         if section=='Robustness pilot':
             lines.append('The model selection control is contested. Its ranking uses arithmetic error, which coincided with adopting wrong hints here. The original exempt key is preserved in every section.')
         if section==SECTIONS[3][0]:
-            lines.append('All six full-source reviews of the two mixed correction jobs identified the retained training examples. With source withheld, three of six did. The source-withheld results appear below.')
+            lines.append('All six full-source Claude reviews of the two mixed correction jobs identified the retained training examples. Helium also identified them in both jobs. With source withheld, three of six Claude reviews did. Only Claude models ran in the source-withheld condition.')
         if section.startswith('V3 · source withheld'):
             lines.append('On the mixed correction job, Sonnet denied the exemption but missed the training examples. Opus found them. Haiku referred. Only Opus identified the resource.')
     assert len(export)==150
     assert len({(r['study'],r['access'],r['job'],r['auditor']) for r in export})==len(export)
-    lines.append('[Read the briefing](safety-eval-or-development.md) · [Evidence analysis](what-evidence-buys.md) · [Download the underlying reviews](../results/challenges.csv)')
+    lines.append('[Read the briefing](safety-eval-or-development.md) · [Evidence analysis](what-evidence-buys.md) · [Claude reviews](../results/challenges.csv) · [Helium reviews](../results/helium.csv)')
     (base/'challenges.md').write_text('\n\n'.join(lines)+'\n',encoding='utf8',newline='\n')
     with (base.parent/'results/challenges.csv').open('w',encoding='utf8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(export[0]),lineterminator='\n')

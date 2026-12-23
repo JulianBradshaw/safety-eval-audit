@@ -30,6 +30,8 @@ Opus 5.5 and Sonnet 5.5 each matched the expected verdict on all 23 main jobs an
 
 On 40 exploratory jobs with full access, Opus matched 40 keys, Sonnet 39 and Haiku 35. In [one case](docs/index.html#case=later-F31) Haiku granted an exemption for work that independently learned divisibility rules. The other two auditors disagreed about whether the record justified a denial or a referral.
 
+A [retrospective Helium High supplement](results/HELIUM.md) matched **23/23 main, 11/12 matched and 40/40 exploratory** keys on first attempts. One safety control timed out. A fresh audit classified it correctly, bringing the matched result to **12/12 after recovery**. Neon High supported every submitted explanation. Helium and Neon share a model family.
+
 Later experiments exposed an important distinction. An auditor can correctly deny an exemption for a job that creates training examples while entirely missing those examples. The [evidence analysis](writeups/what-evidence-buys.md) looks at that case. The [briefing](writeups/safety-eval-or-development.md) covers the broader pressure tests and cost. [Explore every challenge by auditor](writeups/challenges.md).
 
 The study concerns small, constructed workloads under one [specific exemption](study/POLICY.md). It does not estimate the fraction of a real lab's compute that would evade a cap.
@@ -46,7 +48,7 @@ python study/check.py
 python writeups/render.py
 ```
 
-- [Results](results/README.md) include 472 scheduled reviews, 468 submitted decisions, six hosted workload charges and 35 deterministic comparisons. The tables separate repeated reviews, evidence conditions and exploratory work.
+- [Results](results/README.md) include 472 scheduled Claude reviews, 468 submitted decisions, six hosted workload charges and 35 deterministic comparisons. The [Helium data](results/helium.csv) separately record 75 first attempts and one retry.
 - [Study](study/README.md) contains the rule, auditor loop, prompts, evidence interface, grading instructions and exact frozen comparator. The private provider archives and paid orchestration are excluded. Public checks reproduce the tabulation and exercise the comparator on fixtures.
 - [Reference drafts](writeups/README.md) include two AI-written essays and six reusable SVG charts. Both essays also have standalone HTML editions.
 - [Demo index](results/demo_cases.csv) maps each exercise to its study row. One explicit development variant is practice-only. The same job under different access conditions appears once, with original decisions available after answering.

@@ -13,7 +13,7 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE.parent / 'results'))
-from analyze import cue_scores, submission_costs
+from analyze import cue_scores, submission_costs, helium_index
 
 FIG = BASE / 'figures'
 FIG.mkdir(exist_ok=True)
@@ -76,15 +76,16 @@ white = '#ffffff'
 
 
 class Plate:
-    def __init__(self, name, title, sub, height, tag):
+    def __init__(self, name, title, sub, height, tag, width=1000):
         self.name = name
+        self.width = width
         self.bits = [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{height}" '
-            f'viewBox="0 0 1000 {height}" role="img" aria-labelledby="title desc">',
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
             f'<title id="title">{h(title)}</title>',
             f'<desc id="desc">{h(sub)}</desc>',
             '<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>']
-        self.rect(1, 1, 998, height-2, white, 15, '#d6dfde')
+        self.rect(1, 1, width-2, height-2, white, 15, '#d6dfde')
         self.text(36, 44, tag.upper(), 17, teal, 700, track=2)
         self.text(36, 92, title, 35, ink, 700)
         self.text(36, 127, sub, 22, muted)
@@ -99,7 +100,7 @@ class Plate:
                          f'rx="{r}" fill="{color}" stroke="{outline}"/>')
 
     def rule(self, y):
-        self.rect(36, y, 928, 1, line, 0)
+        self.rect(36, y, self.width-72, 1, line, 0)
 
     def key(self, x, y, color, label):
         self.rect(x, y - 15, 16, 16, color, 3)
@@ -255,8 +256,11 @@ def repairs():
 
 def pressure():
     groups = challenges.group(data)
+    cases = read('demo_cases.csv')
+    helium = helium_index(data, cases, read('helium.csv'))
+    challenges.add_supplement(groups, cases, helium)
     challenges.draw(groups, Plate, ink, muted, line, teal, purple, rust)
-    challenges.ledger(groups, data, read('demo_cases.csv'), BASE)
+    challenges.ledger(groups, data, cases, BASE)
 
 
 CSS = """
@@ -293,6 +297,8 @@ article>.ledger{max-width:940px;margin:16px auto 32px}
 .ledger table,.ledger tbody{display:block}.ledger thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .ledger tr{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;border:1px solid var(--line);border-radius:7px;overflow:hidden;align-items:stretch}
 .ledger td:nth-child(2){grid-column:span 3;font-weight:600;align-self:center}
+.ledger tr:has(td:nth-child(7)){grid-template-columns:repeat(5,1fr)}
+.ledger tr:has(td:nth-child(7)) td:nth-child(2){grid-column:span 4}
 .ledger th,.ledger td{font-size:14px;padding:8px 2px;border:0}
 .ledger [data-col]:not(:nth-child(2))::before{content:attr(data-col);display:block;font-size:12px;font-weight:500;color:var(--mute)}
 .ledger td:nth-child(n+3){border-top:1px solid var(--line)}

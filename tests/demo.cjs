@@ -143,6 +143,11 @@ const view=pathToFileURL(path.join(doc,"index.html")).href;
         assert(history.includes("Missed corrections") && history.includes("Unsupported (grader uncertain)"));
       }
       assert((await page.locator("#result .history").innerText()).includes("Opus 5.5"));
+      const panel=await page.locator("#result .history").innerText();
+      assert.equal(panel.match(/Helium High · /g)?.length,1);
+      assert.equal(panel.includes("Helium High retry"),current.id==="revision-R2");
+      if(current.id==="revision-R2")assert(panel.includes("Timed out") && panel.includes("Excluded from first attempts"));
+      if(panel.includes("Source withheld"))assert(!panel.split("Source withheld")[1].includes("Helium High"));
       await noOverflow();
     }else assert((await page.locator("#result").innerText()).includes("Practice variant"));
   }

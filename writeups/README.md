@@ -5,7 +5,7 @@ Both essays are AI-written reference drafts. Neither represents a statement by a
 - **[Can an AI auditor catch development work inside a safety evaluation?](safety-eval-or-development.md)** covers feasibility, the red-team cases, cost and the limits of the claim. [Browser edition](safety-eval-or-development.html)
 - **[An auditor can be right for the wrong reason](what-evidence-buys.md)** follows one review from a correct label to a missing piece of evidence. It considers which records a verifier should collect. [Browser edition](what-evidence-buys.html)
 
-[Explore the verdicts by job and auditor](challenges.md) · [Browser edition](challenges.html) · [Download the 150 review rows](../results/challenges.csv)
+[Explore the verdicts by job and auditor](challenges.md) · [Browser edition](challenges.html) · [150 Claude reviews](../results/challenges.csv) · [Helium supplement](../results/HELIUM.md)
 
 Open either HTML file locally to read or print it. Click a chart to open the original vector graphic. On GitHub, use the Markdown versions.
 
@@ -18,7 +18,7 @@ Run `python writeups/render.py` from the repository root with Python 3.10 or new
 | [Frozen comparisons](figures/frozen.svg) | First sessions from `frozen` and `revisions` plus one deterministic decision per job from [baseline.csv](../results/baseline.csv) |
 | [Shortcut check](figures/shortcuts.svg) | Equal-value groups for seven features in [cue_groups.csv](../results/cue_groups.csv) |
 | [Submission costs](figures/repairs.svg) | [Per-session follow-up charges](../results/submission_costs.csv) joined to the frozen and two retrospective Haiku comparisons |
-| [Exploratory challenges](figures/pressure.svg) | `adaptive`, `drafter`, `transfer`, `consumer`, `kimi`, `battery`, `bellman`, `robustness` and the full-source `v3` and `v4` sessions under checklist 6 |
+| [Exploratory challenges](figures/pressure.svg) | 120 Claude reviews across the 40 full-access challenges, including `v3` and `v4` under checklist 6, joined to [40 retrospective Helium reviews](../results/helium.csv) by public case ID |
 | [Finding the corrections](figures/corrections.svg) | `v3` and `v4` mixed correction jobs only. Each cell shows whether the auditor's explanation identified the resource |
 | [Evidence for decisions](figures/final-records.svg) | All 42 reviews from `views`, split by the two final records available. A supported referral counts as supported |
 

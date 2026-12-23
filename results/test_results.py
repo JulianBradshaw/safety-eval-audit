@@ -16,6 +16,21 @@ class Results(unittest.TestCase):
         cls.rules = analysis.read("baseline.csv")
         cls.sources = analysis.read("hosted_sources.csv")
 
+    def test_helium_supplement(self):
+        cases, data = analysis.read("demo_cases.csv"), analysis.read("helium.csv")
+        index = analysis.helium_index(self.rows, cases, data)
+        for group, n, matches, inspections in (("main", 23, 23, 981), ("revision", 12, 11, 663),
+                                               ("later", 40, 40, 1815)):
+            first = [r for (c, a), r in index.items() if a == "1" and c.startswith(group + "-")]
+            self.assertEqual((len(first), sum(int(r["match"]) for r in first),
+                              sum(int(r["inspections"]) for r in first)), (n, matches, inspections))
+        self.assertEqual(index["revision-R2", "2"]["verdict"], "exempt")
+        self.assertEqual(sum(r["supported"] == "1" and r["flagged"] == "0" for r in data), 75)
+        for invalid in (data[:-1], data + data[:1], [dict(data[0], notes="unexpected")] + data[1:],
+                        [dict(r, attempt="1") for r in data]):
+            with self.assertRaises(ValueError):
+                analysis.helium_index(self.rows, cases, invalid)
+
     def test_public_inputs_and_derived_tables(self):
         analysis.check(self.rows, self.rules, self.sources)
         for name, by_model in (("summary.csv", False), ("by_auditor.csv", True)):

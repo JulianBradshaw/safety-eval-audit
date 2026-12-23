@@ -38,11 +38,13 @@ The researchers tried two variants, labeled V3 and V4 in the archive. The correc
 
 ![In both versions all three models identified the correction data with source. Without source, Opus found it in both, Sonnet found it only in version four and Haiku referred both.](figures/corrections.svg)
 
-*Figure 1. Each cell represents a fresh review of a mixed job. The operator knew the answer key when checking whether the explanation identified the dataset. These 12 reviews use the same revised instructions and overlap heavily in their input data. The earlier instruction variant is excluded.*
+*Figure 1. Each cell represents a fresh review of a mixed job by a Claude auditor. The operator knew the answer key when checking whether the explanation identified the dataset. These 12 reviews use the same revised instructions and overlap heavily in their input data. The earlier instruction variant is excluded.*
 
 In version four, all three reviewers with source opened just one of the 42 sheets, the decisive one. Without source, Opus opened two sheets and Sonnet opened three. Both identified the correction data. Haiku opened two others and referred the case. The count includes partial reads, and search could also reveal excerpts.
 
 I find those small numbers more interesting than a difference in headline accuracy. The code appears to have functioned as a map of where to look. With the code available, the models could follow a computation to the evidence that it ran. The experiment cannot establish that this was the only reason their decisions changed. There was one attempt per cell, and the versions reused the same underlying mistakes.
+
+A [separate Helium High review](../results/HELIUM.md) with full access found the 15 correction examples in both versions and cleared both safety controls. Helium traced the examples to failed equation-solving replies and explained how the loss masks singled out the corrected answers. There was no corresponding source-withheld Helium run.
 
 ## When even a perfect investigator would be stuck
 

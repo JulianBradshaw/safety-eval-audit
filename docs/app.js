@@ -230,9 +230,18 @@
             notes.push(record.identified_corrections==="1"?"Found corrections":"Missed corrections");
           panel.append(node("p",notes.join(" · "),"minor"));
         }
+        if(view==="full" && comparison.helium) {
+          for(const [i,record] of comparison.helium.entries()) {
+            const name=i?"Helium High retry":"Helium High";
+            const complete=record.stop==="submitted";
+            panel.append(node("div",name+" · "+(complete?labels[record.verdict]:"Timed out")));
+            const grade=complete?(record.supported==="1"?"Supported":"Unsupported"):"No verdict to grade";
+            panel.append(node("p",grade+" · "+(i?"Excluded from first attempts":"Retrospective supplement"),"minor"));
+          }
+        }
       }
       if(comparison.rule)panel.append(node("div","Fixed rule · "+labels[comparison.rule]));
-      panel.append(node("p","First sessions on the original packets. A separate grader assessed support. The researcher checked whether explanations identified the corrections.","minor"));
+      panel.append(node("p","First sessions on archived evidence, with any retry shown separately. Neon High graded explanations. Helium and Neon share a model family.","minor"));
       result.append(panel);
     } else if(comparison) {
       result.append(node("p","Practice variant. Only the other version of this job was audited.","minor"));

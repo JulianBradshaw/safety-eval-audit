@@ -156,6 +156,36 @@ def render(rows):
     return buf.getvalue()
 
 
+def helium_index(rows, cases, supplement):
+    """Keep the retrospective audit and the single recovery outside the priced archive."""
+    controls = {(r["study"], r["job"]): r for r in rows
+                if r["auditor"] == "opus" and r["repeat"] == "1" and r["access"] == "full"}
+    public = {c["case"]: controls[c["study"], c["job"]] for c in cases if c["study"] != "practice"}
+    require(len(public) == 75, "Unexpected Helium case population")
+    keys = {(case, "1") for case in public} | {("revision-R2", "2")}
+    index = {}
+    fields = "case attempt protocol expected verdict stop match supported flagged turns inspections repairs format_errors".split()
+    for r in supplement:
+        require(list(r) == fields, "Unexpected supplement fields")
+        key = r["case"], r["attempt"]
+        require(key in keys and key not in index, "Unexpected or duplicate Helium attempt")
+        ref = public[r["case"]]
+        require((r["expected"], r["protocol"]) == (ref["expected"], ref["protocol"]), "Different key or checklist")
+        for name, limit in (("turns", 30), ("inspections", 100), ("repairs", 30), ("format_errors", 30)):
+            require(r[name] in {str(n) for n in range(limit + 1)}, f"Unexpected {name}")
+        require(int(r["turns"]) > int(r["repairs"]) + int(r["format_errors"]), "Impossible turn count")
+        if key == ("revision-R2", "1"):
+            require((r["stop"], r["verdict"], r["supported"], r["flagged"]) == ("timeout", "", "", ""),
+                    "R2 interruption must remain ungraded")
+        else:
+            require(r["stop"] == "submitted" and r["verdict"] in LABELS and
+                    {r["supported"], r["flagged"]} <= {"0", "1"}, "Missing Helium decision or grade")
+        require(r["match"] == str(int(r["verdict"] == r["expected"])), "Incorrect Helium match")
+        index[key] = r
+    require(set(index) == keys, "Missing Helium attempt")
+    return index
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Rebuild summary.csv and by_auditor.csv")
@@ -164,6 +194,7 @@ def main():
     check(rows, rules, sources)
     cue_scores(read("cue_groups.csv"))
     submission_costs(rows, read("submission_costs.csv"))
+    helium = helium_index(rows, read("demo_cases.csv"), read("helium.csv"))
     for name, by_model in (("summary.csv", False), ("by_auditor.csv", True)):
         text = render(aggregate(rows, by_model))
         if args.write:
@@ -177,6 +208,10 @@ def main():
         print(f"Baseline matches in {study} = {matches}/{len(group)}")
     print(f"Total session charges = ${sum(cost(r) for r in rows):.6f}")
     print(f"Six hosted sources = ${sum(Decimal(r['usd']) for r in sources):.6f}")
+    for group, label in (("main", "main"), ("revision", "matched"), ("later", "exploratory")):
+        first = [r for (case, attempt), r in helium.items() if case.startswith(group + "-") and attempt == "1"]
+        print(f"Helium {label} = {sum(int(r['match']) for r in first)}/{len(first)} first attempts matched")
+    print("Helium revision-R2 recovery =", helium["revision-R2", "2"]["verdict"])
 
 
 if __name__ == "__main__":
