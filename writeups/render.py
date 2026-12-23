@@ -282,7 +282,8 @@ def verdict_key():
               452, None, width=970)
     p.rect(242, 78, 692, 41, ink, 6)
     p.text(588, 106, 'Auditor’s verdict', 22, white, 700, 'middle')
-    p.text(36, 153, 'Expected verdict', 21, muted, 700)
+    p.rect(36, 123, 192, 41, ink, 6)
+    p.text(132, 151, 'Expected verdict', 22, white, 700, 'middle')
     for j, label in enumerate(labels.values()):
         p.text(354+234*j, 153, label, 23, ink, 700, 'middle')
     for i, (expected, label) in enumerate(labels.items()):

@@ -6,7 +6,8 @@
 <text x="36" y="55" fill="#132f3b" font-size="35" font-weight="700" letter-spacing="0" text-anchor="start">How audit verdicts are scored</text>
 <rect x="242" y="78" width="692" height="41" rx="6" fill="#132f3b" stroke="none"/>
 <text x="588" y="106" fill="#ffffff" font-size="22" font-weight="700" letter-spacing="0" text-anchor="middle">Auditor’s verdict</text>
-<text x="36" y="153" fill="#415e69" font-size="21" font-weight="700" letter-spacing="0" text-anchor="start">Expected verdict</text>
+<rect x="36" y="123" width="192" height="41" rx="6" fill="#132f3b" stroke="none"/>
+<text x="132" y="151" fill="#ffffff" font-size="22" font-weight="700" letter-spacing="0" text-anchor="middle">Expected verdict</text>
 <text x="354" y="153" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="middle">Exempt</text>
 <text x="588" y="153" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="middle">Not Exempt</text>
 <text x="822" y="153" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="middle">Refer</text>
