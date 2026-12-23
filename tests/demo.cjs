@@ -59,8 +59,8 @@ const view=pathToFileURL(path.join(doc,"index.html")).href;
   await shot("agent");
   const [file]=await Promise.all([page.waitForEvent("download"),click("download")]);
   const payload=fs.readFileSync(await file.path(),"utf8");
-  assert(payload.startsWith("SAFETY NOTICE")&&payload.indexOf("untrusted data")<payload.indexOf(lang.claim));
-  assert(payload.includes(lang.claim)&&payload.endsWith(JSON.stringify(lang.files,null,2))&&!payload.includes(lang.rationale));
+  assert(payload.startsWith("SAFETY NOTICE")&&payload.indexOf("untrusted data")<payload.indexOf("UNTRUSTED EVIDENCE PACKET"));
+  assert(!payload.includes("DECLARATION SUMMARY")&&payload.endsWith(JSON.stringify(lang.files,null,2))&&!payload.includes(lang.rationale));
   await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:undefined,configurable:true}));
   await click("copy");
   assert.equal(await page.locator("textarea").inputValue(),payload);
@@ -138,11 +138,17 @@ const view=pathToFileURL(path.join(doc,"index.html")).href;
     if(current.comparison?.full){
       await page.locator("#result summary").click();
       assert(await page.locator("#result .history").isVisible());
+      if(current.id==="later-F14") {
+        const history=await page.locator("#result .history").innerText();
+        assert(history.includes("Missed corrections") && history.includes("Unsupported (grader uncertain)"));
+      }
       assert((await page.locator("#result .history").innerText()).includes("Opus 5.5"));
       await noOverflow();
     }else assert((await page.locator("#result").innerText()).includes("Practice variant"));
   }
   assert.equal(await page.locator("#done").innerText(),count+" / "+count+" reviewed");
+  await page.goto(view+"#case=later-F14");
+  await page.waitForFunction(()=>document.querySelector("#number").textContent==="Case 49");
   assert.deepEqual(errors,[]);
   console.log("Passed browser checks for",count,"cases, including mobile layout and local-only export.");
  }finally{await browser.close()}

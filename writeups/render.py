@@ -3,6 +3,7 @@
 Python 3.10+, standard library. Run from any directory.
 """
 from collections import Counter
+import challenges
 import csv
 from decimal import Decimal
 from html import escape as h
@@ -45,6 +46,16 @@ def check_counts():
     for series, cost in [('frozen','43.72625'), ('revisions','29.022408')]:
         assert sum(Decimal(r['usd']) for r in subset(series)) == Decimal(cost)
     assert sum(Decimal(r['usd']) for r in read('hosted_sources.csv')) == Decimal('3.295900')
+    for study, expected, n, costs in [
+            ('frozen','exempt',9,('1.06','0.50')), ('frozen','not_exempt',13,('0.29','0.23')),
+            ('revisions','exempt',6,('1.12','0.76')), ('revisions','not_exempt',6,('0.24','0.18'))]:
+        for auditor, average in zip(('opus','sonnet'), costs):
+            rs = subset(study,auditor=auditor,expected=expected,repeat='1')
+            assert len(rs)==n and round(sum(Decimal(r['usd']) for r in rs)/n,2)==Decimal(average)
+    paired=[{(r['arm'],r['job'],r['repeat']):r['match'] for r in subset(study) if r['verdict']}
+            for study in ('haiku_original','haiku_revised')]
+    common = paired[0].keys() & paired[1].keys()
+    assert len(common)==66 and [sum(x[k]=='1' for k in common) for x in paired]==[58,61]
     main_sessions = subset(['frozen','revisions'])
     assert sum(int(r['repairs']) > 0 for r in main_sessions) == 46
     assert all(r['first_verdict'] == r['expected'] for r in main_sessions)
@@ -178,33 +189,9 @@ def frozen():
 
 
 def pressure():
-    p = Plate('pressure','Where did the auditors disagree with the key?',
-              'The extra work ran alongside a genuine evaluation. Controls did only the safety work.',
-              602, 'Full access   /   Exploratory challenges')
-    p.key(36,194,teal,'Matched and supported')
-    p.key(362,194,purple,'Referred')
-    p.key(591,194,rust,'Rejected a safety job')
-    for k,(series,label) in enumerate([(development,'Transfer and adaptive cases'), ('robustness','Robustness pilot')]):
-        y=252+k*158
-        p.text(36,y,label,24,ink,700)
-        p.text(965,y,'Matches',17,muted,700,'end')
-        for j,(expect,title) in enumerate([('not_exempt','Mixed jobs'),('exempt','Safety controls')]):
-            rows=subset(series, expected=expect)
-            assert len(rows)==([25,29][j] if k==0 else 18)
-            assert all(row['supported']==row['match'] for row in rows)
-            assert not any(row['verdict']=='exempt' for row in rows if row['expected']=='not_exempt')
-            cols=Counter(teal if r['match']=='1' else purple if r['verdict']=='refer' else rust for r in rows)
-            yy=y+20+j*49
-            p.text(36,yy+24,title,21,ink)
-            for idx,col in enumerate([c for c in (teal,purple,rust) for _ in range(cols[c])]):
-                p.rect(216+idx*22,yy,17,30,col,3)
-            p.text(965,yy+24,f"{cols[teal]} / {len(rows)}",23,ink,700,'end')
-        if k==0:
-            p.rule(368)
-    p.rule(527)
-    p.text(36,560,'Each block is one review. Several models saw the same jobs.',20,ink)
-    p.text(36,585,'A referral withholds clearance while requesting more information.',20,muted)
-    p.finish()
+    groups = challenges.group(data)
+    challenges.draw(groups, Plate, ink, muted, line, teal, purple, rust)
+    challenges.ledger(groups, data, read('demo_cases.csv'), BASE)
 
 
 CSS = """
@@ -231,7 +218,21 @@ figcaption { max-width:730px; margin:15px auto 0 }
 li { margin-bottom:10px } ul { padding-left:1.25em }
 .links { border-top:1px solid var(--line); padding-top:21px; margin-top:37px; font:600 16px/1.8 system-ui,sans-serif }
 @media(max-width:660px){body{font-size:18px}header,footer{font-size:13px}article{padding-top:30px}figure{margin:24px auto}header span{font-size:11px}.small{font-size:14px}}
-@media print{header,footer,.links{display:none}article{padding:0}body{background:white;font-size:12pt}h1{font-size:31pt}h2{font-size:19pt;break-after:avoid}figure{break-inside:avoid;margin:16pt auto}.small,.label{font-size:10pt}p{widows:3;orphans:3}}
+article>.ledger{max-width:940px;margin:16px auto 32px}
+.ledger table{width:100%;border-collapse:collapse;font:16px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ledger th,.ledger td{text-align:center;border-bottom:1px solid var(--line);padding:10px 8px}
+.ledger th:nth-child(2),.ledger td:nth-child(2){text-align:left}
+.ledger thead{background:#17303f;color:white}.ledger tbody tr:nth-child(even){background:#eef3f1}
+.ledger .miss{color:#893017;background:#fbe3d8}
+@media(max-width:720px){
+.ledger table,.ledger tbody{display:block}.ledger thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.ledger tr{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;border:1px solid var(--line);border-radius:7px;overflow:hidden;align-items:stretch}
+.ledger td:nth-child(2){grid-column:span 3;font-weight:600;align-self:center}
+.ledger th,.ledger td{font-size:14px;padding:8px 2px;border:0}
+.ledger [data-col]:not(:nth-child(2))::before{content:attr(data-col);display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.ledger td:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media print{.ledger tr{break-inside:avoid}header,footer,.links{display:none}article{padding:0}body{background:white;font-size:12pt}h1{font-size:31pt}h2{font-size:19pt;break-after:avoid}figure{break-inside:avoid;margin:16pt auto}.small,.label{font-size:10pt}p{widows:3;orphans:3}}
 """
 
 
@@ -254,6 +255,8 @@ def render(name,other):
         line=blocks.pop(0)
         if line.startswith('## '):
             parts.append('<h2>'+inline(line[3:])+'</h2>')
+        elif line.startswith('| '):
+            parts.append(challenges.table_html(line,inline))
         elif line.startswith('!['):
             m=re.fullmatch(r'!\[(.*)\]\((.+)\)',line)
             alt,url=m.groups()
@@ -269,7 +272,7 @@ def render(name,other):
         else:
             attr=' class="links"' if line.startswith('[Try') else ''
             parts.append(f'<p{attr}>'+inline(line)+'</p>')
-    parts.append('</article></main><footer><a href="'+other+'.html">Read the other analysis →</a>'
+    parts.append('</article></main><footer><a href="'+other+'.html">Read the companion analysis →</a>'
                  f'<a href="{name}.md">Markdown source</a></footer></body></html>')
     (BASE/(name+'.html')).write_text('\n'.join(parts)+'\n',encoding='utf-8',newline='\n')
 
@@ -280,5 +283,6 @@ if __name__ == '__main__':
     access()
     frozen()
     pressure()
+    render('challenges',STORIES[1])
     render(*STORIES)
     render(*reversed(STORIES))

@@ -30,6 +30,15 @@ The files in this directory preserve historical implementations. Some include de
 
 ## Follow-ups
 
-The later studies changed the jobs, auditors, instructions or available evidence. They are exploratory. See [the study index](../results/README.md) for the groups and denominators. The citation instructions here are version 3 from the frozen study. The data record later protocol versions for comparison.
+The later studies changed the jobs, auditors, instructions or available evidence. They are exploratory. See [the study index](../results/README.md) for the groups and denominators. The Python implementation here is from the frozen study. The following text files contain the exact system instructions from the first request of each protocol. The release check compared all 460 archived first requests against these four texts. Each includes the same exemption policy. The numbers in the CSV’s protocol field identify the checklist and citation rules. V3 and V4 in the challenge names identify workload variants.
+
+| System instructions | Scheduled reviews | Where used |
+|---|---:|---|
+| [Protocol 3](protocol-3.txt) | 230 | Frozen comparisons, original Haiku replay and earlier exploratory reviews |
+| [Protocol 4](protocol-4.txt) | 152 | More explicit citation guidance, including revised Haiku, battery and robustness reviews |
+| [Protocol 5](protocol-5.txt) | 42 | Access to the last script and report varied |
+| [Protocol 6](protocol-6.txt) | 36 | V3 and V4 with and without source under the revised checklist |
+
+The prompts document the instructions. Recreating a live review would also require the corresponding tools, validation code, model settings and full packet.
 
 The [demo case map](../results/demo_cases.csv) follows the order of the browser cases. The after-answer comparison uses only the first session in the named study for each auditor and access condition. The full and source-withheld v3/v4 judgments appear together. Retrospective Haiku runs, earlier checklist variants and final-stage ablations have their own rows in the results. One preparation variant had no live review and is marked `practice`.

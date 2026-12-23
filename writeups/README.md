@@ -5,11 +5,13 @@ Both essays are AI-written reference drafts. Neither represents a statement by a
 - **[Can an AI auditor catch development work inside a safety evaluation?](safety-eval-or-development.md)** covers feasibility, the red-team cases, cost and the limits of the claim. [Browser edition](safety-eval-or-development.html)
 - **[An auditor can be right for the wrong reason](what-evidence-buys.md)** follows one review from a correct label to a missing piece of evidence. It considers which records a verifier should collect. [Browser edition](what-evidence-buys.html)
 
+[Explore the verdicts by job and auditor](challenges.md) · [Browser edition](challenges.html) · [Download the 138 review rows](../results/challenges.csv)
+
 Open either HTML file locally to read or print it. Click a chart to open the original vector graphic. On GitHub, use the Markdown versions.
 
 ## Rebuild the charts and HTML
 
-Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates four SVGs and two local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
+Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates four SVGs, the challenge supplement, its CSV and three local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
 
 | Figure | Rows behind the figure |
 |---|---|

@@ -27,6 +27,10 @@ The first command validates the data, recalculates each review charge from token
 - [hosted_sources.csv](hosted_sources.csv) gives observed hosted workload charges for the six original jobs whose calls were reused across several packets. A local archive replay does not incur another target-model charge.
 - These exports were derived from archived sessions, independent grades, deterministic diagnostics and the study ledger. They allow independent recomputation of statistics. They omit raw provider transcripts, machine identifiers and account records. A reader seeking to challenge an individual grade would also need its evidence and reasoning.
 
+## Explore the individual challenges
+
+[The challenge supplement](../writeups/challenges.md) maps verdicts to demo cases and distinguishes label agreement from the independent assessment of the explanation. [challenges.csv](challenges.csv) contains 90 full-access exploratory reviews plus 48 separate source-access reviews. These rows already appear in reviews.csv. The additional columns describe the section, challenge and case number. Regenerate them with `python writeups/render.py`.
+
 ## Which rows belong together?
 
 | Study value | Meaning | Scheduled |

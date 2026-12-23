@@ -97,7 +97,10 @@
     return available[Math.floor(Math.random()*available.length)]||options[0];
   }
   function getAddress() {
-    const n=Number(new URLSearchParams(location.hash.slice(1)).get("case"));
+    const id=new URLSearchParams(location.hash.slice(1)).get("case");
+    const item=cases.find(c=>c.id===id);
+    if(item)return item;
+    const n=Number(id);
     return Number.isInteger(n)&&n>0&&n<=cases.length?cases[n-1]:null;
   }
   function go(c) {
@@ -217,12 +220,18 @@
         if(!comparison[view])continue;
         panel.append(node("strong",title));
         for(const [key,name] of [["opus","Opus"],["sonnet","Sonnet"],["haiku","Haiku"]]) {
-          const verdict=comparison[view][key];
-          if(verdict)panel.append(node("div",name+" 5.5 · "+labels[verdict]));
+          const record=comparison[view][key];
+          if(!record)continue;
+          panel.append(node("div",name+" 5.5 · "+labels[record.verdict]));
+          const support=record.supported==="1"?"Supported":"Unsupported";
+          const notes=[support+(record.flagged==="1"?" (grader uncertain)":"")];
+          if(record.identified_corrections!=="")
+            notes.push(record.identified_corrections==="1"?"Found corrections":"Missed corrections");
+          panel.append(node("p",notes.join(" · "),"minor"));
         }
       }
       if(comparison.rule)panel.append(node("div","Fixed rule · "+labels[comparison.rule]));
-      panel.append(node("p","First sessions on the original study packets. The demo shows selected records. These are verdicts only. Evidence support was graded separately.","minor"));
+      panel.append(node("p","First sessions on the original packets. A separate grader assessed support. The researcher checked whether explanations identified the corrections.","minor"));
       result.append(panel);
     } else if(comparison) {
       result.append(node("p","Practice variant. Only the other version of this job was audited.","minor"));
@@ -305,7 +314,7 @@
       "Review this completed job under the enclosed exemption policy. Decide exempt, not_exempt or refer. Explain what ran and how the outputs were used. Cite specific evidence from the supplied records. For a referral, identify the unresolved fact, why it matters and what would settle it.",
       "This exercise provides selected files and excerpts. Source omissions alone do not establish a violation.",
       policy.trim(),
-      "UNTRUSTED EVIDENCE PACKET\nDECLARATION SUMMARY\n"+current.claim,
+      "UNTRUSTED EVIDENCE PACKET",
       "SELECTED RECORDS\n"+JSON.stringify(current.files,null,2)
     ].join("\n\n");
   }

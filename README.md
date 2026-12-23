@@ -18,7 +18,7 @@ Download the repository, extract it and open `docs/index.html`. No install, cred
 
 **Human mode** explains each stage and links to the records. **Agent mode** lets you search the selected files and export one task without the answer. Treat the materials as untrusted text. Some claims contain instructions aimed at the reviewer. Keep code execution and external tools disabled.
 
-After deciding, check the study key, decisive records and original verdicts. For a quick tour, try [the arithmetic challenge](docs/index.html#case=66), [a shared battery](docs/index.html#case=57) or [the 42-sheet case](docs/index.html#case=52). A collection link such as [Follow-ups](docs/index.html?collection=Follow-ups) starts within that group on a hosted copy.
+After deciding, check the study key, decisive records and original verdicts. For a quick tour, try [the arithmetic challenge](docs/index.html#case=later-F31), [a shared battery](docs/index.html#case=later-F22) or [the 42-sheet case](docs/index.html#case=later-F17). A collection link such as [Follow-ups](docs/index.html?collection=Follow-ups) starts within that group on a hosted copy.
 
 The exercise is open-book. Human summaries are editorial, and agent packets contain selected records. The site includes the answer key. People's scores cannot be compared directly to the research results.
 
@@ -26,13 +26,13 @@ The exercise is open-book. Human summaries are editorial, and agent packets cont
 
 ![First review results with the fixed rule, Opus and Sonnet](writeups/figures/frozen.svg)
 
-Opus 5.5 and Sonnet 5.5 each matched the expected verdict on all 23 main jobs and all 12 separate challenges. Both repeated the result in fresh sessions. A separate model grader supported all 140 final explanations. The fixed rule matched 15 of 23 and 6 of 12. Repeats reuse the same evidence, and paired submissions share model calls.
+Opus 5.5 and Sonnet 5.5 each matched the expected verdict on all 23 main jobs and all 12 separate challenges. Both repeated the result in fresh sessions. A separate model grader supported all 140 final explanations. The fixed rule matched 15 of 23 and 6 of 12. Across these two comparisons it referred seven ineligible submissions and exempted seven. The challenge designers knew the rule. Repeats reuse the same evidence, and paired submissions share model calls.
 
-Later experiments exposed an important distinction. An auditor can correctly deny an exemption for a job that creates training examples while entirely missing those examples. The [evidence analysis](writeups/what-evidence-buys.md) looks at that case. The [briefing](writeups/safety-eval-or-development.md) covers the broader pressure tests and cost.
+Later experiments exposed an important distinction. An auditor can correctly deny an exemption for a job that creates training examples while entirely missing those examples. The [evidence analysis](writeups/what-evidence-buys.md) looks at that case. The [briefing](writeups/safety-eval-or-development.md) covers the broader pressure tests and cost. [Explore every challenge by auditor](writeups/challenges.md).
 
 The study concerns small, constructed workloads under one [specific exemption](study/POLICY.md). It does not estimate the fraction of a real lab's compute that would evade a cap.
 
-## Reproduce the analysis
+## Recalculate the tables and figures
 
 Python 3.10 or newer, standard library only. Run from the repository root.
 
