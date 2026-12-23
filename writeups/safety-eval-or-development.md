@@ -86,6 +86,10 @@ Across the original Claude archive, 212 completed reviews of eligible jobs produ
 
 ## Did the result carry over to another model family?
 
+![First-attempt verdict matches. Opus scored 75/75, Sonnet 74/75, Haiku 64/75 and Helium 74/75.](figures/auditors.svg)
+
+*First sessions across all three groups, including the original Haiku run. A referral counts as a match when the key calls for one. The bars follow [demo case order](../results/demo_cases.csv) within each group, skipping the practice-only job. Several jobs share evidence.*
+
 In a [retrospective supplement](../results/HELIUM.md), Gemini Helium High matched **23/23 main jobs, 11/12 matched challenges and 40/40 exploratory jobs**. The one incomplete session timed out while streaming whitespace on a legitimate safety comparison. A fresh audit exempted that job, bringing the matched result to 12/12 after the retry. Neon supported all 75 submitted explanations. Helium and Neon belong to the same model family.
 
 Helium found the development work on all 19 exploratory mixed jobs and cleared all 21 safety controls. It also requested 1,815 inspections over 274 turns, compared with 755 over 271 turns for Opus. Helium could request several inspections in a single text response. Both the model and the interface changed, so this comparison tells us little about which model would be more efficient under identical conditions.

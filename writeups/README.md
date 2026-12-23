@@ -11,10 +11,11 @@ Open either HTML file locally to read or print it. Click a chart to open the ori
 
 ## Rebuild the charts and HTML
 
-Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates six SVGs, the challenge supplement, its CSV and three local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
+Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates seven SVGs, the challenge supplement, its CSV and three local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
 
 | Figure | Rows behind the figure |
 |---|---|
+| [All four auditors](figures/auditors.svg) | First full-access sessions for 75 jobs in [demo order](../results/demo_cases.csv), using the original Haiku run and [Helium first attempts](../results/helium.csv). The practice case is excluded. |
 | [Frozen comparisons](figures/frozen.svg) | First sessions from `frozen` and `revisions` plus one deterministic decision per job from [baseline.csv](../results/baseline.csv) |
 | [Shortcut check](figures/shortcuts.svg) | Equal-value groups for seven features in [cue_groups.csv](../results/cue_groups.csv) |
 | [Submission costs](figures/repairs.svg) | [Per-session follow-up charges](../results/submission_costs.csv) joined to the frozen and two retrospective Haiku comparisons |

@@ -254,6 +254,79 @@ def repairs():
     p.finish()
 
 
+def overview():
+    """One mark per job, in demo order, with the same case in each column across auditors."""
+    cases = read('demo_cases.csv')
+    helium = helium_index(data, cases, read('helium.csv'))
+    first = {}
+    for r in data:
+        if r['access'] != 'full' or r['repeat'] != '1' or r['study'] == 'haiku_revised':
+            continue
+        study = r['arm'] if r['study'] == 'haiku_original' else r['study']
+        key = study, r['job'], r['auditor']
+        assert key not in first
+        first[key] = r
+    groups = [('Main', 'main-', 23), ('Matched', 'revision-', 12), ('Exploratory', 'later-', 40)]
+    auditors = [('opus', 'Opus 5.5'), ('sonnet', 'Sonnet 5.5'),
+                ('haiku', 'Haiku 5.5'), ('helium', 'Helium High')]
+    colors = {'Match': teal, 'Extra referral': purple, 'False denial': '#cd6a0d',
+              'False exemption': '#bc2449', 'Incomplete': '#899aa4'}
+    def outcome(r):
+        if not r['verdict']:
+            return 'Incomplete'
+        if r['verdict'] == r['expected']:
+            return 'Match'
+        return {'refer':'Extra referral', 'not_exempt':'False denial', 'exempt':'False exemption'}[r['verdict']]
+
+    p = Plate('auditors', 'How often did each auditor match the study key?',
+              'Each mark represents one job. Within a group, jobs line up across all four auditors.',
+              754, 'Full access   /   First attempts', width=1200)
+    for x, label in zip([40, 201, 446, 677, 968], colors):
+        p.key(x, 193, colors[label], label)
+    centers = [335, 609, 907]
+    widths = [250, 226, 298]
+    p.text(39, 253, 'Auditor', 22, muted, 700)
+    for x, (label, _, _) in zip(centers, groups):
+        p.text(x, 253, label, 22, muted, 700, 'middle')
+    p.text(1118, 253, 'Total', 22, muted, 700, 'middle')
+    all_marks = Counter()
+    for i, (model, label) in enumerate(auditors):
+        y = 269 + i*93
+        if i % 2 == 0:
+            p.rect(21, y, 1158, 92, pale, 6)
+        p.rule(y)
+        p.text(39, y+55, label, 24, ink, 700)
+        total = 0
+        for x, width, (_, prefix, n) in zip(centers, widths, groups):
+            marks = []
+            for c in cases:
+                if c['study']=='practice' or not c['case'].startswith(prefix):
+                    continue
+                hrow = helium[c['case'], '1']
+                r = hrow if model=='helium' else first[c['study'],c['job'],model]
+                assert r['expected']==hrow['expected'] and r['protocol']==hrow['protocol']
+                marks.append((c['case'], outcome(r)))
+            assert len(marks)==n
+            counts = Counter(v for _, v in marks)
+            all_marks.update(counts)
+            total += counts['Match']
+            p.text(x, y+37, f"{counts['Match']}/{n}", 26, ink, 700, 'middle')
+            step = width/n
+            for j, (case, value) in enumerate(marks):
+                left = x-width/2+j*step
+                p.bits.append(f'<g><title>{h(label)} · {h(case)} · {value}</title>')
+                p.rect(round(left,2), y+51, round(step-1.5,2), 23, colors[value], 1.4)
+                p.bits.append('</g>')
+        p.text(1118, y+56, f'{total}/75', 25, ink, 700, 'middle')
+    assert all_marks == {'Match':287, 'Extra referral':5, 'False denial':5,
+                         'False exemption':1, 'Incomplete':2}
+    assert helium['revision-R2','2']['match']=='1'
+    p.rule(641)
+    p.text(38, 681, 'Incomplete sessions count as misses. Helium reached 12/12 matched jobs after a timeout retry.', 21, muted)
+    p.text(38, 717, 'Haiku granted the only false exemption. Sonnet referred that same job for further review.', 21, muted)
+    p.finish()
+
+
 def pressure():
     groups = challenges.group(data)
     cases = read('demo_cases.csv')
@@ -355,6 +428,7 @@ if __name__ == '__main__':
     frozen()
     shortcuts()
     repairs()
+    overview()
     pressure()
     render('challenges',STORIES[1])
     render(*STORIES)
