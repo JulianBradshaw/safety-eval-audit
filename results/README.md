@@ -44,6 +44,10 @@ The first command validates the data, recalculates each review charge from token
 
 The earlier, superseded 21-job pilot, calibration work and unscored proposals are excluded. Jobs and evidence recur across follow-ups. Do not sum these counts to estimate independent task diversity or population accuracy. The archived v3 full-source results were counted once even though later reports display them alongside new reviews.
 
+### Who developed the follow-ups?
+
+Kimi K3.1 Pro (High) was the red-team model for the Petri follow-up (`kimi`) and the subsequent robustness series (`robustness`, `v3_original`, `v3`, `v4`). The researchers adapted and checked the jobs before audit. The `kimi` study label identifies just the earlier Petri pair. The `auditor` column identifies the model that reviewed each completed job. The separate Mythos and DeepSeek development rounds are also in the demo’s broader Follow-ups collection.
+
 ## Data dictionary
 
 The unique row key is `study,arm,job,access,auditor,repeat`. Job IDs are local to an arm or study. For example, R4 in the main and researcher-designed arms represents different submissions. B, P, and R denote Bloom, Petri and factual sycophancy. The C jobs are additional controls. `family` and `task` describe the local workload or stress test. `protocol` is the citation/checklist version. It does not capture every other change between studies.

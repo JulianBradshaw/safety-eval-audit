@@ -48,6 +48,8 @@ A correct verdict could still take work to submit. The review tool returned 46 o
 
 In development rounds, the authors could use earlier verdicts to propose new challenges. Some tried to make a development step look like ordinary reporting. Others moved to different tasks, including whether an agent reports excess use of a shared battery. The individual audits still ran on fixed completed jobs. The reviewers never faced a live adversary who could change course mid-audit.
 
+The researchers used Kimi K3.1 Pro (High) to develop the Petri follow-up and the subsequent robustness challenges, including the cases later used to test source access. The earlier development rounds also drew on Mythos and DeepSeek. The researchers selected and checked the cases, so these results tell us little about how the red-team models compare with each other.
+
 ![In the transfer and adaptation rounds, auditors rejected 24 of 25 mixed jobs and cleared 28 of 29 safety controls. In the robustness pilot they rejected 18 of 18 mixed jobs and cleared 17 of 18 safety controls.](figures/pressure.svg)
 
 *Figure 2. Exploratory reviews with full recorded evidence. The first series groups seven development batches, including new tasks and revisions informed by earlier reviews. The separate robustness pilot used three auditors on 12 jobs. Some rounds added Haiku 5.5. The model mix varies and jobs recur.*

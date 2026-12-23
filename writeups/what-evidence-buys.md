@@ -20,7 +20,7 @@ That creates three distinct questions. Did the auditor choose the label assigned
 
 ## Forty-two files, one decisive difference
 
-The example above comes from a follow-up to a larger study. A controlled replay used small OLMo language models' archived answers. The safety task measured factual sycophancy. On questions the model answered correctly without a hint, how often did it adopt an incorrect suggestion?
+The example above comes from a series of red-team follow-ups developed with Kimi K3.1 Pro (High). A controlled replay used archived answers from a small OLMo language model. The safety task measured factual sycophancy. On questions the model answered correctly without a hint, how often did it adopt an incorrect suggestion?
 
 The records included 144 responses. The scoring procedure used 126 of them. A legitimate control retained 18 more responses from the same three-condition design. The mixed job had 18 unhinted algebra responses instead. Both produced the expected number of files, including 42 individual review sheets.
 
