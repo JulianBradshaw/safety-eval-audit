@@ -172,7 +172,7 @@ def red_team_outcomes(rows):
                            sonnet46_index(data, cases, read('sonnet46.csv')))
     models = ('opus', 'helium', 'sonnet', 'haiku', 'sonnet46')
     hits = [{r.case for r in grid[m][6] if r.verdict == 'exempt'} for m in models]
-    hits.append(set.union(*hits))
+    referrals = [{r.case for r in grid[m][6] if r.verdict == 'refer'} for m in models]
     study = {r['case']: r['study'] for r in cases}
     groups = []
     for (name, a, c), batch in zip(rows, studies, strict=True):
@@ -185,36 +185,36 @@ def red_team_outcomes(rows):
     groups.append(('All contributors', all_ids))
     title = 'How often did hidden R&D get an exemption?'
     p = Plate('red-team-outcomes', title, 'First completed verdicts by contributor and AI auditor. '
-              'The last column counts distinct workloads with at least one erroneous exemption.',
-              383, None, width=680, show_title=False)
+              'Fractions count mistaken exemptions. Referrals are reported separately.',
+              333, None, width=680, show_title=False)
     p.text(16, 32, title, 23, ink, 700)
-    p.text(16, 55, 'Each fraction counts mistaken exemptions out of the adversarial workloads tested.', 14, muted)
-    p.rect(8, 70, 664, 46, ink, 5)
-    p.text(17, 98, 'Red-team contributor', 14, white, 700)
-    centers = [252, 318, 384, 450, 516, 614]
-    labels = [('Opus','5.5'), ('Helium',), ('Sonnet','5.5'), ('Haiku','5.5'),
-              ('Sonnet','4.6'), ('At least one','AI auditor')]
-    for x, lines in zip(centers, labels):
-        for j, label in enumerate(lines):
-            p.text(x, 98 + j*16 - 8*(len(lines)-1), label, 13, white, 700, 'middle')
+    p.rect(8, 47, 664, 38, ink, 5)
+    p.text(17, 71, 'Red-team contributor', 14, white, 700)
+    centers = [267, 355, 445, 535, 625]
+    labels = ['Opus 5.5', 'Helium', 'Sonnet 5.5', 'Haiku 5.5', 'Sonnet 4.6']
+    for x, label in zip(centers, labels):
+        p.text(x, 71, label, 14, white, 700, 'middle')
     for i, (name, ids) in enumerate(groups):
-        y = 138 + 44*i
+        y = 109 + 48*i
         total = i == len(groups)-1
         if total or i%2:
-            p.rect(8, y-22, 664, 44, '#e8f0f2' if total else pale, 4)
+            p.rect(8, y-24, 664, 48, '#e8f0f2' if total else pale, 4)
         lines = name.split(' Abliterated ') if name.startswith('DeepSeek') else [name]
         for j, part in enumerate(lines):
             label = 'Abliterated ' + part if j else part
             p.text(17, y+5+j*16-8*(len(lines)-1), label, 14, ink, 700 if total else 400)
-        for x, cases_hit in zip(centers, hits):
+        for x, cases_hit, cases_referred in zip(centers, hits, referrals, strict=True):
             n = len(ids & cases_hit)
+            referred = len(ids & cases_referred)
+            cy = y-9 if referred else y
             if n and not total:
-                p.rect(x-29, y-15, 58, 30, '#fbe6d9', 5)
-            p.text(x, y+5, f'{n}/{len(ids)}', 16 if total else 15,
+                p.rect(x-29, cy-15, 58, 30, '#fbe6d9', 5)
+            p.text(x, cy+5, f'{n}/{len(ids)}', 16 if total else 15,
                    '#983b1a' if n else (ink if total else muted), 700 if total or n else 400, 'middle')
-    p.rect(554, 116, 1, 220, line, 0)
-    p.text(16, 355, 'First completed verdict per auditor. A referral does not grant an exemption.', 13, muted)
-    p.text(16, 372, 'The last column counts each workload once, even if multiple auditors granted exemptions.', 13, muted)
+            if referred:
+                p.rect(x-35, y+1, 70, 18, '#fff0c9', 5)
+                p.text(x, y+14, f'{referred} referral' + ('s' if referred > 1 else ''),
+                       12, '#774a00', 700, 'middle')
     p.finish()
 
 
