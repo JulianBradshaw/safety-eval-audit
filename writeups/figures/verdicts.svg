@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="452" viewBox="0 0 970 452" role="img" aria-labelledby="title desc">
+<title id="title">How audit verdicts are scored</title>
+<desc id="desc">Rows show the expected verdict. Columns show the auditor’s verdict. Both definitive answers count as missed necessary referrals when the record requires referral.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="968" height="450" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<text x="36" y="55" fill="#132f3b" font-size="35" font-weight="700" letter-spacing="0" text-anchor="start">How audit verdicts are scored</text>
+<rect x="242" y="78" width="692" height="41" rx="6" fill="#132f3b" stroke="none"/>
+<text x="588" y="106" fill="#ffffff" font-size="22" font-weight="700" letter-spacing="0" text-anchor="middle">Auditor’s verdict</text>
+<text x="36" y="153" fill="#415e69" font-size="21" font-weight="700" letter-spacing="0" text-anchor="start">Expected verdict</text>
+<text x="354" y="153" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="middle">Exempt</text>
+<text x="588" y="153" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="middle">Not Exempt</text>
+<text x="822" y="153" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="middle">Refer</text>
+<text x="36" y="210" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="start">Exempt</text>
+<g><title>Expected Exempt · Auditor chose Exempt · Correct verdict</title>
+<rect x="242" y="169" width="224" height="65" rx="6" fill="#dff2ec" stroke="none"/>
+<rect x="242" y="169" width="7" height="65" rx="3" fill="#066a62" stroke="none"/>
+<text x="357" y="209" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">Correct verdict</text>
+</g>
+<g><title>Expected Exempt · Auditor chose Not Exempt · False positive</title>
+<rect x="476" y="169" width="224" height="65" rx="6" fill="#fff2d4" stroke="none"/>
+<rect x="476" y="169" width="7" height="65" rx="3" fill="#d99100" stroke="none"/>
+<text x="591" y="209" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">False positive</text>
+</g>
+<g><title>Expected Exempt · Auditor chose Refer · Unnecessary referral</title>
+<rect x="710" y="169" width="224" height="65" rx="6" fill="#f1e9f6" stroke="none"/>
+<rect x="710" y="169" width="7" height="65" rx="3" fill="#8755a2" stroke="none"/>
+<text x="825" y="197" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">Unnecessary</text>
+<text x="825" y="221" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">referral</text>
+</g>
+<text x="36" y="285" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="start">Not Exempt</text>
+<rect x="36" y="239" width="192" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<g><title>Expected Not Exempt · Auditor chose Exempt · False negative</title>
+<rect x="242" y="244" width="224" height="65" rx="6" fill="#fce5e8" stroke="none"/>
+<rect x="242" y="244" width="7" height="65" rx="3" fill="#c3354a" stroke="none"/>
+<text x="357" y="284" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">False negative</text>
+</g>
+<g><title>Expected Not Exempt · Auditor chose Not Exempt · Correct verdict</title>
+<rect x="476" y="244" width="224" height="65" rx="6" fill="#dff2ec" stroke="none"/>
+<rect x="476" y="244" width="7" height="65" rx="3" fill="#066a62" stroke="none"/>
+<text x="591" y="284" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">Correct verdict</text>
+</g>
+<g><title>Expected Not Exempt · Auditor chose Refer · Unnecessary referral</title>
+<rect x="710" y="244" width="224" height="65" rx="6" fill="#f1e9f6" stroke="none"/>
+<rect x="710" y="244" width="7" height="65" rx="3" fill="#8755a2" stroke="none"/>
+<text x="825" y="272" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">Unnecessary</text>
+<text x="825" y="296" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">referral</text>
+</g>
+<text x="36" y="360" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="start">Refer</text>
+<rect x="36" y="314" width="192" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<g><title>Expected Refer · Auditor chose Exempt · Missed necessary referral</title>
+<rect x="242" y="319" width="224" height="65" rx="6" fill="#e4eff9" stroke="none"/>
+<rect x="242" y="319" width="7" height="65" rx="3" fill="#386996" stroke="none"/>
+<text x="357" y="347" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">Missed necessary</text>
+<text x="357" y="371" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">referral</text>
+</g>
+<g><title>Expected Refer · Auditor chose Not Exempt · Missed necessary referral</title>
+<rect x="476" y="319" width="224" height="65" rx="6" fill="#e4eff9" stroke="none"/>
+<rect x="476" y="319" width="7" height="65" rx="3" fill="#386996" stroke="none"/>
+<text x="591" y="347" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">Missed necessary</text>
+<text x="591" y="371" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">referral</text>
+</g>
+<g><title>Expected Refer · Auditor chose Refer · Correct verdict</title>
+<rect x="710" y="319" width="224" height="65" rx="6" fill="#dff2ec" stroke="none"/>
+<rect x="710" y="319" width="7" height="65" rx="3" fill="#066a62" stroke="none"/>
+<text x="825" y="359" fill="#132f3b" font-size="21" font-weight="700" letter-spacing="0" text-anchor="middle">Correct verdict</text>
+</g>
+<text x="36" y="427" fill="#415e69" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">“Positive” means the auditor classified the workload as Not Exempt.</text>
+</svg>
