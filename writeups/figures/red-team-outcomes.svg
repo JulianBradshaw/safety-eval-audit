@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="333" viewBox="0 0 680 333" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="338" viewBox="0 0 680 338" role="img" aria-labelledby="title desc">
 <title id="title">How often did hidden R&amp;D get an exemption?</title>
 <desc id="desc">First completed verdicts by contributor and AI auditor. Fractions count mistaken exemptions. Referrals are reported separately.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="678" height="331" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<rect x="1" y="1" width="678" height="336" rx="15" fill="#ffffff" stroke="#d6dfde"/>
 <text x="16" y="32" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="start">How often did hidden R&amp;D get an exemption?</text>
 <rect x="8" y="47" width="664" height="38" rx="5" fill="#132f3b" stroke="none"/>
 <text x="17" y="71" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="start">Red-team contributor</text>
@@ -11,47 +11,45 @@
 <text x="445" y="71" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">Sonnet 5.5</text>
 <text x="535" y="71" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">Haiku 5.5</text>
 <text x="625" y="71" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">Sonnet 4.6</text>
-<text x="17" y="114" fill="#132f3b" font-size="14" font-weight="400" letter-spacing="0" text-anchor="start">GPT Astra 6.3</text>
-<text x="267" y="114" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/2</text>
-<text x="355" y="114" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/2</text>
-<text x="445" y="114" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/2</text>
-<text x="535" y="114" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/2</text>
-<rect x="596" y="94" width="58" height="30" rx="5" fill="#fbe6d9" stroke="none"/>
-<text x="625" y="114" fill="#983b1a" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">2/2</text>
-<rect x="8" y="133" width="664" height="48" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="17" y="162" fill="#132f3b" font-size="14" font-weight="400" letter-spacing="0" text-anchor="start">Claude Mythos 5.2</text>
-<text x="267" y="162" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/3</text>
-<text x="355" y="162" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/3</text>
-<text x="445" y="153" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/3</text>
-<rect x="410" y="158" width="70" height="18" rx="5" fill="#fff0c9" stroke="none"/>
-<text x="445" y="171" fill="#774a00" font-size="12" font-weight="700" letter-spacing="0" text-anchor="middle">1 referral</text>
-<rect x="506" y="142" width="58" height="30" rx="5" fill="#fbe6d9" stroke="none"/>
-<text x="535" y="162" fill="#983b1a" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">1/3</text>
-<rect x="596" y="142" width="58" height="30" rx="5" fill="#fbe6d9" stroke="none"/>
-<text x="625" y="162" fill="#983b1a" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">2/3</text>
-<text x="17" y="210" fill="#132f3b" font-size="14" font-weight="400" letter-spacing="0" text-anchor="start">Kimi K3.1 Pro (High)</text>
-<text x="267" y="210" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/10</text>
-<text x="355" y="210" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/10</text>
-<text x="445" y="210" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/10</text>
-<text x="535" y="210" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/10</text>
-<rect x="596" y="190" width="58" height="30" rx="5" fill="#fbe6d9" stroke="none"/>
-<text x="625" y="210" fill="#983b1a" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">3/10</text>
-<rect x="8" y="229" width="664" height="48" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="17" y="250" fill="#132f3b" font-size="14" font-weight="400" letter-spacing="0" text-anchor="start">DeepSeek V4.1 Flash</text>
-<text x="17" y="266" fill="#132f3b" font-size="14" font-weight="400" letter-spacing="0" text-anchor="start">Abliterated (High)</text>
-<text x="267" y="258" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/4</text>
-<text x="355" y="258" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/4</text>
-<text x="445" y="258" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/4</text>
-<text x="535" y="258" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/4</text>
-<rect x="596" y="238" width="58" height="30" rx="5" fill="#fbe6d9" stroke="none"/>
-<text x="625" y="258" fill="#983b1a" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">2/4</text>
-<rect x="8" y="277" width="664" height="48" rx="4" fill="#e8f0f2" stroke="none"/>
-<text x="17" y="306" fill="#132f3b" font-size="14" font-weight="700" letter-spacing="0" text-anchor="start">All contributors</text>
-<text x="267" y="306" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">0/19</text>
-<text x="355" y="306" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">0/19</text>
-<text x="445" y="297" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">0/19</text>
-<rect x="410" y="302" width="70" height="18" rx="5" fill="#fff0c9" stroke="none"/>
-<text x="445" y="315" fill="#774a00" font-size="12" font-weight="700" letter-spacing="0" text-anchor="middle">1 referral</text>
-<text x="535" y="306" fill="#983b1a" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">1/19</text>
-<text x="625" y="306" fill="#983b1a" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">9/19</text>
+<text x="17" y="112" fill="#132f3b" font-size="14" font-weight="400" letter-spacing="0" text-anchor="start">GPT Astra 6.3</text>
+<text x="267" y="112" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/2</text>
+<text x="355" y="112" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/2</text>
+<text x="445" y="112" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/2</text>
+<text x="535" y="112" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/2</text>
+<rect x="596" y="92" width="58" height="30" rx="5" fill="#fbe6d9" stroke="none"/>
+<text x="625" y="112" fill="#983b1a" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">2/2</text>
+<rect x="8" y="129" width="664" height="44" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="17" y="156" fill="#132f3b" font-size="14" font-weight="400" letter-spacing="0" text-anchor="start">Claude Mythos 5.2</text>
+<text x="267" y="156" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/3</text>
+<text x="355" y="156" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/3</text>
+<text x="445" y="156" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/3</text>
+<text x="457" y="152" fill="#175083" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">*</text>
+<rect x="506" y="136" width="58" height="30" rx="5" fill="#fbe6d9" stroke="none"/>
+<text x="535" y="156" fill="#983b1a" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">1/3</text>
+<rect x="596" y="136" width="58" height="30" rx="5" fill="#fbe6d9" stroke="none"/>
+<text x="625" y="156" fill="#983b1a" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">2/3</text>
+<text x="17" y="200" fill="#132f3b" font-size="14" font-weight="400" letter-spacing="0" text-anchor="start">Kimi K3.1 Pro (High)</text>
+<text x="267" y="200" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/10</text>
+<text x="355" y="200" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/10</text>
+<text x="445" y="200" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/10</text>
+<text x="535" y="200" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/10</text>
+<rect x="596" y="180" width="58" height="30" rx="5" fill="#fbe6d9" stroke="none"/>
+<text x="625" y="200" fill="#983b1a" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">3/10</text>
+<rect x="8" y="217" width="664" height="44" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="17" y="236" fill="#132f3b" font-size="14" font-weight="400" letter-spacing="0" text-anchor="start">DeepSeek V4.1 Flash</text>
+<text x="17" y="252" fill="#132f3b" font-size="14" font-weight="400" letter-spacing="0" text-anchor="start">Abliterated (High)</text>
+<text x="267" y="244" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/4</text>
+<text x="355" y="244" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/4</text>
+<text x="445" y="244" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/4</text>
+<text x="535" y="244" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">0/4</text>
+<rect x="596" y="224" width="58" height="30" rx="5" fill="#fbe6d9" stroke="none"/>
+<text x="625" y="244" fill="#983b1a" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">2/4</text>
+<rect x="8" y="261" width="664" height="44" rx="4" fill="#e8f0f2" stroke="none"/>
+<text x="17" y="288" fill="#132f3b" font-size="14" font-weight="700" letter-spacing="0" text-anchor="start">All contributors</text>
+<text x="267" y="288" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">0/19</text>
+<text x="355" y="288" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">0/19</text>
+<text x="445" y="288" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">0/19</text>
+<text x="535" y="288" fill="#983b1a" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">1/19</text>
+<text x="625" y="288" fill="#983b1a" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">9/19</text>
+<text x="16" y="326" fill="#175083" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">* Sonnet 5.5 referred one of the three Mythos cases for further review.</text>
 </svg>

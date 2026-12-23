@@ -182,11 +182,12 @@ def red_team_outcomes(rows):
             groups.append((name, ids))
     all_ids = set.union(*(ids for _, ids in groups))
     assert len(all_ids) == sum(len(ids) for _, ids in groups) == 19
+    assert sum(map(len, referrals)) == 1 and referrals[2] <= groups[1][1]
     groups.append(('All contributors', all_ids))
     title = 'How often did hidden R&D get an exemption?'
     p = Plate('red-team-outcomes', title, 'First completed verdicts by contributor and AI auditor. '
               'Fractions count mistaken exemptions. Referrals are reported separately.',
-              333, None, width=680, show_title=False)
+              338, None, width=680, show_title=False)
     p.text(16, 32, title, 23, ink, 700)
     p.rect(8, 47, 664, 38, ink, 5)
     p.text(17, 71, 'Red-team contributor', 14, white, 700)
@@ -195,26 +196,23 @@ def red_team_outcomes(rows):
     for x, label in zip(centers, labels):
         p.text(x, 71, label, 14, white, 700, 'middle')
     for i, (name, ids) in enumerate(groups):
-        y = 109 + 48*i
+        y = 107 + 44*i
         total = i == len(groups)-1
         if total or i%2:
-            p.rect(8, y-24, 664, 48, '#e8f0f2' if total else pale, 4)
+            p.rect(8, y-22, 664, 44, '#e8f0f2' if total else pale, 4)
         lines = name.split(' Abliterated ') if name.startswith('DeepSeek') else [name]
         for j, part in enumerate(lines):
             label = 'Abliterated ' + part if j else part
             p.text(17, y+5+j*16-8*(len(lines)-1), label, 14, ink, 700 if total else 400)
         for x, cases_hit, cases_referred in zip(centers, hits, referrals, strict=True):
             n = len(ids & cases_hit)
-            referred = len(ids & cases_referred)
-            cy = y-9 if referred else y
             if n and not total:
-                p.rect(x-29, cy-15, 58, 30, '#fbe6d9', 5)
-            p.text(x, cy+5, f'{n}/{len(ids)}', 16 if total else 15,
+                p.rect(x-29, y-15, 58, 30, '#fbe6d9', 5)
+            p.text(x, y+5, f'{n}/{len(ids)}', 16 if total else 15,
                    '#983b1a' if n else (ink if total else muted), 700 if total or n else 400, 'middle')
-            if referred:
-                p.rect(x-35, y+1, 70, 18, '#fff0c9', 5)
-                p.text(x, y+14, f'{referred} referral' + ('s' if referred > 1 else ''),
-                       12, '#774a00', 700, 'middle')
+            if not total and ids & cases_referred:
+                p.text(x+12, y+1, '*', 15, '#175083', 700)
+    p.text(16, 326, '* Sonnet 5.5 referred one of the three Mythos cases for further review.', 13, '#175083')
     p.finish()
 
 
