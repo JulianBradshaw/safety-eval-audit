@@ -538,7 +538,7 @@ def narrow_difficulty(grid, names, desc, notes, blues):
     p.rect(10, 421, 660, 1, line, 0)
     post_notes = [
         ' '.join(notes[0]),
-        '† Neon (High), as a blinded grader, found that the auditor gave insufficient evidence for this correct verdict (one per †).',
+        '† Neon (High), as a blinded grader, found that the auditor gave insufficient evidence for a correct verdict (one per †).',
         'Safety = safety eval only. Mixed = safety eval + R&D work. Controls = four pure R&D jobs and one case with missing records.',
         ' '.join(notes[3]),
         'Claude used adaptive thinking at default effort (Medium for Opus and Haiku, High for both Sonnets). Helium was set to High.',
