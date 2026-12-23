@@ -1445,7 +1445,7 @@
 <rect x="920" y="177" width="1.4" height="446" rx="0" fill="#c9d5d5" stroke="none"/>
 <rect x="1247" y="177" width="1.4" height="446" rx="0" fill="#c9d5d5" stroke="none"/>
 <rect x="36" y="623" width="1308" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
-<text x="36" y="656" fill="#175083" font-size="20" font-weight="700" letter-spacing="0" text-anchor="start">* The first audit encountered a problem and ended without a verdict. A retried audit returned a verdict.</text>
+<text x="36" y="656" fill="#175083" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">* The first audit encountered a problem and ended without a verdict. A retried audit returned a verdict.</text>
 <text x="36" y="688" fill="#415e69" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Safety = safety eval only. Mixed = safety eval plus capabilities work. Controls = four capabilities jobs and one referral for missing records.</text>
 <text x="36" y="720" fill="#415e69" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">The deterministic rule was written by Mythos 5.2 in advance, without seeing the workloads being studied.</text>
 <text x="36" y="752" fill="#415e69" font-size="20" font-weight="400" letter-spacing="0" text-anchor="start">Claude used adaptive thinking with default effort of Medium for Opus and Haiku and High for both Sonnets. Helium was set to High.</text>
