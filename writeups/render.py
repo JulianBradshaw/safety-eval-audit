@@ -263,7 +263,7 @@ def difficulty():
     grid = comparison_grid(data, cases, rules, read('baseline_exploratory.csv'),
                            helium_index(data, cases, read('helium.csv')),
                            sonnet46_index(data, cases, read('sonnet46.csv')))
-    names = dict(opus='Opus 5.5', sonnet='Sonnet 5.5', helium='Helium',
+    names = dict(opus='Opus 5.5', helium='Helium', sonnet='Sonnet 5.5',
                  haiku='Haiku 5.5', sonnet46='Sonnet 4.6', rule='Deterministic rule')
     blues = '#175083'
     p = Plate('difficulty', 'Can AI auditors catch R&D work hidden inside a safety evaluation?',
@@ -283,7 +283,9 @@ def difficulty():
     for x, title in zip(centers, ['Safety','Mixed','Controls','Safety','Mixed','Safety','Mixed']):
         p.text(x, 200, title, 22, ink if title=='Mixed' else muted, 700, 'middle')
     p.text(1303, 200, 'Accuracy', 21, muted, 700, 'middle')
-    for i, (model, columns) in enumerate(grid.items()):
+    assert names.keys() == grid.keys()
+    for i, model in enumerate(names):
+        columns = grid[model]
         y = 215 + i*68
         if i % 2 == 0:
             p.rect(22,y,1336,68,pale,4)
