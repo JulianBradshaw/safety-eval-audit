@@ -72,7 +72,7 @@ Two incomplete grading exchanges received no scores. Both were resubmitted after
 
 ### Cost accounting
 
-The six original hosted sources cost $3.295900. Main auditor sessions cost $43.726250 and the researcher-designed arm cost $29.022408. Together these total $76.044558. All 472 listed auditor sessions, including incomplete sessions, cost $148.902639700. The 12 retrospective additions account for $1.577650000 of that total. The latter total already includes the two frozen audit arms. Neither calculation estimates local GPU, human, authoring, subscription grading or full project costs.
+The six original hosted sources cost $3.295900. Main auditor sessions cost $43.726250 and the researcher-designed arm cost $29.022408. Together these total $76.044558. All 472 listed auditor sessions, including incomplete sessions, cost $148.902639700. This audit total includes both frozen audit arms and $1.577650000 for the 12 retrospective additions. The six hosted sources are counted separately. Neither calculation estimates local GPU, human, authoring, subscription grading or full project costs.
 
 Recorded USD per million tokens follow the historical session rate table. These prices serve to reproduce the study's accounting.
 

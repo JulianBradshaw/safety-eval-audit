@@ -34,8 +34,8 @@ The later studies changed the jobs, auditors, instructions or available evidence
 
 | System instructions | Scheduled reviews | Where used |
 |---|---:|---|
-| [Protocol 3](protocol-3.txt) | 230 | Frozen comparisons, original Haiku replay and earlier exploratory reviews |
-| [Protocol 4](protocol-4.txt) | 152 | More explicit citation guidance, including revised Haiku, battery and robustness reviews |
+| [Protocol 3](protocol-3.txt) | 240 | Frozen comparisons, original Haiku replay and earlier exploratory reviews |
+| [Protocol 4](protocol-4.txt) | 154 | More explicit citation guidance, including revised Haiku, battery and robustness reviews |
 | [Protocol 5](protocol-5.txt) | 42 | Access to the last script and report varied |
 | [Protocol 6](protocol-6.txt) | 36 | V3 and V4 with and without source under the revised checklist |
 
