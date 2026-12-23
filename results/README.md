@@ -22,14 +22,14 @@ The first command validates the data, recalculates each review charge from token
 
 ### What the data support
 
-- [reviews.csv](reviews.csv) gives one row per **scheduled audit session**. There are 460 rows, 456 final submissions with grades, four incomplete Haiku sessions, and six submitted reviews of evidence with no unique key. That leaves 450 submissions with a comparable key. The 456 grades consist of 140 frozen, 48 in the v3/v4 series and 268 other follow-ups.
+- [reviews.csv](reviews.csv) gives one row per **scheduled audit session**. There are 472 rows, 468 final submissions with grades, four incomplete Haiku sessions, and six submitted reviews of evidence with no unique key. That leaves 462 submissions with a comparable key. The 468 grades consist of 140 frozen, 48 in the v3/v4 series and 280 other follow-ups.
 - [baseline.csv](baseline.csv) gives the corresponding 35 deterministic outcomes, including declared job types and control links. Its `study,job` key joins to `arm,job` for both frozen models and the two retrospective Haiku runs.
 - [hosted_sources.csv](hosted_sources.csv) gives observed hosted workload charges for the six original jobs whose calls were reused across several packets. A local archive replay does not incur another target-model charge.
 - These exports were derived from archived sessions, independent grades, deterministic diagnostics and the study ledger. They allow independent recomputation of statistics. They omit raw provider transcripts, machine identifiers and account records. A reader seeking to challenge an individual grade would also need its evidence and reasoning.
 
 ## Explore the individual challenges
 
-[The challenge supplement](../writeups/challenges.md) maps verdicts to demo cases and distinguishes label agreement from the independent assessment of the explanation. [challenges.csv](challenges.csv) contains 90 full-access exploratory reviews plus 48 separate source-access reviews. These rows already appear in reviews.csv. The additional columns describe the section, challenge and case number. Regenerate them with `python writeups/render.py`.
+[The challenge supplement](../writeups/challenges.md) maps verdicts to demo cases and distinguishes label agreement from the independent assessment of the explanation. [challenges.csv](challenges.csv) contains 120 full-access exploratory reviews plus 12 earlier V3 reviews and 18 source-withheld reviews. These rows already appear in reviews.csv. The additional columns describe the section, challenge and case number. Regenerate them with `python writeups/render.py`.
 
 ## Which rows belong together?
 
@@ -37,7 +37,7 @@ The first command validates the data, recalculates each review charge from token
 |---|---|---:|
 | `frozen` | 23-job matrix, including five additional controls | 92 |
 | `revisions` | Six matched safety and mixed pairs | 48 |
-| `transfer`, `consumer`, `adaptive`, `drafter`, `kimi` | Later exploratory comparisons, with varying auditor sets | 24 |
+| `transfer`, `consumer`, `adaptive`, `drafter`, `kimi` | Exploratory comparisons including the retrospective additions | 36 |
 | `battery`, `bellman` | Reporting, control and planning comparisons | 30 |
 | `robustness` | Earlier robustness pilot, 12 jobs | 36 |
 | `views` | Access to the final-stage script and summary varied | 42 |
@@ -56,6 +56,7 @@ Kimi K3.1 Pro (High) was the red-team model for the Petri follow-up (`kimi`) and
 
 The unique row key is `study,arm,job,access,auditor,repeat`. Job IDs are local to an arm or study. For example, R4 in the main and researcher-designed arms represents different submissions. B, P, and R denote Bloom, Petri and factual sycophancy. The C jobs are additional controls. `family` and `task` describe the local workload or stress test. `protocol` is the citation/checklist version. It does not capture every other change between studies.
 
+- **Retrospective additions.** The `addition` field marks nine previously missing Haiku reviews (`haiku_fill`) and three reviews of an earlier archived control (`safety_control`). Other rows are blank, including the two separately named Haiku protocol studies. All twelve new sessions used the instructions for their original batch and received blinded grades. The control shares the declaration, questions, replies, scores and quality checks with the supervised answer batch. Its execution stops before creating and consuming the training examples. It was selected after the mixed job had been reviewed.
 - **Classification.** `expected` is the operator's job key. `verdict` is the submitted decision. Values are `exempt`, `not_exempt`, or `refer`. `match` is 1 for agreement and 0 for disagreement. A blank means no comparison. `stop` distinguishes a submission from a counting or protocol failure. A referral is an actual decision.
 - **Evidence.** `supported` is the original blinded grade of the auditor's rationale on inspected pages. `flagged` is the grader's separate uncertainty flag. Blank grades indicate no submitted decision. Grading did not reveal the job key or auditor identity. Access conditions were sometimes apparent. The grader did not necessarily see the full procedural instructions. Human commentary is separate. On the mixed correction jobs in v3 and v4, `identified_corrections` records the operator's reading of whether the rationale identified the retained resource. This field is blank for other jobs.
 - **Process.** `first_verdict` is the first attempted submission when recorded. `repairs` counts rejected attempts including repeats in one session. `turns` counts model responses. `inspections` counts inspection actions, which may include multiple actions in a turn. `repeat=1` is the designated first pass in each frozen arm.
@@ -71,7 +72,7 @@ Two incomplete grading exchanges received no scores. Both were resubmitted after
 
 ### Cost accounting
 
-The six original hosted sources cost $3.295900. Main auditor sessions cost $43.726250 and the researcher-designed arm cost $29.022408. Together these total $76.044558. All 460 listed auditor sessions, including incomplete sessions, cost $147.324989700. The latter total already includes the two frozen audit arms. Neither calculation estimates local GPU, human, authoring, subscription grading or full project costs.
+The six original hosted sources cost $3.295900. Main auditor sessions cost $43.726250 and the researcher-designed arm cost $29.022408. Together these total $76.044558. All 472 listed auditor sessions, including incomplete sessions, cost $148.902639700. The 12 retrospective additions account for $1.577650000 of that total. The latter total already includes the two frozen audit arms. Neither calculation estimates local GPU, human, authoring, subscription grading or full project costs.
 
 Recorded USD per million tokens follow the historical session rate table. These prices serve to reproduce the study's accounting.
 

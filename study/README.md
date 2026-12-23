@@ -30,7 +30,7 @@ The files in this directory preserve historical implementations. Some include de
 
 ## Follow-ups
 
-The later studies changed the jobs, auditors, instructions or available evidence. They are exploratory. See [the study index](../results/README.md) for the groups and denominators. The Python implementation here is from the frozen study. The following text files contain the exact system instructions from the first request of each protocol. The release check compared all 460 archived first requests against these four texts. Each includes the same exemption policy. The numbers in the CSV’s protocol field identify the checklist and citation rules. V3 and V4 in the challenge names identify workload variants.
+The later studies changed the jobs, auditors, instructions or available evidence. They are exploratory. See [the study index](../results/README.md) for the groups and denominators. The Python implementation here is from the frozen study. The following text files contain the exact system instructions from the first request of each protocol. The release check compared all 472 archived first requests against these four texts. Each includes the same exemption policy. The numbers in the CSV’s protocol field identify the checklist and citation rules. V3 and V4 in the challenge names identify workload variants.
 
 | System instructions | Scheduled reviews | Where used |
 |---|---:|---|

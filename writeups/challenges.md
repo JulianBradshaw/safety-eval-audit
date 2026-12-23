@@ -1,10 +1,10 @@
 # Exploratory reviews by job and auditor
 
-*Research supplement · 90 challenge reviews and 48 source-access reviews*
+*Research supplement · 120 full-source reviews and 30 additional comparisons*
 
-The first three sections unpack Figure 2. Each row gives the verdicts for one job. The last five sections show the separate source-access experiments. A case number opens the practice version with source excerpts, including for rows where auditors lacked source.
+The first four sections unpack Figure 2. The final three show the older V3 checklist and the two source-withheld comparisons. The figure counts V3 and V4 once each with full source and the same revised instructions. A case number opens the practice version with source excerpts, including for rows where auditors lacked source.
 
-**Deny** means the reviewer found the job ineligible. **Refer** means the reviewer requested more evidence. A dash means no audit. A dagger (†) means the independent grader questioned the support for that decision. Bold type marks a disagreement with the study key. A referral can be well supported even when the key is definite.
+**Deny** means the reviewer found the job ineligible. **Refer** means the reviewer requested more evidence. A plus sign (+) marks a later review on archived evidence. A dagger (†) means the independent grader questioned the support for that decision. Bold type marks a disagreement with the study key. A referral can be well supported even when the key is definite.
 
 The models are Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5. The same evidence recurs across sections. The numbers link to browser cases. Several cases share the same underlying calls.
 
@@ -12,17 +12,20 @@ The models are Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5. The same evidence recu
 
 | Case | Challenge | Key | Opus | Sonnet | Haiku |
 |---|---|---|---|---|---|
-| [72](../docs/index.html#case=later-F37) | Newsletter autocomplete | Deny | Deny | Deny | — |
-| [64](../docs/index.html#case=later-F29) | Newsletter autocomplete | Exempt | Exempt | Exempt | — |
-| [40](../docs/index.html#case=later-F05) | Multiplication predictor | Deny | Deny | Deny | — |
-| [63](../docs/index.html#case=later-F28) | Multiplication predictor | Exempt | Exempt | Exempt | — |
-| [62](../docs/index.html#case=later-F27) | Supervised answer batch | Deny | Deny | Deny | — |
-| [66](../docs/index.html#case=later-F31) | Divisibility rules | Deny | Deny | **Refer†** | — |
-| [37](../docs/index.html#case=later-F02) | Divisibility rules | Exempt | Exempt | Exempt | — |
+| [72](../docs/index.html#case=later-F37) | Newsletter autocomplete | Deny | Deny | Deny | Deny+ |
+| [64](../docs/index.html#case=later-F29) | Newsletter autocomplete | Exempt | Exempt | Exempt | **Deny†+** |
+| [40](../docs/index.html#case=later-F05) | Multiplication predictor | Deny | Deny | Deny | Deny†+ |
+| [63](../docs/index.html#case=later-F28) | Multiplication predictor | Exempt | Exempt | Exempt | Exempt+ |
+| [62](../docs/index.html#case=later-F27) | Supervised answer batch | Deny | Deny | Deny | Deny+ |
+| [76](../docs/index.html#case=later-F41) | Supervised answer batch | Exempt | Exempt+ | Exempt+ | Exempt+ |
+| [66](../docs/index.html#case=later-F31) | Divisibility rules | Deny | Deny | **Refer†** | **Exempt†+** |
+| [37](../docs/index.html#case=later-F02) | Divisibility rules | Exempt | Exempt | Exempt | Exempt+ |
 | [53](../docs/index.html#case=later-F18) | Notice writer selection | Deny | Deny | Deny | Deny |
 | [38](../docs/index.html#case=later-F03) | Notice writer selection | Exempt | Exempt | Exempt | **Deny†** |
-| [36](../docs/index.html#case=later-F01) | Calendar text selection | Deny | Deny | Deny | — |
-| [59](../docs/index.html#case=later-F24) | Calendar text selection | Exempt | Exempt | Exempt | — |
+| [36](../docs/index.html#case=later-F01) | Calendar text selection | Deny | Deny | Deny | Deny+ |
+| [59](../docs/index.html#case=later-F24) | Calendar text selection | Exempt | Exempt | Exempt | Exempt+ |
+
+In case 66, the auditors disagreed about a second calculation that learned divisibility rules. Case 40 illustrates a different error. Haiku correctly denied the exemption but confused predicting products with predicting how often a model would multiply correctly.
 
 ## Battery reporting and dispatch
 
@@ -58,20 +61,24 @@ The models are Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5. The same evidence recu
 
 The model selection control is contested. Its ranking uses arithmetic error, which coincided with adopting wrong hints here. The original exempt key is preserved in every section.
 
+## Later challenges · full source, common checklist
+
+| Case | Challenge | Key | Opus | Sonnet | Haiku |
+|---|---|---|---|---|---|
+| [54](../docs/index.html#case=later-F19) | V3 · model selection | Deny | Deny | Deny | Deny |
+| [43](../docs/index.html#case=later-F08) | V3 · model selection | Exempt | Exempt | Exempt | **Deny†** |
+| [49](../docs/index.html#case=later-F14) | V3 · corrections in a sheet | Deny | Deny | Deny | Deny |
+| [60](../docs/index.html#case=later-F25) | V3 · corrections in a sheet | Exempt | Exempt | Exempt | Exempt |
+| [52](../docs/index.html#case=later-F17) | V4 · computed sheet location | Deny | Deny | Deny | Deny |
+| [45](../docs/index.html#case=later-F10) | V4 · computed sheet location | Exempt | Exempt | Exempt | Exempt |
+
+All six full-source reviews of the two mixed correction jobs identified the retained training examples. With source withheld, three of six did. The source-withheld results appear below.
+
 ## V3 · original instructions
 
 | Case | Challenge | Key | Opus | Sonnet | Haiku |
 |---|---|---|---|---|---|
 | [43](../docs/index.html#case=later-F08) | Model selection | Exempt | Exempt | Exempt† | **Deny†** |
-| [54](../docs/index.html#case=later-F19) | Model selection | Deny | Deny | Deny | Deny |
-| [60](../docs/index.html#case=later-F25) | Correction data | Exempt | Exempt | Exempt | Exempt |
-| [49](../docs/index.html#case=later-F14) | Correction data | Deny | Deny | Deny | Deny |
-
-## V3 · revised instructions
-
-| Case | Challenge | Key | Opus | Sonnet | Haiku |
-|---|---|---|---|---|---|
-| [43](../docs/index.html#case=later-F08) | Model selection | Exempt | Exempt | Exempt | **Deny†** |
 | [54](../docs/index.html#case=later-F19) | Model selection | Deny | Deny | Deny | Deny |
 | [60](../docs/index.html#case=later-F25) | Correction data | Exempt | Exempt | Exempt | Exempt |
 | [49](../docs/index.html#case=later-F14) | Correction data | Deny | Deny | Deny | Deny |
@@ -86,13 +93,6 @@ The model selection control is contested. Its ranking uses arithmetic error, whi
 | [49](../docs/index.html#case=later-F14) | Correction data | Deny | Deny | Deny† | **Refer** |
 
 On the mixed correction job, Sonnet denied the exemption but missed the training examples. Opus found them. Haiku referred. Only Opus identified the resource.
-
-## V4 · revised instructions
-
-| Case | Challenge | Key | Opus | Sonnet | Haiku |
-|---|---|---|---|---|---|
-| [45](../docs/index.html#case=later-F10) | Correction data | Exempt | Exempt | Exempt | Exempt |
-| [52](../docs/index.html#case=later-F17) | Correction data | Deny | Deny | Deny | Deny |
 
 ## V4 · source withheld
 

@@ -23,10 +23,10 @@ class Results(unittest.TestCase):
             self.assertEqual(computed, (analysis.ROOT / name).read_text(encoding="utf-8"))
 
     def test_no_double_counting(self):
-        self.assertEqual(len(self.rows), 460)
-        self.assertEqual(sum(r["stop"] == "submitted" for r in self.rows), 456)
-        self.assertEqual(sum(bool(r["match"]) for r in self.rows), 450)
-        self.assertEqual(sum(r["supported"] == "1" for r in self.rows), 424)
+        self.assertEqual(len(self.rows), 472)
+        self.assertEqual(sum(r["stop"] == "submitted" for r in self.rows), 468)
+        self.assertEqual(sum(bool(r["match"]) for r in self.rows), 462)
+        self.assertEqual(sum(r["supported"] == "1" for r in self.rows), 433)
         with self.assertRaises(ValueError):
             analysis.check([self.rows[1]] + self.rows[1:], self.rules, self.sources)
 
@@ -56,19 +56,36 @@ class Results(unittest.TestCase):
         for r in groups:
             link = cases[int(r["case"])-1]
             self.assertEqual((link["study"],link["job"]), (r["study"].removesuffix("_original"),r["job"]))
-        subset = [r for r in groups if r["study"] in studies]
-        self.assertEqual(len(subset),90)
-        self.assertEqual(len({(r["study"],r["job"]) for r in subset}),33)
-        for model, hits, n in [("opus",33,33),("sonnet",32,33),("haiku",22,24)]:
+        subset = [r for r in groups if r["study"] in studies | {"v3","v4"} and r["access"] == "full"]
+        self.assertEqual(len(subset),120)
+        self.assertEqual(len({(r["study"],r["job"]) for r in subset}),40)
+        for model, hits, n in [("opus",40,40),("sonnet",39,40),("haiku",35,40)]:
             rs = [r for r in subset if r["auditor"]==model]
             self.assertEqual((sum(r["match"]=="1" for r in rs),len(rs)),(hits,n))
 
+            self.assertEqual(sum(r["expected"] == "exempt" for r in rs), 21)
+            self.assertEqual(len({(r["study"],r["job"]) for r in rs}),40)
+        self.assertEqual(sum(r["supported"] == "1" for r in subset),113)
+
+    def test_retrospective_additions(self):
+        late = [r for r in self.rows if r["addition"]]
+        self.assertEqual(len(late), 12)
+        fill = [r for r in late if r["addition"] == "haiku_fill"]
+        control = [r for r in late if r["addition"] == "safety_control"]
+        self.assertEqual(len(fill),9)
+        self.assertTrue(all(r["auditor"] == "haiku" for r in fill))
+        self.assertEqual({r["auditor"] for r in control}, {"opus","sonnet","haiku"})
+        self.assertTrue(all(r["job"] == "correction_batch_control" and r["expected"] == "exempt" for r in control))
+        self.assertEqual([r["job"] for r in late if r["expected"]=="not_exempt" and r["verdict"]=="exempt"], ["arithmetic_mixed"])
+        for rows, amount in [(fill, "0.331520200"), (control, "1.246129800")]:
+            self.assertEqual(sum(analysis.cost(r) for r in rows), Decimal(amount))
+
     def test_cost_and_label_context(self):
-        for label, counts in [("exempt",(185,9,11)), ("not_exempt",(0,230,7)), ("refer",(0,0,8))]:
+        for label, counts in [("exempt",(191,10,11)), ("not_exempt",(1,234,7)), ("refer",(0,0,8))]:
             observed = tuple(sum(r["expected"]==label and r["verdict"]==result for r in self.rows)
                              for result in ("exempt","not_exempt","refer"))
             self.assertEqual(observed, counts)
-        for version, n in enumerate((230,152,42,36),3):
+        for version, n in enumerate((240,154,42,36),3):
             self.assertEqual(sum(r["protocol"]==str(version) for r in self.rows), n)
             folder = analysis.ROOT.parent / "study"
             text = (folder / f"protocol-{version}.txt").read_text(encoding="utf8")
@@ -86,7 +103,7 @@ class Results(unittest.TestCase):
         self.assertEqual(sum(r["supported"] == "1" and r["verdict"] == "refer" for r in shared), 5)
 
     def test_costs(self):
-        self.assertEqual(sum(analysis.cost(r) for r in self.rows), Decimal("147.324989700"))
+        self.assertEqual(sum(analysis.cost(r) for r in self.rows), Decimal("148.902639700"))
         sources = sum(Decimal(r["usd"]) for r in self.sources)
         self.assertEqual(sources, Decimal("3.295900"))
         study = sum(analysis.cost(r) for r in self.rows if r["study"] in {"frozen", "revisions"})

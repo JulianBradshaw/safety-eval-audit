@@ -29,7 +29,7 @@ def compare(data, update=False):
     baseline = rows("baseline.csv")
     cases = data["cases"]
     ids = [item["id"] for item in cases]
-    assert len(set(ids)) == len(ids) == 75
+    assert len(set(ids)) == len(ids) == 76
     assert [row["case"] for row in mapping] == ids
     assert data["policy"].strip() == (ROOT / "study/POLICY.md").read_text(encoding="utf-8").strip()
     seen = set()
@@ -49,7 +49,7 @@ def compare(data, update=False):
                    for r in matches)
         verdicts = {}
         for view in ("full", "withheld"):
-            group = {r["auditor"]: {k: r[k] for k in ("verdict", "supported", "flagged", "identified_corrections")}
+            group = {r["auditor"]: {k: r[k] for k in ("verdict", "supported", "flagged", "identified_corrections", "addition")}
                      for r in matches if r["access"] == view}
             if group:
                 verdicts[view] = group
@@ -61,7 +61,7 @@ def compare(data, update=False):
             item["comparison"] = verdicts
         else:
             assert item["comparison"] == verdicts, item["id"]
-    assert len(seen - {("practice", "consumer_explicit")}) == 74
+    assert len(seen - {("practice", "consumer_explicit")}) == 75
     assert len([i for i in cases if "rule" in i["comparison"]]) == 35
     if update:
         payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

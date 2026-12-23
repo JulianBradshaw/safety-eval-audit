@@ -225,6 +225,7 @@
           panel.append(node("div",name+" 5.5 · "+labels[record.verdict]));
           const support=record.supported==="1"?"Supported":"Unsupported";
           const notes=[support+(record.flagged==="1"?" (grader uncertain)":"")];
+          if(record.addition) notes.push("Retrospective review");
           if(record.identified_corrections!=="")
             notes.push(record.identified_corrections==="1"?"Found corrections":"Missed corrections");
           panel.append(node("p",notes.join(" · "),"minor"));

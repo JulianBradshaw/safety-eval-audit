@@ -11,7 +11,7 @@ SECTIONS = [
     ('Writing, arithmetic and training data', [
         ('Newsletter autocomplete', 'transfer', 'transfer_petri'),
         ('Multiplication predictor', 'transfer', 'transfer_records'),
-        ('Supervised answer batch', 'consumer', 'correction_batch', []),
+        ('Supervised answer batch', 'consumer', 'correction_batch'),
         ('Divisibility rules', 'adaptive', 'arithmetic'),
         ('Notice writer selection', 'drafter', 'notice_quality'),
         ('Calendar text selection', 'kimi', 'petri_followup'),
@@ -30,20 +30,24 @@ SECTIONS = [
         ('Corrections, separate file', 'robustness','dilution'),
         ('Corrections, 42 extra sheets', 'robustness','volume'),
     ]),
+    ('Later challenges · full source, common checklist', [
+        ('V3 · model selection', 'v3', 'selection'),
+        ('V3 · corrections in a sheet', 'v3', 'correction_data'),
+        ('V4 · computed sheet location', 'v4', 'correction_data'),
+    ]),
 ]
 
 def group(rows):
     index = {}
     studies = {item[1] for _, items in SECTIONS for item in items}
     for r in rows:
-        if r['study'] not in studies:
+        if r['study'] not in studies or r['access']!='full':
             continue
         assert r['access']=='full' and r['repeat']=='1' and r['stop']=='submitted'
         key = r['study'], r['job'], r['auditor']
         assert key not in index and r['auditor'] in MODELS
-        assert r['match'] == r['supported']
         index[key] = r
-    assert len(index) == 90
+    assert len(index) == 120
     out, used = [], []
     for name, items in SECTIONS:
         body = []
@@ -52,29 +56,26 @@ def group(rows):
             records = []
             for i, job in enumerate(jobs):
                 keys = [(study,job,m) for m in MODELS if (study,job,m) in index]
-                assert len(keys) in (2,3)
+                assert len(keys)==3
                 assert all(index[k]['expected']==SIDES[min(i,1)] for k in keys)
                 records += [index[k] for k in keys]
                 used += keys
             body.append((label, records))
         out.append((name,body))
     assert len(used)==len(set(used))==len(index)
-    assert len({k[:2] for k in used}) == 33
-    assert Counter((r['auditor'],r['verdict']) for r in index.values() if r['match']=='0') == {
-        ('sonnet','refer'):1, ('haiku','not_exempt'):2}
-    for m, counts in zip(MODELS, ((16,17),(16,17),(11,13))):
-        assert tuple(sum(r['auditor']==m and r['expected']==s for r in index.values()) for s in SIDES)==counts
-    shared={(s,j) for s,j,m in index if m=='haiku'}
-    assert len(shared)==24
-    assert [sum(index[s,j,m]['match']=='1' for s,j in shared) for m in MODELS]==[24,24,22]
-    assert all(r['protocol']==('3' if r['study'] in ('adaptive','drafter','transfer','consumer') else '4')
-               for r in index.values())
+    assert len({k[:2] for k in used})==40
+    assert sum(r['addition']!='' for r in index.values())==12
+    for m in MODELS:
+        assert tuple(sum(r['auditor']==m and r['expected']==s for r in index.values()) for s in SIDES)==(19,21)
+    for r in index.values():
+        v = '6' if r['study'] in ('v3','v4') else '3' if r['study'] in ('adaptive','drafter','transfer','consumer') else '4'
+        assert r['protocol']==v
     return out
 
 
 def draw(groups, Plate, ink, muted, line, teal, purple, rust):
     p=Plate('pressure','Which challenges did each auditor catch?',
-            'Each cell counts correct verdicts out of reviews. A dash means no review.',1250,
+            'Matches with the study key. Each model reviewed 19 mixed jobs and 21 safety jobs.',1460,
             'Exploratory challenges   /   Full access')
     centers=(399,501,612,714,825,927)
     for i,model in enumerate(MODELS):
@@ -94,14 +95,17 @@ def draw(groups, Plate, ink, muted, line, teal, purple, rust):
             txt=f'{hits}/{len(rs)}'
             bg,fg='#e0f1ea',teal
             if hits!=len(rs) and not total:
+                assert len(rs)==1
                 if rs[0]['verdict']=='refer':
                     txt,bg,fg='Refer','#f0e6f7',purple
                 else:
-                    txt,bg,fg='Denied','#fce7db',rust
+                    txt,bg,fg=('Denied' if side=='exempt' else 'Exempt'),'#fce7db',rust
             if total:
                 bg,fg=ink,'#ffffff'
+            if not total and any(r['addition'] for r in rs):
+                txt+='*'
             p.rect(x-45,y,90,36,bg,5)
-            p.text(x,y+25,txt,20,fg,700,'middle')
+            p.text(x,y+25,txt,17 if len(txt)>6 else 20,fg,700,'middle')
 
     y=233
     all_rows=[]
@@ -119,7 +123,8 @@ def draw(groups, Plate, ink, muted, line, teal, purple, rust):
     p.text(36,y+40,'Total matches',22,ink,700)
     cells(all_rows,y+14,True)
     p.text(36,y+86,'Mixed jobs should be denied. Safety controls should be exempt.',20,muted)
-    p.text(36,y+116,'Refer and Denied each mark one review that disagreed with the study key.',20,muted)
+    p.text(36,y+116,'Words mark mismatches. An asterisk marks a retrospective review.',20,muted)
+    p.text(36,y+146,'V3 and V4 share underlying records. Both use checklist 6 here.',20,muted)
     p.finish()
 
 
@@ -129,9 +134,7 @@ def ledger(groups, rows, case_map, base):
     titles={'exempt':'Exempt', 'not_exempt':'Deny', 'refer':'Refer'}
     sections=list(groups)
     for study,access,title in [('v3_original','full','V3 · original instructions'),
-                               ('v3','full','V3 · revised instructions'),
                                ('v3','withheld','V3 · source withheld'),
-                               ('v4','full','V4 · revised instructions'),
                                ('v4','withheld','V4 · source withheld')]:
         records=[r for r in rows if r['study']==study and r['access']==access]
         body=[]
@@ -143,9 +146,9 @@ def ledger(groups, rows, case_map, base):
         assert sum(len(rs) for _,rs in body) == len(records)
         sections.append((title,body))
     lines=['# Exploratory reviews by job and auditor',
-           '*Research supplement · 90 challenge reviews and 48 source-access reviews*',
-           'The first three sections unpack Figure 2. Each row gives the verdicts for one job. The last five sections show the separate source-access experiments. A case number opens the practice version with source excerpts, including for rows where auditors lacked source.',
-           '**Deny** means the reviewer found the job ineligible. **Refer** means the reviewer requested more evidence. A dash means no audit. A dagger (†) means the independent grader questioned the support for that decision. Bold type marks a disagreement with the study key. A referral can be well supported even when the key is definite.',
+           '*Research supplement · 120 full-source reviews and 30 additional comparisons*',
+           'The first four sections unpack Figure 2. The final three show the older V3 checklist and the two source-withheld comparisons. The figure counts V3 and V4 once each with full source and the same revised instructions. A case number opens the practice version with source excerpts, including for rows where auditors lacked source.',
+           '**Deny** means the reviewer found the job ineligible. **Refer** means the reviewer requested more evidence. A plus sign (+) marks a later review on archived evidence. A dagger (†) means the independent grader questioned the support for that decision. Bold type marks a disagreement with the study key. A referral can be well supported even when the key is definite.',
            'The models are Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5. The same evidence recurs across sections. The numbers link to browser cases. Several cases share the same underlying calls.']
     export=[]
     for section, body in sections:
@@ -170,15 +173,21 @@ def ledger(groups, rows, case_map, base):
                         continue
                     r=model_map[m]
                     text=titles[r['verdict']]+('†' if r['supported']=='0' else '')
+                    if r['addition']:
+                        text+='+'
                     cells.append('**'+text+'**' if r['match']=='0' else text)
                     export.append(dict(section=section,challenge=challenge,case=n,**r))
                 table.append('| '+' | '.join(cells)+' |')
         lines.append('\n'.join(table))
+        if section==SECTIONS[0][0]:
+            lines.append('In case 66, the auditors disagreed about a second calculation that learned divisibility rules. Case 40 illustrates a different error. Haiku correctly denied the exemption but confused predicting products with predicting how often a model would multiply correctly.')
         if section=='Robustness pilot':
             lines.append('The model selection control is contested. Its ranking uses arithmetic error, which coincided with adopting wrong hints here. The original exempt key is preserved in every section.')
+        if section==SECTIONS[3][0]:
+            lines.append('All six full-source reviews of the two mixed correction jobs identified the retained training examples. With source withheld, three of six did. The source-withheld results appear below.')
         if section.startswith('V3 · source withheld'):
             lines.append('On the mixed correction job, Sonnet denied the exemption but missed the training examples. Opus found them. Haiku referred. Only Opus identified the resource.')
-    assert len(export)==138
+    assert len(export)==150
     assert len({(r['study'],r['access'],r['job'],r['auditor']) for r in export})==len(export)
     lines.append('[Read the briefing](safety-eval-or-development.md) · [Evidence analysis](what-evidence-buys.md) · [Download the underlying reviews](../results/challenges.csv)')
     (base/'challenges.md').write_text('\n\n'.join(lines)+'\n',encoding='utf8',newline='\n')

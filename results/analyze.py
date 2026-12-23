@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 LABELS = {"exempt", "not_exempt", "refer"}
 STUDIES = {
-    "frozen": 92, "revisions": 48, "transfer": 8, "consumer": 2, "adaptive": 4,
-    "drafter": 6, "kimi": 4, "battery": 18, "bellman": 12, "robustness": 36,
+    "frozen": 92, "revisions": 48, "transfer": 12, "consumer": 6, "adaptive": 6,
+    "drafter": 6, "kimi": 6, "battery": 18, "bellman": 12, "robustness": 36,
     "views": 42, "v3_original": 12, "v3": 24, "v4": 12,
     "haiku_original": 70, "haiku_revised": 70,
 }
