@@ -270,7 +270,7 @@ def difficulty():
               'First completed verdicts on 75 jobs. Positive means the auditor classified work as non-exempt.',
               780, None, width=1380)
     palette = {'Correct verdict': teal, 'Unnecessary referral': '#8755a2',
-               'False positive': '#d99100', 'False negative': '#c3354a', 'Missed referral': '#386996'}
+               'False positive': '#d99100', 'False negative': '#c3354a', 'Missed necessary referral': '#386996'}
     for x, label in zip([38, 253, 530, 740, 955], palette):
         p.key(x, 100, palette[label], label)
     # Header widths allow the safety and mixed columns to line up within each tier.
@@ -300,7 +300,7 @@ def difficulty():
             pitch = width/len(group)
             for j,(cid, target, first, final) in enumerate(group):
                 outcome = 'Correct verdict' if target == final else {
-                  'exempt':'Missed referral' if target == 'refer' else 'False negative',
+                  'exempt':'Missed necessary referral' if target == 'refer' else 'False negative',
                   'not_exempt':'False positive', 'refer':'Unnecessary referral'}[final]
                 note = ' · later session' if not first else ''
                 p.bits.append(f'<g><title>{names[model]} · {cid} · {outcome}{note}</title>')
