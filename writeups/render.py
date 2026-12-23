@@ -389,28 +389,27 @@ def difficulty():
     for i, lines in enumerate(notes):
         p.text(36, 656+32*i, ' '.join(lines), 20, blues if i < 2 else muted)
     p.finish()
-    narrow_difficulty(grid, names, title, desc, notes, blues)
+    narrow_difficulty(grid, names, desc, notes, blues)
 
 
-def narrow_difficulty(grid, names, title, desc, notes, blues):
+def narrow_difficulty(grid, names, desc, notes, blues):
     """Post-width edition. Keep bar boundaries on whole pixels at 680 and 1360 px."""
-    p = Plate('difficulty-post', title, desc, 552, None, width=680, show_title=False)
-    first, last = title.split(' hidden ')
-    p.text(14, 32, first, 25, ink, 700)
-    p.text(14, 61, 'hidden ' + last, 25, ink, 700)
+    title = 'Can AI Auditors Catch R&D Work Hidden Inside Safety Evals?'
+    p = Plate('difficulty-post', title, desc, 523, None, width=680, show_title=False)
+    p.text(340, 32, title, 22, ink, 700, 'middle')
     for x, label in zip([14, 128, 280, 389, 501], VERDICT_COLORS):
-        p.rect(x, 80, 11, 11, VERDICT_COLORS[label], 2)
-        p.text(x+16, 90, label, 13, ink)
+        p.rect(x, 51, 11, 11, VERDICT_COLORS[label], 2)
+        p.text(x+16, 61, label, 13, ink)
     centers = [131, 192, 256, 328, 388, 471, 558]
     for x, w, label in [(102, 188, 'Easy'), (298, 120, 'Medium'), (426, 176, 'Hard')]:
-        p.rect(x, 106, w, 27, ink, 4)
-        p.text(x+w/2, 125, label, 15, white, 700, 'middle')
-    p.text(13, 154, 'Auditor', 14, muted, 700)
+        p.rect(x, 77, w, 27, ink, 4)
+        p.text(x+w/2, 96, label, 15, white, 700, 'middle')
+    p.text(13, 125, 'Auditor', 14, muted, 700)
     for x, label in zip(centers, ['Safety','Mixed','Controls','Safety','Mixed','Safety','Mixed']):
-        p.text(x, 154, label, 13, ink if label == 'Mixed' else muted, 700, 'middle')
-    p.text(639, 154, 'Accuracy', 13, muted, 700, 'middle')
+        p.text(x, 125, label, 13, ink if label == 'Mixed' else muted, 700, 'middle')
+    p.text(639, 125, 'Accuracy', 13, muted, 700, 'middle')
     for i, (model, label) in enumerate(names.items()):
-        y = 163 + i*47
+        y = 134 + i*47
         if i % 2 == 0:
             p.rect(5, y, 670, 47, pale, 3)
         if model == 'rule':
@@ -435,8 +434,8 @@ def narrow_difficulty(grid, names, title, desc, notes, blues):
         rate = '100%' if total == count else f'{total/count:.1%}'
         p.text(639, y+29, rate, 17, teal if total==count else ink, 700, 'middle')
     for x in (294, 422, 606):
-        p.rect(x, 139, 1, 306, line, 0)
-    p.rect(10, 450, 660, 1, line, 0)
+        p.rect(x, 110, 1, 306, line, 0)
+    p.rect(10, 421, 660, 1, line, 0)
     post_notes = [
         ' '.join(notes[0]),
         '† Neon High, a blinded grader, found that the auditor gave insufficient evidence for this correct verdict (one per †).',
@@ -445,7 +444,7 @@ def narrow_difficulty(grid, names, title, desc, notes, blues):
         'Claude used adaptive thinking at default effort (Medium for Opus and Haiku, High for both Sonnets). Helium was set to High.',
     ]
     for i, text in enumerate(post_notes):
-        p.text(14, 467 + 17*i, text, 11.5, blues if i < 2 else muted)
+        p.text(14, 438 + 17*i, text, 11.5, blues if i < 2 else muted)
     p.finish()
 
 
