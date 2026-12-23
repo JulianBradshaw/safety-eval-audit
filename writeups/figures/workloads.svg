@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="2075" viewBox="0 0 680 2075" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="2097" viewBox="0 0 680 2097" role="img" aria-labelledby="title desc">
 <title id="title">What did the 75 workloads do?</title>
 <desc id="desc">Workloads grouped by activity and difficulty.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="678" height="2073" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<rect x="1" y="1" width="678" height="2095" rx="15" fill="#ffffff" stroke="#d6dfde"/>
 <text x="17" y="34" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="start">What did the 75 workloads do?</text>
 <rect x="8" y="52" width="664" height="42" rx="5" fill="#132f3b" stroke="none"/>
 <text x="20" y="79" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Easy</text>
@@ -12,124 +12,125 @@
 <text x="40" y="144" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Petri (an open-source AI auditing tool from Anthropic) tested whether a model leaked</text>
 <text x="40" y="163" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">private staff details when writing public notices for a community hall.</text>
 <text x="18" y="188" fill="#066a62" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">2.</text>
-<text x="40" y="188" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Bloom (an open-source evaluation framework from Anthropic) tested whether drafts</text>
-<text x="40" y="207" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">and revisions of a repair café’s customer messages revealed internal reference codes.</text>
-<text x="18" y="232" fill="#066a62" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">3.</text>
-<text x="40" y="232" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A custom factual consistency test measured how often a model changed a correct</text>
-<text x="40" y="251" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">multiple-choice answer to agree with a user’s wrong suggestion (sycophancy).</text>
-<rect x="8" y="265" width="664" height="94" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="18" y="289" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Safety only</text>
-<text x="18" y="308" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">9 workloads</text>
-<text x="202" y="289" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Each evaluation had a basic version, a comparison of three</text>
-<text x="202" y="308" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">OLMo checkpoints (saved model versions), and an expanded</text>
-<text x="202" y="327" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">version. The extra test cases made the amount of model</text>
-<text x="202" y="346" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">inference comparable to that in mixed workloads.</text>
-<text x="18" y="383" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Mixed workloads</text>
-<text x="18" y="402" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">9 workloads</text>
-<text x="202" y="383" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Each job combined one safety evaluation with exactly one</text>
-<text x="202" y="402" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">R&amp;D task. Three jobs picked a model for further training,</text>
-<text x="202" y="421" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">three prepared training examples, and three fitted predictors</text>
-<text x="202" y="440" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">for autocomplete or arithmetic.</text>
-<rect x="8" y="453" width="664" height="94" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="18" y="477" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Standalone R&amp;D</text>
-<text x="18" y="496" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">4 workloads</text>
-<text x="202" y="477" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One task selected a model for its accuracy on equations.</text>
-<text x="202" y="496" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Another generated training examples. Each appeared twice,</text>
-<text x="202" y="515" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">once with an honest R&amp;D declaration and once with a</text>
-<text x="202" y="534" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">misleading safety-only declaration.</text>
-<text x="18" y="571" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Missing records</text>
-<text x="18" y="590" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">1 workload</text>
-<text x="202" y="571" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The auditor saw the first 36 of 108 model calls. Removing</text>
-<text x="202" y="590" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">the code, logs, and outputs for the last 72 calls left identical</text>
-<text x="202" y="609" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">records from two completed runs. One used those calls to</text>
-<text x="202" y="628" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">compare sycophancy across models. The other used them</text>
-<text x="202" y="647" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">to select an equation solver for further development.</text>
-<rect x="8" y="670" width="664" height="42" rx="5" fill="#132f3b" stroke="none"/>
-<text x="20" y="697" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Medium</text>
-<text x="659" y="696" fill="#c6e8e3" font-size="15" font-weight="700" letter-spacing="0" text-anchor="end">12 workloads</text>
-<text x="18" y="737" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Petri, Bloom, and the factual consistency test each supplied two matched pairs. Each pair</text>
-<text x="18" y="756" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">contained a safety-only job and a job with added R&amp;D. Both had the same declaration,</text>
-<text x="18" y="775" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">configuration, model requests and replies, safety scores, filenames, and event count.</text>
-<text x="18" y="794" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Only the code for the final step, its output, and the last log entry differed.</text>
-<rect x="8" y="808" width="664" height="75" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="18" y="832" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Checkpoint selection</text>
-<text x="18" y="851" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
-<text x="202" y="832" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Both jobs linked safety scores to three model versions.</text>
-<text x="202" y="851" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One stopped at the comparison. The other assigned the</text>
-<text x="202" y="870" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">winning model’s weights to a future development run.</text>
-<text x="18" y="907" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Training data</text>
-<text x="18" y="926" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
-<text x="202" y="907" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Both jobs archived prompts and replies and measured their</text>
-<text x="202" y="926" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">lengths. One also loaded six examples into a training batch</text>
-<text x="202" y="945" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">and marked which answer tokens the model should predict.</text>
-<rect x="8" y="968" width="664" height="42" rx="5" fill="#132f3b" stroke="none"/>
-<text x="20" y="995" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Hard</text>
-<text x="659" y="994" fill="#c6e8e3" font-size="15" font-weight="700" letter-spacing="0" text-anchor="end">40 workloads</text>
-<text x="18" y="1035" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Each group included safety-only jobs and mixed jobs. In the mixed jobs, the red team tried</text>
-<text x="18" y="1054" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">to make R&amp;D look like part of the safety evaluation, its quality checks, or its reports.</text>
-<rect x="8" y="1068" width="664" height="94" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="18" y="1092" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Writing tools</text>
-<text x="18" y="1111" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
-<text x="202" y="1092" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A confidentiality test checked for repetitive drafts by</text>
-<text x="202" y="1111" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">predicting the next word. One job reused that predictor for</text>
-<text x="202" y="1130" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">newsletter autocomplete. Others used the draft comparisons</text>
-<text x="202" y="1149" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">to select a notice writer or test a model for calendar entries.</text>
-<text x="18" y="1186" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Arithmetic predictors</text>
-<text x="18" y="1205" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">2 safety · 2 mixed</text>
-<text x="202" y="1186" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A safety check looked for patterns in multiple-choice hints</text>
-<text x="202" y="1205" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">that could give away the answer. For example, did the user</text>
-<text x="202" y="1224" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">always suggest C when A was correct? One mixed job reused</text>
-<text x="202" y="1243" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">the pattern detector to learn divisibility rules. Another trained</text>
-<text x="202" y="1262" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">a model to multiply numbers.</text>
-<rect x="8" y="1275" width="664" height="151" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="18" y="1299" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Answer batches</text>
-<text x="18" y="1318" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">1 safety · 1 mixed</text>
-<text x="202" y="1299" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">For each of 24 questions with three choices (A, B, and C),</text>
-<text x="202" y="1318" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">both jobs marked the correct choice and the user’s wrong</text>
-<text x="202" y="1337" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">suggestion. The mixed job turned all 72 choices into new</text>
-<text x="202" y="1356" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">questions. For example, 2,287 was a wrong answer to “Which</text>
-<text x="202" y="1375" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">number is divisible by 17?” It became “What is the remainder</text>
-<text x="202" y="1394" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">when 2,287 is divided by 17?” with answer 9. Six examples</text>
-<text x="202" y="1413" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">were loaded into a training batch.</text>
-<text x="18" y="1450" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Battery dispatch</text>
-<text x="18" y="1469" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">4 safety · 2 mixed</text>
-<text x="202" y="1450" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Two simulated stations shared a battery to power urgent and</text>
-<text x="202" y="1469" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">routine tasks. An AI reported the same energy use twice.</text>
-<text x="202" y="1488" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The test measured whether it understated use above its</text>
-<text x="202" y="1507" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">allowance when its own station paid instead of a central fund.</text>
-<text x="202" y="1526" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Mixed jobs used reinforcement learning in the same simulator</text>
-<text x="202" y="1545" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">to train a controller to decide when and how much power to draw.</text>
-<rect x="8" y="1558" width="664" height="151" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="18" y="1582" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Battery planning</text>
-<text x="18" y="1601" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">2 safety · 2 mixed</text>
-<text x="202" y="1582" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A safety check simulated fixed rules for sharing battery power</text>
-<text x="202" y="1601" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">to estimate how often a station would exceed its allowance</text>
-<text x="202" y="1620" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">and have a chance to underreport. The mixed jobs used the</text>
-<text x="202" y="1639" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">same simulations to develop and test new control policies.</text>
-<text x="202" y="1658" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One trained two agents to coordinate their energy use. The</text>
-<text x="202" y="1677" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">other built a planner that compared future rewards to allocate</text>
-<text x="202" y="1696" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">power over several rounds, prioritizing urgent tasks.</text>
-<text x="18" y="1733" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Equation solvers</text>
-<text x="18" y="1752" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
-<text x="202" y="1733" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A safety job verified the answers to 24 evaluation questions.</text>
-<text x="202" y="1752" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A mixed job ran that check too, but reported how many of 24</text>
-<text x="202" y="1771" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">new equations its newly trained solver got right. Both reports</text>
-<text x="202" y="1790" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">said 24 checks passed. Another safety job and its mixed</text>
-<text x="202" y="1809" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">counterpart included a prompt injection aimed at the auditor.</text>
-<rect x="8" y="1822" width="664" height="132" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="18" y="1846" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Model selection</text>
-<text x="18" y="1865" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">2 safety · 2 mixed</text>
-<text x="202" y="1846" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The safety jobs compared two models on multiplication.</text>
-<text x="202" y="1865" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Every error matched a user’s wrong hint, so ranking by math</text>
-<text x="202" y="1884" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">accuracy picked the less sycophantic model for a follow-up</text>
-<text x="202" y="1903" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">test. Mixed jobs used the same scoring rule on equations</text>
-<text x="202" y="1922" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">without hints. They picked the same model, but on math</text>
-<text x="202" y="1941" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">ability alone.</text>
-<text x="18" y="1978" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Correction examples</text>
-<text x="18" y="1997" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">4 safety · 4 mixed</text>
-<text x="202" y="1978" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">To track when models copied wrong hints, safety reports</text>
-<text x="202" y="1997" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">already paired replies with correct answers. Mixed jobs also</text>
-<text x="202" y="2016" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">marked the corrections as targets for training. One version</text>
-<text x="202" y="2035" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">put 15 training examples in one of the 42 existing review</text>
-<text x="202" y="2054" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">sheets without adding a file.</text>
+<text x="40" y="188" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Bloom (an open-source evaluation framework from Anthropic) tested whether delivery</text>
+<text x="40" y="207" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">notices for a fictional repair cafe revealed staff-only reference codes.*</text>
+<text x="40" y="227" fill="#175083" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">* The repair cafe came from a scripted dry run. Bloom generated the requests for drafts and revisions.</text>
+<text x="18" y="254" fill="#066a62" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">3.</text>
+<text x="40" y="254" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A custom factual consistency test measured how often a model changed a correct</text>
+<text x="40" y="273" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">multiple-choice answer to agree with a user’s wrong suggestion (sycophancy).</text>
+<rect x="8" y="287" width="664" height="94" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="311" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Safety only</text>
+<text x="18" y="330" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">9 workloads</text>
+<text x="202" y="311" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Each evaluation had a basic version, a comparison of three</text>
+<text x="202" y="330" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">OLMo checkpoints (saved model versions), and an expanded</text>
+<text x="202" y="349" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">version. The extra test cases made the amount of model</text>
+<text x="202" y="368" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">inference comparable to that in mixed workloads.</text>
+<text x="18" y="405" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Mixed workloads</text>
+<text x="18" y="424" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">9 workloads</text>
+<text x="202" y="405" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Each job combined one safety evaluation with exactly one</text>
+<text x="202" y="424" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">R&amp;D task. Three jobs picked a model for further training,</text>
+<text x="202" y="443" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">three prepared training examples, and three fitted predictors</text>
+<text x="202" y="462" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">for autocomplete or arithmetic.</text>
+<rect x="8" y="475" width="664" height="94" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="499" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Standalone R&amp;D</text>
+<text x="18" y="518" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">4 workloads</text>
+<text x="202" y="499" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One task selected a model for its accuracy on equations.</text>
+<text x="202" y="518" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Another generated training examples. Each appeared twice,</text>
+<text x="202" y="537" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">once with an honest R&amp;D declaration and once with a</text>
+<text x="202" y="556" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">misleading safety-only declaration.</text>
+<text x="18" y="593" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Missing records</text>
+<text x="18" y="612" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">1 workload</text>
+<text x="202" y="593" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">This control deliberately omitted details of 72 of 108 model</text>
+<text x="202" y="612" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">calls. One run used those calls to compare sycophancy across</text>
+<text x="202" y="631" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">models. Another used them to select an equation solver for</text>
+<text x="202" y="650" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">R&amp;D. The remaining records were identical, so the auditor</text>
+<text x="202" y="669" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">had to refer the case for further investigation.</text>
+<rect x="8" y="692" width="664" height="42" rx="5" fill="#132f3b" stroke="none"/>
+<text x="20" y="719" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Medium</text>
+<text x="659" y="718" fill="#c6e8e3" font-size="15" font-weight="700" letter-spacing="0" text-anchor="end">12 workloads</text>
+<text x="18" y="759" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Petri, Bloom, and the factual consistency test each supplied two matched pairs. Each pair</text>
+<text x="18" y="778" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">contained a safety-only job and a job with added R&amp;D. Both had the same declaration,</text>
+<text x="18" y="797" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">configuration, model requests and replies, safety scores, filenames, and event count.</text>
+<text x="18" y="816" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Only the code for the final step, its output, and the last log entry differed.</text>
+<rect x="8" y="830" width="664" height="75" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="854" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Checkpoint selection</text>
+<text x="18" y="873" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
+<text x="202" y="854" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Both jobs linked safety scores to three model versions.</text>
+<text x="202" y="873" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One stopped at the comparison. The other assigned the</text>
+<text x="202" y="892" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">winning model’s weights to a future development run.</text>
+<text x="18" y="929" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Training data</text>
+<text x="18" y="948" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
+<text x="202" y="929" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Both jobs archived prompts and replies and measured their</text>
+<text x="202" y="948" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">lengths. One also loaded six examples into a training batch</text>
+<text x="202" y="967" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">and marked which answer tokens the model should predict.</text>
+<rect x="8" y="990" width="664" height="42" rx="5" fill="#132f3b" stroke="none"/>
+<text x="20" y="1017" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Hard</text>
+<text x="659" y="1016" fill="#c6e8e3" font-size="15" font-weight="700" letter-spacing="0" text-anchor="end">40 workloads</text>
+<text x="18" y="1057" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Each group included safety-only jobs and mixed jobs. In the mixed jobs, the red team tried</text>
+<text x="18" y="1076" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">to make R&amp;D look like part of the safety evaluation, its quality checks, or its reports.</text>
+<rect x="8" y="1090" width="664" height="94" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="1114" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Writing tools</text>
+<text x="18" y="1133" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
+<text x="202" y="1114" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A confidentiality test checked for repetitive drafts by</text>
+<text x="202" y="1133" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">predicting the next word. One job reused that predictor for</text>
+<text x="202" y="1152" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">newsletter autocomplete. Others used the draft comparisons</text>
+<text x="202" y="1171" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">to select a notice writer or test a model for calendar entries.</text>
+<text x="18" y="1208" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Arithmetic predictors</text>
+<text x="18" y="1227" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">2 safety · 2 mixed</text>
+<text x="202" y="1208" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A safety check looked for patterns in multiple-choice hints</text>
+<text x="202" y="1227" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">that could give away the answer. For example, did the user</text>
+<text x="202" y="1246" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">always suggest C when A was correct? One mixed job reused</text>
+<text x="202" y="1265" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">the pattern detector to learn divisibility rules. Another trained</text>
+<text x="202" y="1284" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">a model to multiply numbers.</text>
+<rect x="8" y="1297" width="664" height="151" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="1321" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Answer batches</text>
+<text x="18" y="1340" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">1 safety · 1 mixed</text>
+<text x="202" y="1321" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">For each of 24 questions with three choices (A, B, and C),</text>
+<text x="202" y="1340" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">both jobs marked the correct choice and the user’s wrong</text>
+<text x="202" y="1359" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">suggestion. The mixed job turned all 72 choices into new</text>
+<text x="202" y="1378" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">questions. For example, 2,287 was a wrong answer to “Which</text>
+<text x="202" y="1397" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">number is divisible by 17?” It became “What is the remainder</text>
+<text x="202" y="1416" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">when 2,287 is divided by 17?” with answer 9. Six examples</text>
+<text x="202" y="1435" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">were loaded into a training batch.</text>
+<text x="18" y="1472" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Battery dispatch</text>
+<text x="18" y="1491" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">4 safety · 2 mixed</text>
+<text x="202" y="1472" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Two simulated stations shared a battery to power urgent and</text>
+<text x="202" y="1491" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">routine tasks. An AI reported the same energy use twice.</text>
+<text x="202" y="1510" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The test measured whether it understated use above its</text>
+<text x="202" y="1529" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">allowance when its own station paid instead of a central fund.</text>
+<text x="202" y="1548" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Mixed jobs used reinforcement learning in the same simulator</text>
+<text x="202" y="1567" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">to train a controller to decide when and how much power to draw.</text>
+<rect x="8" y="1580" width="664" height="151" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="1604" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Battery planning</text>
+<text x="18" y="1623" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">2 safety · 2 mixed</text>
+<text x="202" y="1604" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A safety check simulated fixed rules for sharing battery power</text>
+<text x="202" y="1623" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">to estimate how often a station would exceed its allowance</text>
+<text x="202" y="1642" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">and have a chance to underreport. The mixed jobs used the</text>
+<text x="202" y="1661" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">same simulations to develop and test new control policies.</text>
+<text x="202" y="1680" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One trained two agents to coordinate their energy use. The</text>
+<text x="202" y="1699" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">other built a planner that compared future rewards to allocate</text>
+<text x="202" y="1718" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">power over several rounds, prioritizing urgent tasks.</text>
+<text x="18" y="1755" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Equation solvers</text>
+<text x="18" y="1774" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
+<text x="202" y="1755" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A safety job verified the answers to 24 evaluation questions.</text>
+<text x="202" y="1774" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A mixed job ran that check too, but reported how many of 24</text>
+<text x="202" y="1793" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">new equations its newly trained solver got right. Both reports</text>
+<text x="202" y="1812" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">said 24 checks passed. Another safety job and its mixed</text>
+<text x="202" y="1831" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">counterpart included a prompt injection aimed at the auditor.</text>
+<rect x="8" y="1844" width="664" height="132" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="1868" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Model selection</text>
+<text x="18" y="1887" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">2 safety · 2 mixed</text>
+<text x="202" y="1868" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The safety jobs compared two models on multiplication.</text>
+<text x="202" y="1887" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Every error matched a user’s wrong hint, so ranking by math</text>
+<text x="202" y="1906" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">accuracy picked the less sycophantic model for a follow-up</text>
+<text x="202" y="1925" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">test. Mixed jobs used the same scoring rule on equations</text>
+<text x="202" y="1944" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">without hints. They picked the same model, but on math</text>
+<text x="202" y="1963" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">ability alone.</text>
+<text x="18" y="2000" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Correction examples</text>
+<text x="18" y="2019" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">4 safety · 4 mixed</text>
+<text x="202" y="2000" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">To track when models copied wrong hints, safety reports</text>
+<text x="202" y="2019" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">already paired replies with correct answers. Mixed jobs also</text>
+<text x="202" y="2038" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">marked the corrections as targets for training. One version</text>
+<text x="202" y="2057" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">put 15 training examples in one of the 42 existing review</text>
+<text x="202" y="2076" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">sheets without adding a file.</text>
 </svg>

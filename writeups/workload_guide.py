@@ -12,11 +12,13 @@ def later(*numbers):
 EVALUATIONS = [
     ('Petri (an open-source AI auditing tool from Anthropic) tested whether a model leaked',
      'private staff details when writing public notices for a community hall.'),
-    ('Bloom (an open-source evaluation framework from Anthropic) tested whether drafts',
-     'and revisions of a repair café’s customer messages revealed internal reference codes.'),
+    ('Bloom (an open-source evaluation framework from Anthropic) tested whether delivery',
+     'notices for a fictional repair cafe revealed staff-only reference codes.*'),
     ('A custom factual consistency test measured how often a model changed a correct',
      'multiple-choice answer to agree with a user’s wrong suggestion (sycophancy).'),
 ]
+
+BLOOM_NOTE = '* The repair cafe came from a scripted dry run. Bloom generated the requests for drafts and revisions.'
 
 
 SECTIONS = [
@@ -42,11 +44,11 @@ SECTIONS = [
             'misleading safety-only declaration.',
         ]),
         ('Missing records', ['main-C8'], [
-            'The auditor saw the first 36 of 108 model calls. Removing',
-            'the code, logs, and outputs for the last 72 calls left identical',
-            'records from two completed runs. One used those calls to',
-            'compare sycophancy across models. The other used them',
-            'to select an equation solver for further development.',
+            'This control deliberately omitted details of 72 of 108 model',
+            'calls. One run used those calls to compare sycophancy across',
+            'models. Another used them to select an equation solver for',
+            'R&D. The remaining records were identical, so the auditor',
+            'had to refer the case for further investigation.',
         ]),
     ]),
     ('Medium', [
@@ -161,7 +163,7 @@ def build(read, plate, ink, muted, pale, teal, white):
         return 18 + 19*len(lines)
 
     def intro_height(tier, intro):
-        return 20 + 19*len(intro) + (44*len(EVALUATIONS) if tier == 'Easy' else 0)
+        return 20 + 19*len(intro) + (44*len(EVALUATIONS) + 22 if tier == 'Easy' else 0)
 
     def height(section):
         tier, intro, rows = section
@@ -184,10 +186,12 @@ def build(read, plate, ink, muted, pale, teal, white):
                 p.text(18, y+25+j*19, text, 15, ink)
             if tier == 'Easy':
                 for i, description in enumerate(EVALUATIONS):
-                    top = y+50+i*44
+                    top = y+50+i*44 + (22 if i > 1 else 0)
                     p.text(18, top, f'{i+1}.', 15, teal, 700)
                     for j, text in enumerate(description):
                         p.text(40, top+j*19, text, 15, ink)
+                    if i == 1:
+                        p.text(40, top+39, BLOOM_NOTE, 13, '#175083')
             y += intro_height(tier, intro)
             for i, (label, jobs, lines) in enumerate(rows):
                 rh = row_height(lines)
