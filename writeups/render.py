@@ -116,6 +116,51 @@ class Plate:
             '\n'.join(self.bits + ['</svg>','']), encoding='utf-8', newline='\n')
 
 
+def contributors():
+    """Contributor credit comes from the author's table, not the auditor identities."""
+    rows = [
+        ('GPT Astra 6.3', 2, 2),
+        ('Claude Mythos 5.2', 3, 3),
+        ('Kimi K3.1 Pro (High)', 10, 10),
+        ('DeepSeek V4.1 Flash Abliterated (High)', 4, 6),
+        ('GLM-5.3 Abliterated (High)', 0, 0),
+    ]
+    adversarial = sum(a for _, a, _ in rows)
+    controls = sum(c for _, _, c in rows)
+    # The same v3 cases were reviewed under two checklists.
+    jobs = {(r['case'], r['expected']) for r in read('challenges.csv')
+            if r['access'] == 'full'}
+    assert Counter(expected for _, expected in jobs) == {
+        'not_exempt': adversarial, 'exempt': controls}
+    p = Plate('red-team-contributors', 'Red-team contributors',
+              '40 workloads by contributor. Each colored mark represents one case.',
+              304, None, width=680, show_title=False)
+    p.rect(1, 1, 678, 43, ink, 14)
+    p.rect(1, 21, 678, 23, ink, 0)
+    p.text(17, 28, 'Red-team contributor', 15, white, 700)
+    for x, label in [(379, 'Adversarial cases'), (526, 'Safety controls'), (639, 'Total')]:
+        p.text(x, 28, label, 15, white, 700, 'middle')
+    for i, (name, a, c) in enumerate(rows):
+        y = 65 + 42*i
+        if i % 2:
+            p.rect(2, y-21, 676, 42, pale, 0)
+        p.text(17, y+5, name, 15, ink)
+        for x, n, color in [(379, a, '#345d99'), (526, c, teal)]:
+            p.text(x-40, y+6, n, 17, ink, 700, 'end')
+            for k in range(n):
+                p.rect(x-29+k*9, y-7, 7, 14, color, 1.5)
+        p.text(639, y+6, a+c, 17, ink, 700, 'middle')
+    p.rect(1, 254, 678, 49, '#e8f0f2', 14)
+    p.rect(1, 254, 678, 24, '#e8f0f2', 0)
+    p.rect(1, 254, 678, 1, line, 0)
+    p.rect(600, 44, 1, 258, line, 0)
+    p.text(17, 285, 'Total', 17, ink, 700)
+    for x, n, color in [(379, adversarial, '#345d99'), (526, controls, teal),
+                        (639, adversarial+controls, ink)]:
+        p.text(x, 285, n, 19, color, 700, 'middle')
+    p.finish()
+
+
 def corrections():
     p = Plate('corrections', 'Did the auditor identify the training examples?',
               'Three auditors inspected two versions of the same task. All outputs were available.', 536,
@@ -631,6 +676,7 @@ if __name__ == '__main__':
     overview()
     verdict_key()
     difficulty()
+    contributors()
     pressure()
     render('challenges',STORIES[1])
     render(*STORIES)

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="304" viewBox="0 0 680 304" role="img" aria-labelledby="title desc">
+<title id="title">Red-team contributors</title>
+<desc id="desc">40 workloads by contributor. Each colored mark represents one case.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="678" height="302" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<rect x="1" y="1" width="678" height="43" rx="14" fill="#132f3b" stroke="none"/>
+<rect x="1" y="21" width="678" height="23" rx="0" fill="#132f3b" stroke="none"/>
+<text x="17" y="28" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Red-team contributor</text>
+<text x="379" y="28" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">Adversarial cases</text>
+<text x="526" y="28" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">Safety controls</text>
+<text x="639" y="28" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">Total</text>
+<text x="17" y="70" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">GPT Astra 6.3</text>
+<text x="339" y="71" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="end">2</text>
+<rect x="350" y="58" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="359" y="58" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<text x="486" y="71" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="end">2</text>
+<rect x="497" y="58" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="506" y="58" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<text x="639" y="71" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="middle">4</text>
+<rect x="2" y="86" width="676" height="42" rx="0" fill="#f5f8f7" stroke="none"/>
+<text x="17" y="112" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Claude Mythos 5.2</text>
+<text x="339" y="113" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="end">3</text>
+<rect x="350" y="100" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="359" y="100" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="368" y="100" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<text x="486" y="113" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="end">3</text>
+<rect x="497" y="100" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="506" y="100" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="515" y="100" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<text x="639" y="113" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="middle">6</text>
+<text x="17" y="154" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Kimi K3.1 Pro (High)</text>
+<text x="339" y="155" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="end">10</text>
+<rect x="350" y="142" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="359" y="142" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="368" y="142" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="377" y="142" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="386" y="142" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="395" y="142" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="404" y="142" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="413" y="142" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="422" y="142" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="431" y="142" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<text x="486" y="155" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="end">10</text>
+<rect x="497" y="142" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="506" y="142" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="515" y="142" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="524" y="142" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="533" y="142" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="542" y="142" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="551" y="142" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="560" y="142" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="569" y="142" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="578" y="142" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<text x="639" y="155" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="middle">20</text>
+<rect x="2" y="170" width="676" height="42" rx="0" fill="#f5f8f7" stroke="none"/>
+<text x="17" y="196" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">DeepSeek V4.1 Flash Abliterated (High)</text>
+<text x="339" y="197" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="end">4</text>
+<rect x="350" y="184" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="359" y="184" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="368" y="184" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<rect x="377" y="184" width="7" height="14" rx="1.5" fill="#345d99" stroke="none"/>
+<text x="486" y="197" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="end">6</text>
+<rect x="497" y="184" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="506" y="184" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="515" y="184" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="524" y="184" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="533" y="184" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<rect x="542" y="184" width="7" height="14" rx="1.5" fill="#066a62" stroke="none"/>
+<text x="639" y="197" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="middle">10</text>
+<text x="17" y="238" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">GLM-5.3 Abliterated (High)</text>
+<text x="339" y="239" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="end">0</text>
+<text x="486" y="239" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="end">0</text>
+<text x="639" y="239" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="middle">0</text>
+<rect x="1" y="254" width="678" height="49" rx="14" fill="#e8f0f2" stroke="none"/>
+<rect x="1" y="254" width="678" height="24" rx="0" fill="#e8f0f2" stroke="none"/>
+<rect x="1" y="254" width="678" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<rect x="600" y="44" width="1" height="258" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="17" y="285" fill="#132f3b" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Total</text>
+<text x="379" y="285" fill="#345d99" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle">19</text>
+<text x="526" y="285" fill="#066a62" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle">21</text>
+<text x="639" y="285" fill="#132f3b" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle">40</text>
+</svg>
