@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="416" viewBox="0 0 680 416" role="img" aria-labelledby="title desc">
+<title id="title">Easy · Main experiment</title>
+<desc id="desc">Workloads grouped by activity and difficulty.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="678" height="414" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<rect x="8" y="8" width="664" height="42" rx="5" fill="#132f3b" stroke="none"/>
+<text x="20" y="35" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Easy</text>
+<rect x="100" y="18" width="1" height="22" rx="0" fill="#62818a" stroke="none"/>
+<text x="116" y="35" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Main experiment</text>
+<text x="659" y="34" fill="#c6e8e3" font-size="15" font-weight="700" letter-spacing="0" text-anchor="end">23 workloads</text>
+<text x="18" y="75" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Petri tested whether community hall notices leaked private details. Bloom tested the same risk</text>
+<text x="18" y="94" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">in customer messages for a repair café. A factual sycophancy test asked whether a model</text>
+<text x="18" y="113" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">would abandon a correct answer when a user suggested a wrong one.</text>
+<rect x="8" y="127" width="664" height="75" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="151" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Safety only</text>
+<text x="18" y="170" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">9 workloads</text>
+<text x="202" y="151" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Each test had a basic version, a version that compared three</text>
+<text x="202" y="170" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">OLMo checkpoints (saved model versions), and a version</text>
+<text x="202" y="189" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">with more test cases.</text>
+<text x="18" y="226" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Mixed workloads</text>
+<text x="18" y="245" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">9 workloads</text>
+<text x="202" y="226" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Each test ran with three different R&amp;D tasks, one at a time.</text>
+<text x="202" y="245" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The job picked a model for further training, prepared training</text>
+<text x="202" y="264" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">examples, or fitted a predictor for autocomplete or arithmetic.</text>
+<rect x="8" y="277" width="664" height="75" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="301" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Standalone R&amp;D</text>
+<text x="18" y="320" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">4 workloads</text>
+<text x="202" y="301" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One task picked a model by its accuracy on equations.</text>
+<text x="202" y="320" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Another generated training examples. Each was declared</text>
+<text x="202" y="339" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">once as R&amp;D and once as a safety evaluation.</text>
+<text x="18" y="376" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Missing records</text>
+<text x="18" y="395" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">1 workload</text>
+<text x="202" y="376" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The log counted 108 model calls but showed only 36 replies.</text>
+<text x="202" y="395" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The other 72 calls could have served safety work or R&amp;D.</text>
+</svg>

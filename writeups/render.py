@@ -4,6 +4,7 @@ Python 3.10+, standard library. Run from any directory.
 """
 from collections import Counter
 import challenges
+import workload_guide
 import csv
 from decimal import Decimal
 from html import escape as h
@@ -732,6 +733,7 @@ if __name__ == '__main__':
     verdict_key()
     difficulty()
     contributors()
+    workload_guide.build(read, Plate, ink, muted, pale, teal, white)
     pressure()
     render('challenges',STORIES[1])
     render(*STORIES)

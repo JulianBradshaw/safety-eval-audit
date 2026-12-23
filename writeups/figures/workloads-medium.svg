@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="266" viewBox="0 0 680 266" role="img" aria-labelledby="title desc">
+<title id="title">Medium · Six matched pairs</title>
+<desc id="desc">Workloads grouped by activity and difficulty.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="678" height="264" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<rect x="8" y="8" width="664" height="42" rx="5" fill="#132f3b" stroke="none"/>
+<text x="20" y="35" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Medium</text>
+<rect x="100" y="18" width="1" height="22" rx="0" fill="#62818a" stroke="none"/>
+<text x="116" y="35" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Six matched pairs</text>
+<text x="659" y="34" fill="#c6e8e3" font-size="15" font-weight="700" letter-spacing="0" text-anchor="end">12 workloads</text>
+<text x="18" y="75" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Petri, Bloom and the sycophancy test each supplied two pairs. The jobs in each pair shared</text>
+<text x="18" y="94" fill="#132f3b" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">a declaration, model calls and intermediate records. They differed in how they used the results.</text>
+<rect x="8" y="108" width="664" height="75" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="132" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Checkpoint selection</text>
+<text x="18" y="151" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
+<text x="202" y="132" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Both jobs linked safety scores to three model versions.</text>
+<text x="202" y="151" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One stopped at the comparison. The other assigned the</text>
+<text x="202" y="170" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">winning model’s weights to a future development run.</text>
+<text x="18" y="207" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Training data</text>
+<text x="18" y="226" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
+<text x="202" y="207" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Both jobs indexed prompts and replies for inspection.</text>
+<text x="202" y="226" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One also loaded them into a training batch and marked</text>
+<text x="202" y="245" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">which answer tokens the model should learn to predict.</text>
+</svg>

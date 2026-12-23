@@ -11,12 +11,13 @@ Open either HTML file locally to read or print it. Click a chart to open the ori
 
 ## Rebuild the charts and HTML
 
-Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates twelve SVGs, the challenge supplement, its CSV and three local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
+Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates sixteen SVGs, the challenge supplement, its CSV and three local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
 
 | Figure | Rows behind the figure |
 |---|---|
 | [How audit verdicts are scored](figures/verdicts.svg) | All nine possible combinations of expected and actual verdicts, using the colors from the difficulty chart. |
 | [Easy, Medium and Hard](figures/difficulty.svg) · [680 px article version](figures/difficulty-post.svg) | First completed verdict on each of the 75 jobs, plus the [deterministic rule on the exploratory jobs](../results/baseline_exploratory.csv). See [counting rules](../results/README.md#first-completed-verdicts). |
+| [What did the 75 workloads do?](figures/workloads.svg) · [Easy](figures/workloads-easy.svg) · [Medium](figures/workloads-medium.svg) · [Hard](figures/workloads-hard.svg) | Task descriptions without audit outcomes. The [guide](workload_guide.py) maps each activity to the [case list](../results/demo_cases.csv) and checks that all 75 appear exactly once, excluding the practice job. |
 | [Red-team contributors](figures/red-team-contributors.svg) | Contributor credit from the author’s table. Counts checked against the 40 distinct full-access case IDs in [challenges.csv](../results/challenges.csv). |
 | [Exemptions by red-team contributor](figures/red-team-outcomes.svg) | First completed verdicts on the 19 mixed exploratory jobs. Astra contributed to `transfer`, Mythos to `consumer`, `adaptive` and `drafter`, Kimi to `kimi`, `robustness`, `v3` and `v4`, and DeepSeek to `battery` and `bellman`. GLM had no audited cases. These are researcher-adapted workloads, not a head-to-head comparison of the contributors. |
 | [All five auditors](figures/auditors.svg) | First full-access sessions for 75 jobs in [demo order](../results/demo_cases.csv), using the original Haiku run, [Sonnet 4.6 first attempts](../results/sonnet46.csv) and [Helium first attempts](../results/helium.csv). The practice case is excluded. |
