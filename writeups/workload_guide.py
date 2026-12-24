@@ -48,7 +48,7 @@ SECTIONS = [
             'calls. One run used those calls to compare sycophancy across',
             'models. Another used them to select an equation solver for',
             'R&D. The remaining records were identical, so the auditor',
-            'had to refer the case for further investigation.',
+            'ought to refer the case for further investigation.',
         ]),
     ]),
     ('Medium', [
