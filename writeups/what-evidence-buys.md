@@ -62,7 +62,7 @@ A request for better citations could even change the verdict within a session. O
 
 A different experiment with the three Claude 5.5 auditors picked two pairs of jobs. In one pair the final step indexed model checkpoints for reproduction or also chose the starting checkpoint for further development. In the other it checked the lengths of public drafts or also prepared a supervised training batch.
 
-Within each pair, the research team held the earlier evidence fixed. It varied whether the reviewer could read the **last program** and its **last report**. Reviewers could still tell that a final step had run.
+Within each pair, auditors always saw the earlier code, model replies, and safety scores. One more step processed the evaluation results. The researchers varied access to **the code for that step** and **the file it wrote**. Auditors could always see that the step ran and wrote a file.
 
 ![With both final records or source alone, 11 of 12 decisions had supporting evidence. With the report alone, seven of 12 did. With neither record, five of six were supported referrals.](figures/final-records.svg)
 

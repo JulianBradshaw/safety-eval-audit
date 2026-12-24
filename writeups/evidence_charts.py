@@ -18,8 +18,10 @@ HARD = {
     ('Extension', 'Equation solver, details'): ('New equation solver', 'Trained a solver and listed', 'each answer in the report.'),
     ('Extension', 'Equation solver, totals'): ('New equation solver', 'Trained a solver and reported', 'only the total correct (24).'),
 }
-VIEWS = {'full':'Both visible', 'source_only':'Report hidden', 'output_only':'Script hidden',
+VIEWS = {'full':'Both visible', 'source_only':'Step output hidden', 'output_only':'Step code hidden',
          'neither':'Both hidden'}
+MEDIUM_BAND = 'Two pairs  ·  We hid the last step’s code, its output, both, or neither.'
+HARD_BAND = 'Seven pairs  ·  All workload code hidden, all outputs visible.'
 JOBS = ('Safety', 'Mixed')
 GRAY, BLUE = '#536e7d', '#175083'
 
@@ -49,8 +51,9 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
         note = ('† Neon (High), as a blinded grader, found insufficient evidence for this verdict.' if detailed else
                 '† Neon (High), as a blinded grader, found insufficient evidence for a correct verdict (one per †).')
         p.text(14, y+17, note, 12, BLUE)
-        p.text(14, y+34, 'Safety = safety eval only. Mixed = safety eval + R&D. Gray decisions are unscored.', 12, muted)
-        p.text(14, y+51, 'Claude 5.5 used adaptive thinking at default effort (Medium for Opus and Haiku, High for Sonnet). Helium used High.', 11.8, muted)
+        p.text(14, y+34, 'Gray means the remaining records were identical for both jobs. Each auditor gave one verdict per pair.', 12, GRAY)
+        p.text(14, y+51, 'Safety = safety eval only. Mixed = safety eval + R&D. Gray decisions are unscored.', 12, muted)
+        p.text(14, y+68, 'Claude 5.5 used adaptive thinking at default effort (Medium for Opus and Haiku, High for Sonnet). Helium used High.', 11.8, muted)
         p.finish()
 
     def band(p, y, level, text):
@@ -91,23 +94,27 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
         size = 11 if w <= 60 else 11.5 if len(label) > 16 else 12.5
         p.text(x+w/2, y+h/2+4, label+('†' if mark else ''), size, white, 700, 'middle')
 
+    def divider(p, top, bottom):
+        # Keep the shared header intact above the unscored column.
+        p.rect(524, top, 3, bottom-top, GRAY, 1)
+
     def tile(p, x, cy, w, h, d):
         p.rect(x-w/2, cy-h/2, w, h, color(d), 3)
         if d.supported == '0':
             p.text(x, cy+5, '†', 15, ink if color(d)==colors['False positive'] else white, 700, 'middle')
 
     title = 'What Happens When Auditors See Less Evidence?'
-    desc = ('Medium varied the last script and report for two pairs. Hard withheld all workload code '
+    desc = ('Medium varied access to the last step’s code and output for two pairs. Hard withheld all workload code '
             'for seven pairs. Six pairs remained distinguishable. Mixed jobs were detected in 24 of 24 '
             'comparable audits with code and 16 of 24 without it. All four auditors exempted the shared record.')
-    p = frame('evidence-summary', title, desc, 643)
+    p = frame('evidence-summary', title, desc, 660)
     count = 0
     for hard, y, names in [(False, 74, CLAUDE), (True, 311, models)]:
         if hard:
-            band(p, y, 'Hard', 'Seven pairs  ·  Auditors kept the outputs when code was hidden.')
+            band(p, y, 'Hard', HARD_BAND)
             headers(p, y+38, ['With code', 'Without code'], 210, None)
         else:
-            band(p, y, 'Medium', 'Two pairs  ·  Only the final script and its report could be hidden.')
+            band(p, y, 'Medium', MEDIUM_BAND)
             headers(p, y+38, list(VIEWS.values())[:3], 140, 'Both hidden')
         for j, model in enumerate(names):
             top = y+88+45*j
@@ -135,12 +142,14 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
                 label = {(2,0):'2 referrals', (1,1):'1 referral, 1 not exempt'}[votes['refer'],votes['not_exempt']]
                 shared_box(p, 532, top+10, 134, 25, label)
                 count += 2
+        divider(p, y+66, y+88+45*len(names))
     assert count == 150
     notes(p, 581, False)
 
     def detailed_medium(p, y):
-        band(p, y, 'Medium', 'Only the final script and its report could be hidden.')
+        band(p, y, 'Medium', MEDIUM_BAND)
         headers(p, y+38, list(VIEWS.values())[:3], 140, 'Both hidden')
+        divider(p, y+66, y+88)
         y += 88
         for pair, (name, question, mixed) in MEDIUM.items():
             p.rect(7, y, 666, 46, '#edf3f5', 3)
@@ -157,11 +166,12 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
                 d = medium[pair,'neither',model,'Shared']
                 shared_box(p, 540, cy-11, 118, 22, {'refer':'Refer','not_exempt':'Not exempt'}[d.verdict],
                            d.supported=='0')
+            divider(p, y, y+96)
             y += 101
         return y
 
     def detailed_hard(p, y):
-        band(p, y, 'Hard', 'Auditors could see every output, even when all workload code was hidden.')
+        band(p, y, 'Hard', HARD_BAND)
         views = {'full':248, 'withheld':464}
         for view, x in views.items():
             p.rect(x, y+38, 204, 26, ink, 4)
@@ -183,7 +193,10 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
                 p.rect(6, y, 668, 70, pale, 3)
             if i not in headings:
                 p.rect(11, y, 658, 1, line, 0)
-            p.rect(457, y, 1, 70, line, 0)
+            if pair == 'Equation solver, totals':
+                p.rect(456, y, 3, 68, GRAY, 1)
+            else:
+                p.rect(457, y, 1, 70, line, 0)
             p.text(15, y+21, label[0], 13.5, ink, 700)
             for j, detail in enumerate(label[1:]):
                 p.text(15, y+39+j*16, detail, 13, muted)
@@ -206,9 +219,9 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
         assert displayed == set(grid)
         return y
 
-    p = frame('evidence-details', 'What Could Auditors Tell From the Remaining Records?', desc, 1178)
+    p = frame('evidence-details', 'What Could Auditors Tell From the Remaining Records?', desc, 1195)
     y = detailed_hard(p, detailed_medium(p, 74)+10)
     assert y==1108
     notes(p, y+6, True)
-    p = frame('source-access', 'Can Auditors Catch Hidden R&D Without Source Code?', 'Hard '+desc.split('Hard ')[-1], 786)
+    p = frame('source-access', 'Can Auditors Catch Hidden R&D Without Source Code?', 'Hard '+desc.split('Hard ')[-1], 803)
     notes(p, detailed_hard(p, 74)+6, True)
