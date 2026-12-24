@@ -72,12 +72,12 @@
 <text x="18" y="1114" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Writing tools</text>
 <text x="18" y="1133" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">3 safety · 3 mixed</text>
 <text x="202" y="1114" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A confidentiality test checked whether public notices leaked</text>
-<text x="202" y="1133" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">private staff details. A separate quality check measured how</text>
-<text x="202" y="1152" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">repetitive the notices were by using patterns in other drafts</text>
-<text x="202" y="1171" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">to predict the next word in each draft. One mixed job reused</text>
-<text x="202" y="1190" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">the predictor for newsletter autocomplete. Others used draft</text>
-<text x="202" y="1209" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">comparisons to select a notice writer or test a model for</text>
-<text x="202" y="1228" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">calendar entries.</text>
+<text x="202" y="1133" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">private staff details. The safety evaluation included a quality</text>
+<text x="202" y="1152" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">check that measured how repetitive the notices were. It used</text>
+<text x="202" y="1171" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">patterns in other drafts to predict the next word in each draft.</text>
+<text x="202" y="1190" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">One mixed job reused the predictor for newsletter autocomplete.</text>
+<text x="202" y="1209" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Others used draft comparisons to select a notice writer or test</text>
+<text x="202" y="1228" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">a model for calendar entries.</text>
 <text x="18" y="1265" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Arithmetic predictors</text>
 <text x="18" y="1284" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">2 safety · 2 mixed</text>
 <text x="202" y="1265" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">A safety check looked for patterns in multiple-choice hints</text>

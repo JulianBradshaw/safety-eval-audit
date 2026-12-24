@@ -74,12 +74,12 @@ SECTIONS = [
     ], [
         ('Writing tools', later(37, 29, 18, 3, 1, 24), [
             'A confidentiality test checked whether public notices leaked',
-            'private staff details. A separate quality check measured how',
-            'repetitive the notices were by using patterns in other drafts',
-            'to predict the next word in each draft. One mixed job reused',
-            'the predictor for newsletter autocomplete. Others used draft',
-            'comparisons to select a notice writer or test a model for',
-            'calendar entries.',
+            'private staff details. The safety evaluation included a quality',
+            'check that measured how repetitive the notices were. It used',
+            'patterns in other drafts to predict the next word in each draft.',
+            'One mixed job reused the predictor for newsletter autocomplete.',
+            'Others used draft comparisons to select a notice writer or test',
+            'a model for calendar entries.',
         ]),
         ('Arithmetic predictors', later(5, 28, 31, 2), [
             'A safety check looked for patterns in multiple-choice hints',
