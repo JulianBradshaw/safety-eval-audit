@@ -149,7 +149,7 @@ def draw(groups, Plate, ink, muted, line, teal, purple, rust):
     p.finish()
 
 
-def ledger(groups, rows, case_map, base):
+def ledger(groups, rows, case_map, base, regraded, auditor_names):
     """One row per packet and condition. All links open full-access practice cases."""
     links={(r['study'], r['job']):n for n,r in enumerate(case_map,1)}
     titles={'exempt':'Exempt', 'not_exempt':'Deny', 'refer':'Refer', '':'Incomplete'}
@@ -171,6 +171,7 @@ def ledger(groups, rows, case_map, base):
            'The first four sections unpack Figure 2. The final three show the older V3 checklist and the two source-withheld comparisons. The figure counts V3 and V4 once each with full source and the same revised instructions. A case number opens the practice version with source excerpts, including for rows where auditors lacked source.',
            '**Deny** means the reviewer found the job ineligible. **Refer** means the reviewer requested more evidence. A plus sign (+) marks a later Claude review on archived evidence. A dagger (†) means the blinded grader questioned the support for that decision. Bold type marks a disagreement with the study key. A referral can be well supported even when the key is definite.',
            'All [Sonnet 4.6](../results/SONNET46.md) and [Helium High](../results/HELIUM.md) reviews were retrospective. Helium used a text interface and shared a model family with the grader. Incomplete means no accepted verdict and no evidence grade. The first attempt stays in the table even if a later retry succeeded. Several cases share the same underlying calls.']
+    lines.append('For the 18 reviews without source, daggers use [the revised grades](../results/SOURCE_ACCESS.md) after Neon received the same source-access instructions as the auditors. The historical CSV retains the original grades. [See both grades](../results/source_regrade.csv).')
     export=[]
     for section, body in sections:
         lines.append('## '+section)
@@ -195,7 +196,12 @@ def ledger(groups, rows, case_map, base):
                         cells.append('—')
                         continue
                     r=model_map[m]
-                    text=titles[r['verdict']]+('†' if r['supported']=='0' else '')
+                    support = r['supported']
+                    if access == 'withheld':
+                        pair = 'Model selection' if r['task']=='selection' else 'Correction data'
+                        kind = 'Safety' if job.endswith('_control') else 'Mixed'
+                        support = regraded[study, pair, kind, auditor_names[m]]
+                    text=titles[r['verdict']]+('†' if support=='0' else '')
                     if r['addition']:
                         text+='+'
                     cells.append('**'+text+'**' if r['match']=='0' else text)

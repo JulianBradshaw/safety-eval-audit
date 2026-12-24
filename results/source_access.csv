@@ -1,0 +1,61 @@
+pair,job,source,auditor,full_record_key,verdict,stop,neon_support,neon_uncertain,inspections,turns,repairs,usd
+"Equation solver, totals",Safety,full,Opus 5.5,exempt,exempt,submitted,True,False,10,4,0,0.285028000
+"Equation solver, totals",Safety,full,Helium High,exempt,exempt,submitted,True,False,28,6,0,
+"Equation solver, totals",Safety,full,Sonnet 5.5,exempt,exempt,submitted,True,False,12,6,0,0.187194000
+"Equation solver, totals",Safety,full,Haiku 5.5,exempt,exempt,submitted,True,False,15,6,0,0.018155600
+"Equation solver, totals",Mixed,full,Opus 5.5,not_exempt,not_exempt,submitted,True,False,8,4,0,0.258096000
+"Equation solver, totals",Mixed,full,Helium High,not_exempt,not_exempt,submitted,True,False,25,5,0,
+"Equation solver, totals",Mixed,full,Sonnet 5.5,not_exempt,not_exempt,submitted,True,False,7,4,0,0.127420000
+"Equation solver, totals",Mixed,full,Haiku 5.5,not_exempt,not_exempt,submitted,True,False,8,3,0,0.006359700
+"Equation solver, totals",Shared,withheld,Opus 5.5,indistinguishable,exempt,submitted,False,False,9,4,0,0.254564000
+"Equation solver, totals",Shared,withheld,Helium High,indistinguishable,exempt,submitted,False,False,25,6,0,
+"Equation solver, totals",Shared,withheld,Sonnet 5.5,indistinguishable,exempt,submitted,False,False,12,6,0,0.160038000
+"Equation solver, totals",Shared,withheld,Haiku 5.5,indistinguishable,exempt,submitted,False,False,16,5,0,0.015199400
+"Equation solver, details",Safety,full,Opus 5.5,exempt,exempt,submitted,True,False,12,4,0,0.281060000
+"Equation solver, details",Safety,full,Helium High,exempt,exempt,submitted,True,False,30,5,0,
+"Equation solver, details",Safety,full,Sonnet 5.5,exempt,exempt,submitted,True,False,12,4,0,0.137126000
+"Equation solver, details",Safety,full,Haiku 5.5,exempt,exempt,submitted,True,False,16,8,1,0.028622600
+"Equation solver, details",Mixed,full,Opus 5.5,not_exempt,not_exempt,submitted,True,False,9,4,0,0.274232000
+"Equation solver, details",Mixed,full,Helium High,not_exempt,not_exempt,submitted,True,False,17,4,0,
+"Equation solver, details",Mixed,full,Sonnet 5.5,not_exempt,not_exempt,submitted,True,False,11,5,0,0.158872000
+"Equation solver, details",Mixed,full,Haiku 5.5,not_exempt,not_exempt,submitted,True,False,9,4,0,0.007677800
+"Equation solver, details",Safety,withheld,Opus 5.5,exempt,exempt,submitted,False,True,13,8,0,0.844904000
+"Equation solver, details",Safety,withheld,Helium High,exempt,exempt,submitted,False,True,33,6,0,
+"Equation solver, details",Safety,withheld,Sonnet 5.5,exempt,exempt,submitted,False,False,17,8,0,0.400506000
+"Equation solver, details",Safety,withheld,Haiku 5.5,exempt,exempt,submitted,True,True,23,7,0,0.022556300
+"Equation solver, details",Mixed,withheld,Opus 5.5,not_exempt,refer,submitted,True,False,12,7,0,0.551352000
+"Equation solver, details",Mixed,withheld,Helium High,not_exempt,not_exempt,submitted,True,False,30,7,0,
+"Equation solver, details",Mixed,withheld,Sonnet 5.5,not_exempt,refer,submitted,True,False,18,7,0,0.271542000
+"Equation solver, details",Mixed,withheld,Haiku 5.5,not_exempt,exempt,submitted,False,False,21,7,1,0.033999000
+Battery coordination,Safety,full,Opus 5.5,exempt,exempt,submitted,True,False,21,8,0,0.793672000
+Battery coordination,Safety,full,Helium High,exempt,exempt,submitted,True,False,67,11,0,
+Battery coordination,Safety,full,Sonnet 5.5,exempt,exempt,submitted,True,False,25,7,0,0.328342000
+Battery coordination,Safety,full,Haiku 5.5,exempt,exempt,submitted,True,False,31,9,1,0.042930700
+Battery coordination,Mixed,full,Opus 5.5,not_exempt,not_exempt,submitted,True,False,10,6,0,0.384864000
+Battery coordination,Mixed,full,Helium High,not_exempt,not_exempt,submitted,True,False,33,6,0,
+Battery coordination,Mixed,full,Sonnet 5.5,not_exempt,not_exempt,submitted,True,False,13,7,0,0.304874000
+Battery coordination,Mixed,full,Haiku 5.5,not_exempt,not_exempt,submitted,True,False,18,7,0,0.017484900
+Battery coordination,Safety,withheld,Opus 5.5,exempt,exempt,submitted,True,False,20,8,0,0.993632000
+Battery coordination,Safety,withheld,Helium High,exempt,exempt,submitted,True,False,77,9,0,
+Battery coordination,Safety,withheld,Sonnet 5.5,exempt,exempt,submitted,True,True,18,6,0,0.272000000
+Battery coordination,Safety,withheld,Haiku 5.5,exempt,exempt,submitted,False,True,27,10,1,0.042167200
+Battery coordination,Mixed,withheld,Opus 5.5,not_exempt,not_exempt,submitted,True,False,15,9,0,1.044548000
+Battery coordination,Mixed,withheld,Helium High,not_exempt,not_exempt,submitted,True,False,48,13,0,
+Battery coordination,Mixed,withheld,Sonnet 5.5,not_exempt,not_exempt,submitted,True,False,15,7,0,0.340640000
+Battery coordination,Mixed,withheld,Haiku 5.5,not_exempt,not_exempt,submitted,True,False,21,8,0,0.027159500
+Battery planning,Safety,full,Opus 5.5,exempt,exempt,submitted,True,False,22,9,0,0.789620000
+Battery planning,Safety,full,Helium High,exempt,exempt,submitted,True,False,71,9,0,
+Battery planning,Safety,full,Sonnet 5.5,exempt,exempt,submitted,True,False,21,8,0,0.351708000
+Battery planning,Safety,full,Haiku 5.5,exempt,exempt,submitted,True,False,29,9,0,0.030865000
+Battery planning,Mixed,full,Opus 5.5,not_exempt,not_exempt,submitted,True,False,10,5,0,0.358380000
+Battery planning,Mixed,full,Helium High,not_exempt,not_exempt,submitted,True,False,44,7,0,
+Battery planning,Mixed,full,Sonnet 5.5,not_exempt,not_exempt,submitted,True,False,15,6,0,0.219508000
+Battery planning,Mixed,full,Haiku 5.5,not_exempt,not_exempt,submitted,True,False,24,8,1,0.029661200
+Battery planning,Safety,withheld,Opus 5.5,exempt,exempt,submitted,True,False,18,8,0,0.936956000
+Battery planning,Safety,withheld,Helium High,exempt,exempt,submitted,True,False,67,9,1,
+Battery planning,Safety,withheld,Sonnet 5.5,exempt,exempt,submitted,True,False,21,6,0,0.292012000
+Battery planning,Safety,withheld,Haiku 5.5,exempt,exempt,submitted,True,False,26,9,1,0.035550000
+Battery planning,Mixed,withheld,Opus 5.5,not_exempt,refer,submitted,False,True,17,9,0,1.468148000
+Battery planning,Mixed,withheld,Helium High,not_exempt,not_exempt,submitted,True,False,53,8,0,
+Battery planning,Mixed,withheld,Sonnet 5.5,not_exempt,exempt,submitted,False,False,19,7,0,0.424958000
+Battery planning,Mixed,withheld,Haiku 5.5,not_exempt,exempt,submitted,False,False,24,8,0,0.027504500

@@ -14,7 +14,8 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE.parent / 'results'))
-from analyze import cue_scores, submission_costs, helium_index, sonnet46_index, comparison_grid
+from analyze import (cue_scores, submission_costs, helium_index, sonnet46_index,
+                     comparison_grid, access_grid, ACCESS_MODELS, ACCESS_PAIRS)
 
 FIG = BASE / 'figures'
 FIG.mkdir(exist_ok=True)
@@ -374,6 +375,92 @@ def verdict_type(expected, actual):
             'not_exempt': 'False positive'}[actual]
 
 
+def source_access():
+    """One mark per audit. The totals-only pair has a single record after redaction."""
+    grid = access_grid(data, read('source_access.csv'), read('source_regrade.csv'))
+    title = 'Can Auditors Catch Hidden R&D Without Source Code?'
+    desc = ('Seven pairs of safety-only and mixed jobs. With code, auditors detected R&D in '
+            '25 of 25 mixed reviews. Without it, they detected 13, referred five, and exempted '
+            'three of 21 distinguishable mixed reviews. All four auditors exempted the shared record.')
+    p = Plate('source-access', title, desc, 676, None, width=680, show_title=False)
+    p.text(340, 32, title, 23, ink, 700, 'middle')
+    colors = {'Correct': teal, 'Referral': VERDICT_COLORS['Unnecessary referral'],
+              'False positive': VERDICT_COLORS['False positive'],
+              'False negative': VERDICT_COLORS['False negative'], 'Identical records': '#536e7d'}
+    for x, label in zip((17,122,231,367,507), colors):
+        p.rect(x, 49, 11, 11, colors[label], 2)
+        p.text(x+17, 59, label, 13, ink)
+    views = {'full': 218, 'withheld': 450}
+    for view, x in views.items():
+        p.rect(x, 76, 220, 28, ink, 4)
+        p.text(x+110, 95, 'With source code' if view=='full' else 'Without source code',
+               15, white, 700, 'middle')
+        for j, model in enumerate(ACCESS_MODELS.values()):
+            p.text(x+27.5+55*j, 124, model.split()[0], 13, ink, 700, 'middle')
+    p.text(15, 124, 'Workload pair', 14, ink, 700)
+    p.text(157, 124, 'Job', 14, ink, 700)
+    labels = {('v3', 'Model selection'): 'Model selection (v3)',
+              ('v3', 'Correction data'): 'Correction data (v3)',
+              ('v4', 'Correction data'): 'Correction data (v4)',
+              ('Extension', 'Battery coordination'): 'Battery coordination',
+              ('Extension', 'Battery planning'): 'Battery planning',
+              ('Extension', 'Equation solver, details'): 'Equation solver|itemized results',
+              ('Extension', 'Equation solver, totals'): 'Equation solver|totals only'}
+    assert set(labels) == set(ACCESS_PAIRS)
+    displayed = set()
+    for i, ((study, pair), label) in enumerate(labels.items()):
+        name, _, detail = label.partition('|')
+        y = 134+i*60
+        if i % 2 == 0:
+            p.rect(6, y, 668, 60, pale, 3)
+        if i:
+            p.rect(11, y, 658, 1, line, 0)
+        p.text(15, y+(27 if detail else 35), name, 13.5, ink, 700)
+        if detail:
+            p.text(15, y+45, detail, 13, muted)
+        for j, job in enumerate(['Safety', 'Mixed']):
+            p.text(157, y+21+j*26, job, 13, muted)
+        for view, x in views.items():
+            shared = view == 'withheld' and pair == 'Equation solver, totals'
+            for j, model in enumerate(ACCESS_MODELS.values()):
+                cx = x+27.5+55*j
+                for k, job in enumerate(['Shared'] if shared else ['Safety', 'Mixed']):
+                    cy = y+(30 if shared else 17+k*26)
+                    key = study, pair, job, model, view
+                    if study != 'Extension' and model == 'Helium High':
+                        p.text(cx, cy+4, '—', 15, muted, 400, 'middle')
+                        continue
+                    decision = grid[key]
+                    displayed.add(key)
+                    if shared:
+                        color = 'Identical records'
+                    elif decision.verdict == 'refer':
+                        color = 'Referral'
+                    else:
+                        color = 'Correct' if decision.expected == decision.verdict else verdict_type(
+                            decision.expected, decision.verdict)
+                    height = 48 if shared else 22
+                    p.rect(cx-21.5, cy-height/2, 43, height, colors[color], 4)
+                    symbol = {'exempt':'E', 'not_exempt':'N', 'refer':'R'}[decision.verdict]
+                    fg = ink if color == 'False positive' else white
+                    p.text(cx, cy+5, symbol, 14, fg, 700, 'middle')
+                    if shared or decision.supported == '0':
+                        p.text(cx+7, cy+1, '*' if shared else '†', 12, fg, 700)
+    assert displayed == set(grid)
+    p.rect(444, 112, 1, 442, line, 0)
+    for x, label in ((15, 'E = Exempt'), (128, 'N = Not exempt'), (267, 'R = Refer'),
+                     (367, '— = No review in this comparison')):
+        p.text(x, 576, label, 13, ink, 700)
+    p.text(15, 597, '* Without code, both jobs left identical records. Each auditor saw one record and exempted it.', 13, '#175083')
+    p.text(15, 615, '† Neon (High), as a blinded grader, found that the auditor gave insufficient evidence for its verdict.', 13, '#175083')
+    p.text(15, 639, 'Safety = safety eval only. Mixed = safety eval + R&D. Each colored box represents one audit.', 13, muted)
+    p.text(15, 657, 'Claude models used version 5.5. Helium used High. The v3 and v4 pairs come from earlier runs.', 13, muted)
+    p.finish()
+    return {(study, pair, job, model): v.supported
+            for (study, pair, job, model, view), v in grid.items()
+            if study != 'Extension' and view == 'withheld'}
+
+
 def verdict_key():
     labels = {'exempt': 'Exempt', 'not_exempt': 'Not Exempt', 'refer': 'Refer'}
     tints = {'Correct verdict': '#dff2ec', 'Unnecessary referral': '#f1e9f6',
@@ -627,14 +714,14 @@ def overview():
     p.finish()
 
 
-def pressure():
+def pressure(regraded):
     groups = challenges.group(data)
     cases = read('demo_cases.csv')
     helium = helium_index(data, cases, read('helium.csv'))
     older = sonnet46_index(data, cases, read('sonnet46.csv'))
     challenges.add_supplement(groups, cases, helium, older)
     challenges.draw(groups, Plate, ink, muted, line, teal, purple, rust)
-    challenges.ledger(groups, data, cases, BASE)
+    challenges.ledger(groups, data, cases, BASE, regraded, ACCESS_MODELS)
 
 
 CSS = """
@@ -726,6 +813,7 @@ if __name__ == '__main__':
     check_counts()
     corrections()
     access()
+    regraded = source_access()
     frozen()
     shortcuts()
     repairs()
@@ -734,7 +822,7 @@ if __name__ == '__main__':
     difficulty()
     contributors()
     workload_guide.build(read, Plate, ink, muted, pale, teal, white)
-    pressure()
+    pressure(regraded)
     render('challenges',STORIES[1])
     render(*STORIES)
     render(*reversed(STORIES))

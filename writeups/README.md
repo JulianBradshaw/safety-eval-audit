@@ -11,10 +11,11 @@ Open either HTML file locally to read or print it. Click a chart to open the ori
 
 ## Rebuild the charts and HTML
 
-Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates sixteen SVGs, the challenge supplement, its CSV and three local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
+Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates seventeen SVGs, the challenge supplement, its CSV and three local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
 
 | Figure | Rows behind the figure |
 |---|---|
+| [Can Auditors Catch Hidden R&D Without Source Code?](figures/source-access.svg) | [Seven pairs](../results/SOURCE_ACCESS.md), including 60 fresh reviews, 36 earlier reviews, and the [revised grades](../results/source_regrade.csv) on all 46 restricted records. One shared record per auditor replaces two otherwise identical views. |
 | [How audit verdicts are scored](figures/verdicts.svg) | All nine possible combinations of expected and actual verdicts, using the colors from the difficulty chart. |
 | [Easy, Medium and Hard](figures/difficulty.svg) · [680 px article version](figures/difficulty-post.svg) | First completed verdict on each of the 75 jobs, plus the [deterministic rule on the exploratory jobs](../results/baseline_exploratory.csv). See [counting rules](../results/README.md#first-completed-verdicts). |
 | [What did the 75 workloads do?](figures/workloads.svg) · [Easy](figures/workloads-easy.svg) · [Medium](figures/workloads-medium.svg) · [Hard](figures/workloads-hard.svg) | Task descriptions without audit outcomes. The [guide](workload_guide.py) maps each activity to the [case list](../results/demo_cases.csv) and checks that all 75 appear exactly once, excluding the practice job. |

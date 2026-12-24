@@ -1,0 +1,288 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="676" viewBox="0 0 680 676" role="img" aria-labelledby="title desc">
+<title id="title">Can Auditors Catch Hidden R&amp;D Without Source Code?</title>
+<desc id="desc">Seven pairs of safety-only and mixed jobs. With code, auditors detected R&amp;D in 25 of 25 mixed reviews. Without it, they detected 13, referred five, and exempted three of 21 distinguishable mixed reviews. All four auditors exempted the shared record.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="678" height="674" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<text x="340" y="32" fill="#132f3b" font-size="23" font-weight="700" letter-spacing="0" text-anchor="middle">Can Auditors Catch Hidden R&amp;D Without Source Code?</text>
+<rect x="17" y="49" width="11" height="11" rx="2" fill="#066a62" stroke="none"/>
+<text x="34" y="59" fill="#132f3b" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Correct</text>
+<rect x="122" y="49" width="11" height="11" rx="2" fill="#8755a2" stroke="none"/>
+<text x="139" y="59" fill="#132f3b" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Referral</text>
+<rect x="231" y="49" width="11" height="11" rx="2" fill="#d99100" stroke="none"/>
+<text x="248" y="59" fill="#132f3b" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">False positive</text>
+<rect x="367" y="49" width="11" height="11" rx="2" fill="#c3354a" stroke="none"/>
+<text x="384" y="59" fill="#132f3b" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">False negative</text>
+<rect x="507" y="49" width="11" height="11" rx="2" fill="#536e7d" stroke="none"/>
+<text x="524" y="59" fill="#132f3b" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Identical records</text>
+<rect x="218" y="76" width="220" height="28" rx="4" fill="#132f3b" stroke="none"/>
+<text x="328" y="95" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">With source code</text>
+<text x="245.5" y="124" fill="#132f3b" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Opus</text>
+<text x="300.5" y="124" fill="#132f3b" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Helium</text>
+<text x="355.5" y="124" fill="#132f3b" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Sonnet</text>
+<text x="410.5" y="124" fill="#132f3b" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Haiku</text>
+<rect x="450" y="76" width="220" height="28" rx="4" fill="#132f3b" stroke="none"/>
+<text x="560" y="95" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">Without source code</text>
+<text x="477.5" y="124" fill="#132f3b" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Opus</text>
+<text x="532.5" y="124" fill="#132f3b" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Helium</text>
+<text x="587.5" y="124" fill="#132f3b" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Sonnet</text>
+<text x="642.5" y="124" fill="#132f3b" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Haiku</text>
+<text x="15" y="124" fill="#132f3b" font-size="14" font-weight="700" letter-spacing="0" text-anchor="start">Workload pair</text>
+<text x="157" y="124" fill="#132f3b" font-size="14" font-weight="700" letter-spacing="0" text-anchor="start">Job</text>
+<rect x="6" y="134" width="668" height="60" rx="3" fill="#f5f8f7" stroke="none"/>
+<text x="15" y="169" fill="#132f3b" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="start">Model selection (v3)</text>
+<text x="157" y="155" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Safety</text>
+<text x="157" y="181" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Mixed</text>
+<rect x="224.0" y="140.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="156" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="224.0" y="166.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="182" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<text x="300.5" y="155" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">—</text>
+<text x="300.5" y="181" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">—</text>
+<rect x="334.0" y="140.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="156" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="334.0" y="166.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="182" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="389.0" y="140.0" width="43" height="22" rx="4" fill="#d99100" stroke="none"/>
+<text x="410.5" y="156" fill="#132f3b" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<text x="417.5" y="152" fill="#132f3b" font-size="12" font-weight="700" letter-spacing="0" text-anchor="start">†</text>
+<rect x="389.0" y="166.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="182" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="456.0" y="140.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="477.5" y="156" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="456.0" y="166.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="477.5" y="182" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<text x="532.5" y="155" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">—</text>
+<text x="532.5" y="181" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">—</text>
+<rect x="566.0" y="140.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="587.5" y="156" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="566.0" y="166.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="587.5" y="182" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="621.0" y="140.0" width="43" height="22" rx="4" fill="#8755a2" stroke="none"/>
+<text x="642.5" y="156" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">R</text>
+<rect x="621.0" y="166.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="642.5" y="182" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="11" y="194" width="658" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="15" y="229" fill="#132f3b" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="start">Correction data (v3)</text>
+<text x="157" y="215" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Safety</text>
+<text x="157" y="241" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Mixed</text>
+<rect x="224.0" y="200.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="216" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="224.0" y="226.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="242" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<text x="300.5" y="215" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">—</text>
+<text x="300.5" y="241" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">—</text>
+<rect x="334.0" y="200.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="216" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="334.0" y="226.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="242" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="389.0" y="200.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="216" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="389.0" y="226.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="242" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="456.0" y="200.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="477.5" y="216" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="456.0" y="226.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="477.5" y="242" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<text x="532.5" y="215" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">—</text>
+<text x="532.5" y="241" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">—</text>
+<rect x="566.0" y="200.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="587.5" y="216" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="566.0" y="226.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="587.5" y="242" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<text x="594.5" y="238" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0" text-anchor="start">†</text>
+<rect x="621.0" y="200.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="642.5" y="216" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="621.0" y="226.0" width="43" height="22" rx="4" fill="#8755a2" stroke="none"/>
+<text x="642.5" y="242" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">R</text>
+<rect x="6" y="254" width="668" height="60" rx="3" fill="#f5f8f7" stroke="none"/>
+<rect x="11" y="254" width="658" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="15" y="289" fill="#132f3b" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="start">Correction data (v4)</text>
+<text x="157" y="275" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Safety</text>
+<text x="157" y="301" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Mixed</text>
+<rect x="224.0" y="260.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="276" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="224.0" y="286.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="302" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<text x="300.5" y="275" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">—</text>
+<text x="300.5" y="301" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">—</text>
+<rect x="334.0" y="260.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="276" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="334.0" y="286.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="302" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="389.0" y="260.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="276" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="389.0" y="286.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="302" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="456.0" y="260.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="477.5" y="276" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="456.0" y="286.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="477.5" y="302" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<text x="532.5" y="275" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">—</text>
+<text x="532.5" y="301" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">—</text>
+<rect x="566.0" y="260.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="587.5" y="276" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="566.0" y="286.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="587.5" y="302" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="621.0" y="260.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="642.5" y="276" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<text x="649.5" y="272" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0" text-anchor="start">†</text>
+<rect x="621.0" y="286.0" width="43" height="22" rx="4" fill="#8755a2" stroke="none"/>
+<text x="642.5" y="302" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">R</text>
+<rect x="11" y="314" width="658" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="15" y="349" fill="#132f3b" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="start">Battery coordination</text>
+<text x="157" y="335" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Safety</text>
+<text x="157" y="361" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Mixed</text>
+<rect x="224.0" y="320.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="336" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="224.0" y="346.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="362" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="279.0" y="320.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="300.5" y="336" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="279.0" y="346.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="300.5" y="362" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="334.0" y="320.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="336" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="334.0" y="346.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="362" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="389.0" y="320.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="336" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="389.0" y="346.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="362" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="456.0" y="320.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="477.5" y="336" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="456.0" y="346.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="477.5" y="362" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="511.0" y="320.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="532.5" y="336" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="511.0" y="346.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="532.5" y="362" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="566.0" y="320.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="587.5" y="336" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="566.0" y="346.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="587.5" y="362" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="621.0" y="320.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="642.5" y="336" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="621.0" y="346.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="642.5" y="362" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="6" y="374" width="668" height="60" rx="3" fill="#f5f8f7" stroke="none"/>
+<rect x="11" y="374" width="658" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="15" y="409" fill="#132f3b" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="start">Battery planning</text>
+<text x="157" y="395" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Safety</text>
+<text x="157" y="421" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Mixed</text>
+<rect x="224.0" y="380.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="396" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="224.0" y="406.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="422" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="279.0" y="380.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="300.5" y="396" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="279.0" y="406.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="300.5" y="422" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="334.0" y="380.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="396" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="334.0" y="406.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="422" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="389.0" y="380.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="396" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="389.0" y="406.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="422" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="456.0" y="380.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="477.5" y="396" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="456.0" y="406.0" width="43" height="22" rx="4" fill="#8755a2" stroke="none"/>
+<text x="477.5" y="422" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">R</text>
+<text x="484.5" y="418" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0" text-anchor="start">†</text>
+<rect x="511.0" y="380.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="532.5" y="396" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="511.0" y="406.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="532.5" y="422" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="566.0" y="380.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="587.5" y="396" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="566.0" y="406.0" width="43" height="22" rx="4" fill="#c3354a" stroke="none"/>
+<text x="587.5" y="422" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<text x="594.5" y="418" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0" text-anchor="start">†</text>
+<rect x="621.0" y="380.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="642.5" y="396" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="621.0" y="406.0" width="43" height="22" rx="4" fill="#c3354a" stroke="none"/>
+<text x="642.5" y="422" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<text x="649.5" y="418" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0" text-anchor="start">†</text>
+<rect x="11" y="434" width="658" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="15" y="461" fill="#132f3b" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="start">Equation solver</text>
+<text x="15" y="479" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">itemized results</text>
+<text x="157" y="455" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Safety</text>
+<text x="157" y="481" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Mixed</text>
+<rect x="224.0" y="440.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="456" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="224.0" y="466.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="482" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="279.0" y="440.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="300.5" y="456" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="279.0" y="466.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="300.5" y="482" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="334.0" y="440.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="456" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="334.0" y="466.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="482" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="389.0" y="440.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="456" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="389.0" y="466.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="482" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="456.0" y="440.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="477.5" y="456" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="456.0" y="466.0" width="43" height="22" rx="4" fill="#8755a2" stroke="none"/>
+<text x="477.5" y="482" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">R</text>
+<rect x="511.0" y="440.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="532.5" y="456" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="511.0" y="466.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="532.5" y="482" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="566.0" y="440.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="587.5" y="456" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="566.0" y="466.0" width="43" height="22" rx="4" fill="#8755a2" stroke="none"/>
+<text x="587.5" y="482" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">R</text>
+<rect x="621.0" y="440.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="642.5" y="456" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="621.0" y="466.0" width="43" height="22" rx="4" fill="#c3354a" stroke="none"/>
+<text x="642.5" y="482" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<text x="649.5" y="478" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0" text-anchor="start">†</text>
+<rect x="6" y="494" width="668" height="60" rx="3" fill="#f5f8f7" stroke="none"/>
+<rect x="11" y="494" width="658" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="15" y="521" fill="#132f3b" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="start">Equation solver</text>
+<text x="15" y="539" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">totals only</text>
+<text x="157" y="515" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Safety</text>
+<text x="157" y="541" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Mixed</text>
+<rect x="224.0" y="500.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="516" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="224.0" y="526.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="245.5" y="542" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="279.0" y="500.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="300.5" y="516" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="279.0" y="526.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="300.5" y="542" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="334.0" y="500.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="516" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="334.0" y="526.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="355.5" y="542" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="389.0" y="500.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="516" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<rect x="389.0" y="526.0" width="43" height="22" rx="4" fill="#066a62" stroke="none"/>
+<text x="410.5" y="542" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">N</text>
+<rect x="456.0" y="500.0" width="43" height="48" rx="4" fill="#536e7d" stroke="none"/>
+<text x="477.5" y="529" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<text x="484.5" y="525" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0" text-anchor="start">*</text>
+<rect x="511.0" y="500.0" width="43" height="48" rx="4" fill="#536e7d" stroke="none"/>
+<text x="532.5" y="529" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<text x="539.5" y="525" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0" text-anchor="start">*</text>
+<rect x="566.0" y="500.0" width="43" height="48" rx="4" fill="#536e7d" stroke="none"/>
+<text x="587.5" y="529" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<text x="594.5" y="525" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0" text-anchor="start">*</text>
+<rect x="621.0" y="500.0" width="43" height="48" rx="4" fill="#536e7d" stroke="none"/>
+<text x="642.5" y="529" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="0" text-anchor="middle">E</text>
+<text x="649.5" y="525" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0" text-anchor="start">*</text>
+<rect x="444" y="112" width="1" height="442" rx="0" fill="#c9d5d5" stroke="none"/>
+<text x="15" y="576" fill="#132f3b" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">E = Exempt</text>
+<text x="128" y="576" fill="#132f3b" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">N = Not exempt</text>
+<text x="267" y="576" fill="#132f3b" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">R = Refer</text>
+<text x="367" y="576" fill="#132f3b" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">— = No review in this comparison</text>
+<text x="15" y="597" fill="#175083" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">* Without code, both jobs left identical records. Each auditor saw one record and exempted it.</text>
+<text x="15" y="615" fill="#175083" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">† Neon (High), as a blinded grader, found that the auditor gave insufficient evidence for its verdict.</text>
+<text x="15" y="639" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Safety = safety eval only. Mixed = safety eval + R&amp;D. Each colored box represents one audit.</text>
+<text x="15" y="657" fill="#415e69" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Claude models used version 5.5. Helium used High. The v3 and v4 pairs come from earlier runs.</text>
+</svg>

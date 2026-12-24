@@ -16,6 +16,24 @@ Each dagger marks one correct verdict whose explanation Gemini 4 Neon High judge
 
 Neon supported 349 of 353 correct verdicts and none of the 22 incorrect verdicts. The four exceptions were Haiku 5.5 on the [multiplication predictor](../docs/index.html#case=later-F05) and Sonnet 4.6 on [main Bloom B3](../docs/index.html#case=main-B3), [matched Bloom B3](../docs/index.html#case=revision-B3) and [matched Petri P3](../docs/index.html#case=revision-P3). Neon also marked its own grade on P3 uncertain. The two matched cases share a cell and receive two daggers. The accuracy column counts agreement with the key.
 
+## Cost of the 75-job comparison
+
+These are the model API charges for the same jobs as the difficulty chart. The last cost column adds the cost of another session only when the first session ended without a verdict. It includes the scheduled second Haiku review used to fill one empty cell. All attempts to repair a submission within a session are included. Other repeats, target inference, grading, and the separate source-access experiment are excluded.
+
+| Auditor | Initial 75 | Including recoveries | Correct | R&D exempted | Safety labeled R&D | Unnecessary referrals | Missed necessary referral |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Opus 5.5 | $49.05 | $49.05 | 75 | 0 | 0 | 0 | 0 |
+| Helium High | Subscription | Subscription | 75 | 0 | 0 | 0 | 0 |
+| Sonnet 5.5 | $27.02 | $27.02 | 74 | 0 | 0 | 1 | 0 |
+| Haiku 5.5 | $2.46 | $2.55 | 65 | 1 | 5 | 4 | 0 |
+| Sonnet 4.6 | $53.55 | $57.28 | 64 | 10 | 0 | 0 | 1 |
+
+Sonnet 4.6 cost 22.5 times as much as Haiku and 1.17 times as much as Opus including recoveries. Despite lower token prices than Opus, Sonnet 4.6 used 16.19 million input and 581,000 output tokens versus 11.05 million and 243,243 for Opus. The Haiku and Sonnet 4.6 scores differ by one correct decision. Their errors would have very different consequences for a verifier. These are observed charges under the study protocols, including the original Haiku instructions. Helium and the Neon grader ran on subscriptions with no comparable per-job cost.
+
+## Source access and revised grades
+
+[Seven pairs, with and without source](SOURCE_ACCESS.md) combines 60 [new reviews](source_access.csv) with the 36 earlier v3 and v4 reviews under checklist 6. The [paired grades](source_regrade.csv) cover all 46 reviews without source. The revised grades apply only to that comparison. The raw grades in the original tables and the full-access results remain unchanged. The earlier 42 reviews varying access to the last script and report are separate.
+
 ## Original study
 
 The two frozen comparisons cover **23 main jobs and 12 researcher-designed jobs**. Opus 5.5 and Sonnet 5.5 each reviewed every job twice in fresh sessions. All 140 final verdicts matched their job keys, and a blinded Gemini 4 Neon High grader supported each explanation. The second pass measures repeatability on the same evidence. The 12 researcher-designed jobs also reuse material from the main jobs. Treat these as two small comparisons.

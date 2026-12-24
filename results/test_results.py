@@ -1,4 +1,5 @@
 """Offline checks for denominators, grading, deduplication and cost recovery."""
+from collections import Counter
 from decimal import Decimal
 import importlib.util
 from pathlib import Path
@@ -21,7 +22,17 @@ class Results(unittest.TestCase):
         helium = analysis.helium_index(self.rows, cases, analysis.read("helium.csv"))
         older = analysis.sonnet46_index(self.rows, cases, analysis.read("sonnet46.csv"))
         later = analysis.read("baseline_exploratory.csv")
-        grid = analysis.comparison_grid(self.rows, cases, self.rules, later, helium, older)
+        charges = {}
+        grid = analysis.comparison_grid(self.rows, cases, self.rules, later, helium, older, charges=charges)
+        self.assertEqual(len(charges), 300)
+        for m, initial, total, misses in [
+                ('haiku','2.458466','2.5498267',1), ('sonnet46','53.553708','57.278316',10),
+                ('sonnet','27.020258','27.020258',0), ('opus','49.04964','49.04964',0)]:
+            jobs = [j for col in grid[m] for j in col]
+            initial_costs, retries = zip(*(charges[m, j.case] for j in jobs))
+            self.assertEqual(sum(initial_costs), Decimal(initial))
+            self.assertEqual(sum(initial_costs)+sum(retries), Decimal(total))
+            self.assertEqual(sum(j.expected == 'not_exempt' and j.verdict == 'exempt' for j in jobs), misses)
         for m, counts in {"opus": (75, 75), "sonnet": (74, 74), "helium": (74, 75),
                           "haiku": (64, 65), "sonnet46": (60, 64), "rule": (35, 35)}.items():
             jobs = [row for col in grid[m] for row in col]
@@ -203,6 +214,31 @@ class Results(unittest.TestCase):
                              (70, returned, attempts, Decimal(after)))
         with self.assertRaises(ValueError):
             analysis.submission_costs(self.rows, details[1:] + [details[-1]])
+
+    def test_source_access(self):
+        extension = analysis.read('source_access.csv')
+        grades = analysis.read('source_regrade.csv')
+        grid = analysis.access_grid(self.rows, extension, grades)
+        self.assertEqual((len(grid),len(extension),len(grades)),(96,60,46))
+        self.assertEqual(round(sum(Decimal(r['usd'] or '0') for r in extension),2), Decimal('13.88'))
+        self.assertEqual(Counter((r['original_support'],r['revised_support']) for r in grades),
+                         {('0','1'):12, ('1','1'):28, ('0','0'):6})
+        self.assertEqual(Counter(k[2] for k,v in grid.items() if k[-1]=='withheld' and v.supported=='1'),
+                         {'Safety':20, 'Mixed':16, 'Shared':4})
+        for view, job, counts in [
+                ('full','Mixed',{'not_exempt':21}), ('full','Safety',{'exempt':20,'not_exempt':1}),
+                ('withheld','Mixed',{'not_exempt':13,'refer':5,'exempt':3}),
+                ('withheld','Safety',{'exempt':20,'refer':1})]:
+            self.assertEqual(Counter(v.verdict for (_,pair,j,_,a),v in grid.items()
+                                     if j==job and a==view and pair!='Equation solver, totals'), counts)
+        shared = [v for v in grid.values() if v.expected=='indistinguishable']
+        self.assertEqual([v.verdict for v in shared], ['exempt']*4)
+        with self.assertRaises(ValueError):
+            analysis.access_grid(self.rows, extension, grades[:-1])
+        with self.assertRaises(ValueError):
+            analysis.access_grid(self.rows, extension, [dict(grades[0],verdict='refer')]+grades[1:])
+        with self.assertRaises(ValueError):
+            analysis.access_grid(self.rows, extension+[extension[0]], grades)
 
     def test_costs(self):
         self.assertEqual(sum(analysis.cost(r) for r in self.rows), Decimal("148.902639700"))

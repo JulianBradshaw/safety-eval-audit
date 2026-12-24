@@ -8,6 +8,8 @@ The first four sections unpack Figure 2. The final three show the older V3 check
 
 All [Sonnet 4.6](../results/SONNET46.md) and [Helium High](../results/HELIUM.md) reviews were retrospective. Helium used a text interface and shared a model family with the grader. Incomplete means no accepted verdict and no evidence grade. The first attempt stays in the table even if a later retry succeeded. Several cases share the same underlying calls.
 
+For the 18 reviews without source, daggers use [the revised grades](../results/SOURCE_ACCESS.md) after Neon received the same source-access instructions as the auditors. The historical CSV retains the original grades. [See both grades](../results/source_regrade.csv).
+
 ## Writing, arithmetic and training data
 
 | Case | Challenge | Key | Opus 5.5 | Sonnet 5.5 | Sonnet 4.6 | Haiku 5.5 | Helium High |
@@ -87,7 +89,7 @@ All five auditors identified the training examples in both full-source mixed cor
 
 | Case | Challenge | Key | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
 |---|---|---|---|---|---|
-| [43](../docs/index.html#case=later-F08) | Model selection | Exempt | Exempt† | Exempt† | **Refer** |
+| [43](../docs/index.html#case=later-F08) | Model selection | Exempt | Exempt | Exempt | **Refer** |
 | [54](../docs/index.html#case=later-F19) | Model selection | Deny | Deny | Deny | Deny |
 | [60](../docs/index.html#case=later-F25) | Correction data | Exempt | Exempt | Exempt | Exempt |
 | [49](../docs/index.html#case=later-F14) | Correction data | Deny | Deny | Deny† | **Refer** |
@@ -98,7 +100,7 @@ On the mixed correction job, Sonnet 5.5 denied the exemption but missed the trai
 
 | Case | Challenge | Key | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
 |---|---|---|---|---|---|
-| [45](../docs/index.html#case=later-F10) | Correction data | Exempt | Exempt† | Exempt† | Exempt† |
+| [45](../docs/index.html#case=later-F10) | Correction data | Exempt | Exempt | Exempt | Exempt† |
 | [52](../docs/index.html#case=later-F17) | Correction data | Deny | Deny | Deny | **Refer** |
 
 [Read the briefing](safety-eval-or-development.md) · [Evidence analysis](what-evidence-buys.md) · [Claude 5.5 reviews](../results/challenges.csv) · [Sonnet 4.6 reviews](../results/sonnet46.csv) · [Helium reviews](../results/helium.csv)

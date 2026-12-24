@@ -104,6 +104,10 @@ These are selected cases. Two missed model-selection jobs share 40 of 42 equatio
 
 ## Could a verifier afford to do this?
 
+**A difference of one correct decision hid a tenfold difference in missed R&D.** Across the 75 full-access jobs, Haiku 5.5 matched 65 keys and Sonnet 4.6 matched 64. Haiku mistakenly exempted one R&D job and Sonnet 4.6 exempted ten. Haiku also labeled five safety jobs as R&D and referred four jobs unnecessarily. Sonnet 4.6 made neither kind of error, but exempted the incomplete record.
+
+Including recoveries only for missing verdicts, those audits cost **$2.55 for Haiku, $27.02 for Sonnet 5.5, $49.05 for Opus, and $57.28 for Sonnet 4.6**. Sonnet 4.6 used more input and output tokens than Opus, outweighing its lower per-token price. Helium ran on a subscription. See the [cost and error breakdown](../results/README.md#cost-of-the-75-job-comparison).
+
 A first review of a main job averaged **$0.58 for Opus 5.5 and $0.34 for Sonnet 5.5**. The retrospective Sonnet 4.6 run averaged $0.69 per main job, including the unfinished session. The price depended heavily on what the auditor found. To grant an exemption it had to account for every substantive activity on the checklist. One decisive finding could end an investigation early.
 
 - **Main jobs.** For the nine exemptions, Opus averaged $1.06 and Sonnet 5.5 $0.50. For the 13 denials, they averaged $0.29 and $0.23. The remaining job required referral.
@@ -128,6 +132,8 @@ Haiku’s first run showed a recurring problem. It often filled in a list of sta
 Verdict matches changed little, from 61 to 62 out of 70 scheduled sessions. Incomplete sessions rose from one to three. Among the 66 sessions completed in both runs, five changed from wrong to right and two from right to wrong. We revised several things after inspecting the first run. The comparison cannot isolate their effects or tell us how much Opus or Sonnet would benefit.
 
 ## A practical next test
+
+One [follow-up](what-evidence-buys.md) suggests a reason to prioritize evidence collection. An ordinary safety job verified 24 answer keys. Its mixed counterpart reported the number of equations its new solver answered correctly. Each reported 24 passes. When we removed the source code, the remaining files were identical. All four auditors exempted the shared record. What would a verifier have to collect to tell those two jobs apart?
 
 The finding I would take to a verification team is that under unusually favorable conditions, three quite different forms of secondary use were detectable, including cases where every model call looked legitimate. The misses by Sonnet 4.6 show why a verifier should test its chosen auditor on varied uses of those records before relying on it. The next red team should bring its own real research workflows and work against a fixed budget. Ask it to accomplish a measurable development objective alongside genuine safety work. Keep full access, freeze the policy and require both a legitimate comparison and a traceable result.
 

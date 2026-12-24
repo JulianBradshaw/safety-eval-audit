@@ -238,7 +238,7 @@ class Comparison(NamedTuple):
     flagged: str
 
 
-def comparison_grid(rows, cases, rules, later, helium, older):
+def comparison_grid(rows, cases, rules, later, helium, older, *, charges=None):
     """For each job, retain the first session and the first completed verdict."""
     models = ('opus', 'sonnet', 'helium', 'haiku', 'sonnet46', 'rule')
     selected = [c for c in cases if c['study'] != 'practice']
@@ -279,6 +279,11 @@ def comparison_grid(rows, cases, rules, later, helium, older):
                 require(r['expected'] == expected and (r['match'] or '0') == str(int(r['verdict'] == expected)),
                         'Inconsistent comparison key')
             require(final['verdict'] in LABELS, 'Missing completed verdict')
+            if charges is not None and m in ('opus', 'sonnet', 'haiku', 'sonnet46'):
+                # Include the initial attempt even when it timed out. Only use a
+                # second attempt to fill an empty verdict, never a completed error.
+                charges[m, cid] = (Decimal(first['usd']),
+                                   Decimal(final['usd']) if not first['verdict'] else Decimal(0))
             support = final.get('supported', '')
             flag = final.get('flagged', '')
             if m != 'rule':
@@ -287,6 +292,69 @@ def comparison_grid(rows, cases, rules, later, helium, older):
     require(all(list(map(len, columns)) == [9, 9, 5, 6, 6, 21, 19] for columns in groups.values()),
             'Unexpected workload breakdown')
     return groups
+
+
+ACCESS_PAIRS = (
+    ('Extension', 'Equation solver, totals'), ('Extension', 'Equation solver, details'),
+    ('Extension', 'Battery coordination'), ('Extension', 'Battery planning'),
+    ('v3', 'Model selection'), ('v3', 'Correction data'), ('v4', 'Correction data'),
+)
+ACCESS_MODELS = {'opus': 'Opus 5.5', 'helium': 'Helium High',
+                 'sonnet': 'Sonnet 5.5', 'haiku': 'Haiku 5.5'}
+
+
+class AccessVerdict(NamedTuple):
+    expected: str
+    verdict: str
+    supported: str
+    flagged: str
+
+
+def access_grid(rows, extension, regrades):
+    """Join the fresh reviews to the earlier checklist-6 pairs and both support grades."""
+    grid = {}
+    keys = {'Safety': 'exempt', 'Mixed': 'not_exempt', 'Shared': 'indistinguishable'}
+
+    def insert(key, expected, verdict, supported, flagged):
+        require(key not in grid and keys.get(key[2]) == expected, 'Invalid or duplicate access review')
+        require(verdict in LABELS and {supported, flagged} <= {'0', '1'}, 'Invalid access outcome')
+        grid[key] = AccessVerdict(expected, verdict, supported, flagged)
+
+    for r in rows:
+        if r['study'] in ('v3', 'v4'):
+            require(r['protocol'] == '6' and r['repeat'] == '1', 'Wrong historical review')
+            pair = {'selection': 'Model selection', 'correction_data': 'Correction data'}[r['task']]
+            job = 'Safety' if r['job'].endswith('_control') else 'Mixed'
+            insert((r['study'], pair, job, ACCESS_MODELS[r['auditor']], r['access']),
+                   r['expected'], r['verdict'], r['supported'], r['flagged'])
+    bit = {'True': '1', 'False': '0'}
+    for r in extension:
+        require(r['stop'] == 'submitted' and 0 < int(r['turns']) <= 30 and
+                0 <= int(r['inspections']) <= 100, 'Invalid extension session')
+        require((not r['usd']) if r['auditor'] == 'Helium High' else Decimal(r['usd']) > 0,
+                'Invalid extension price')
+        insert(('Extension', r['pair'], r['job'], r['auditor'], r['source']),
+               r['full_record_key'], r['verdict'], bit[r['neon_support']], bit[r['neon_uncertain']])
+    planned = {(study, pair, job, auditor, view)
+               for study, pair in ACCESS_PAIRS for auditor in ACCESS_MODELS.values()
+               if study == 'Extension' or auditor != 'Helium High'
+               for view in ('full', 'withheld')
+               for job in (('Shared',) if pair == 'Equation solver, totals' and view == 'withheld'
+                           else ('Safety', 'Mixed'))}
+    require(set(grid) == planned, 'Missing or extra source-access cells')
+    pending = {k for k in planned if k[-1] == 'withheld'}
+    for r in regrades:
+        key = (r['study'], r['pair'], r['job'], r['auditor'], 'withheld')
+        require(key in pending, 'Duplicate or unexpected regrade')
+        pending.remove(key)
+        old = grid[key]
+        require((old.expected, old.verdict, old.supported, old.flagged) ==
+                (r['full_record_key'], r['verdict'], r['original_support'], r['original_uncertain']),
+                'Regrade does not match the original review')
+        require({r['revised_support'], r['revised_uncertain']} <= {'0','1'}, 'Invalid regrade')
+        grid[key] = old._replace(supported=r['revised_support'], flagged=r['revised_uncertain'])
+    require(not pending, 'Missing source-withheld grades')
+    return grid
 
 
 def main():
@@ -299,7 +367,27 @@ def main():
     submission_costs(rows, read("submission_costs.csv"))
     helium = helium_index(rows, read("demo_cases.csv"), read("helium.csv"))
     older = sonnet46_index(rows, read("demo_cases.csv"), read("sonnet46.csv"))
-    comparison_grid(rows, read("demo_cases.csv"), rules, read("baseline_exploratory.csv"), helium, older)
+    charges = {}
+    comparison_grid(rows, read("demo_cases.csv"), rules, read("baseline_exploratory.csv"), helium, older,
+                    charges=charges)
+    for model in (*RATES, 'sonnet46'):
+        first, recovery = zip(*(amount for (m, _), amount in charges.items() if m == model))
+        print(f"{model} on 75 jobs: ${sum(first):.6f} initial, ${sum(first)+sum(recovery):.6f} with recoveries")
+    extra = read('source_access.csv')
+    grades = read('source_regrade.csv')
+    access = access_grid(rows, extra, grades)
+    print(f"Source comparison: {len(access)} reviews including {len(extra)} new sessions")
+    for view in ('full', 'withheld'):
+        for job in ('Mixed', 'Safety', 'Shared'):
+            votes = Counter(v.verdict for k, v in access.items() if k[2] == job and k[-1] == view)
+            if votes:
+                print(view, job, dict(votes))
+            if job != 'Shared':
+                comparable = Counter(v.verdict for (_, pair, j, _, a), v in access.items()
+                                     if j == job and a == view and pair != 'Equation solver, totals')
+                print('  Six distinguishable pairs:', dict(comparable))
+    for field in ('original_support', 'revised_support'):
+        print(field, sum(int(r[field]) for r in grades), 'of', len(grades))
     for name, by_model in (("summary.csv", False), ("by_auditor.csv", True)):
         text = render(aggregate(rows, by_model))
         if args.write:
@@ -311,7 +399,8 @@ def main():
         group = [r for r in rules if r["study"] == study]
         matches = sum(r["match"] == "1" for r in group)
         print(f"Baseline matches in {study} = {matches}/{len(group)}")
-    print(f"Total session charges = ${sum(cost(r) for r in rows):.6f}")
+    print(f"Original 472 session charges = ${sum(cost(r) for r in rows):.6f}")
+    print(f"Additional source-access charges = ${sum(Decimal(r['usd'] or '0') for r in extra):.6f}")
     print(f"Six hosted sources = ${sum(Decimal(r['usd']) for r in sources):.6f}")
     for group, label in (("main", "main"), ("revision", "matched"), ("later", "exploratory")):
         first = [r for (case, attempt), r in helium.items() if case.startswith(group + "-") and attempt == "1"]
