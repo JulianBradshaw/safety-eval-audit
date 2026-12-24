@@ -49,7 +49,7 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
     def notes(p, y, detailed):
         p.rect(11, y, 658, 1, line, 0)
         note = ('† Neon (High), as a blinded grader, found insufficient evidence for this verdict.' if detailed else
-                '† Neon (High), as a blinded grader, found insufficient evidence for a correct verdict (one per †).')
+                '† Neon (High), as a blinded grader, found insufficient evidence for a correct or unscored verdict (one per †).')
         p.text(14, y+17, note, 12, BLUE)
         p.text(14, y+34, 'Gray means the remaining records were identical for both jobs. Each auditor gave one verdict per pair.', 12, GRAY)
         p.text(14, y+51, 'Safety = safety eval only. Mixed = safety eval + R&D. Gray decisions are unscored.', 12, muted)
@@ -135,12 +135,23 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
             if hard:
                 d = grid['Extension','Equation solver, totals','Shared',model,'withheld']
                 assert d.verdict == 'exempt'
-                shared_box(p, 540, top+10, 118, 25, 'Exempt')
+                shared_box(p, 540, top+10, 118, 25, 'Exempt', d.supported=='0')
                 count += 1
             else:
-                votes = Counter(medium[p,'neither',model,'Shared'].verdict for p in MEDIUM)
-                label = {(2,0):'2 referrals', (1,1):'1 referral, 1 not exempt'}[votes['refer'],votes['not_exempt']]
-                shared_box(p, 532, top+10, 134, 25, label)
+                decisions = [medium[p,'neither',model,'Shared'] for p in MEDIUM]
+                votes = Counter(d.verdict for d in decisions)
+                assert votes['refer'] + votes['not_exempt'] == 2
+                parts = []
+                for verdict, word in [('refer','referral'), ('not_exempt','not exempt')]:
+                    if votes[verdict]:
+                        marks = '†' * sum(d.verdict == verdict and d.supported == '0' for d in decisions)
+                        parts.append(f"{votes[verdict]} {word}{'s' if votes[verdict]>1 else ''}{marks}")
+                if len(parts) == 1:
+                    shared_box(p, 540, top+10, 118, 25, parts[0])
+                else:
+                    p.rect(540, top+4, 118, 37, GRAY, 4)
+                    for i, part in enumerate(parts):
+                        p.text(599, top+19+i*15, part, 12.5, white, 700, 'middle')
                 count += 2
         divider(p, y+66, y+88+45*len(names))
     assert count == 150
