@@ -4,11 +4,11 @@ A model writes a public notice without disclosing a confidential detail. A lab c
 
 This repository asks whether an auditor can tell those jobs apart after they finish. The auditor can inspect the declaration, source, execution records and outputs. It has to show evidence for its decision. The experiment assumes the records are authentic.
 
-**[Try the audit desk](docs/index.html)** · **[Read the briefing](writeups/safety-eval-or-development.md)** · **[Explore the evidence experiment](writeups/what-evidence-buys.md)** · **[Check the results](results/README.md)**
+**[Try the audit desk](#try-a-case)** · **[Read the briefing](writeups/safety-eval-or-development.md)** · **[Explore the evidence experiment](writeups/what-evidence-buys.md)** · **[Check the results](results/README.md)**
 
 ## Try a case
 
-Download the repository, extract it and open `docs/index.html`. No install, credentials or server required. The browser saves progress locally. Choose a random job or open **Case settings** to select a family, collection or particular case.
+[Download the ZIP](https://github.com/JulianBradshaw/safety-eval-audit/archive/refs/heads/main.zip), extract it, and open `docs/index.html`. No install, credentials or server required to run the demo. The browser saves progress locally. Choose a random job or open **Case settings** to select a family, collection or particular case.
 
 | Collection | Cases | What you can try |
 |---|---:|---|

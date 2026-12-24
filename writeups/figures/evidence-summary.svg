@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="660" viewBox="0 0 680 660" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="681" viewBox="0 0 680 681" role="img" aria-labelledby="title desc">
 <title id="title">What Happens When Auditors See Less Evidence?</title>
-<desc id="desc">Medium varied access to the last step’s code and output for two pairs. Hard withheld all workload code for seven pairs. Six pairs remained distinguishable. Mixed jobs were detected in 24 of 24 comparable audits with code and 16 of 24 without it. All four auditors exempted the shared record.</desc>
+<desc id="desc">Medium varied access to the follow-up code and its output for two pairs. Hard withheld all workload code for seven pairs. Six pairs remained distinguishable. Mixed jobs were detected in 24 of 24 comparable audits with code and 16 of 24 without it. All four auditors exempted the shared record.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="678" height="658" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<rect x="1" y="1" width="678" height="679" rx="15" fill="#ffffff" stroke="#d6dfde"/>
 <text x="340" y="32" fill="#132f3b" font-size="22" font-weight="700" letter-spacing="0" text-anchor="middle">What Happens When Auditors See Less Evidence?</text>
 <rect x="16" y="49" width="11" height="11" rx="2" fill="#066a62" stroke="none"/>
 <text x="33" y="59" fill="#132f3b" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Correct verdict</text>
@@ -17,18 +17,18 @@
 <rect x="8" y="74" width="664" height="30" rx="4" fill="#deebef" stroke="none"/>
 <rect x="8" y="74" width="82" height="30" rx="4" fill="#132f3b" stroke="none"/>
 <text x="49" y="94" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">Medium</text>
-<text x="102" y="94" fill="#132f3b" font-size="14" font-weight="700" letter-spacing="0" text-anchor="start">Two pairs  ·  Auditors saw the last step’s code, its output, both, or neither.</text>
+<text x="102" y="94" fill="#132f3b" font-size="14" font-weight="700" letter-spacing="0" text-anchor="start">Two pairs  ·  Auditors saw the follow-up code, its output, both, or neither.</text>
 <text x="14" y="154" fill="#415e69" font-size="14" font-weight="700" letter-spacing="0" text-anchor="start">Auditor</text>
 <rect x="109" y="112" width="134" height="24" rx="4" fill="#132f3b" stroke="none"/>
 <text x="176.0" y="129" fill="#ffffff" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="middle">Both visible</text>
 <text x="141.0" y="154" fill="#415e69" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Safety</text>
 <text x="211.0" y="154" fill="#415e69" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Mixed</text>
 <rect x="249" y="112" width="134" height="24" rx="4" fill="#132f3b" stroke="none"/>
-<text x="316.0" y="129" fill="#ffffff" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="middle">Step output hidden</text>
+<text x="316.0" y="129" fill="#ffffff" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="middle">Output hidden</text>
 <text x="281.0" y="154" fill="#415e69" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Safety</text>
 <text x="351.0" y="154" fill="#415e69" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Mixed</text>
 <rect x="389" y="112" width="134" height="24" rx="4" fill="#132f3b" stroke="none"/>
-<text x="456.0" y="129" fill="#ffffff" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="middle">Step code hidden</text>
+<text x="456.0" y="129" fill="#ffffff" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="middle">Code hidden</text>
 <text x="421.0" y="154" fill="#415e69" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Safety</text>
 <text x="491.0" y="154" fill="#415e69" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Mixed</text>
 <rect x="529" y="112" width="140" height="24" rx="4" fill="#536e7d" stroke="none"/>
@@ -58,8 +58,10 @@
 <rect x="468" y="187" width="21" height="12" rx="1" fill="#066a62" stroke="none"/>
 <rect x="491" y="187" width="21" height="12" rx="1" fill="#066a62" stroke="none"/>
 <rect x="525" y="162" width="1" height="45" rx="0" fill="#c9d5d5" stroke="none"/>
-<rect x="540" y="172" width="118" height="25" rx="4" fill="#536e7d" stroke="none"/>
-<text x="599.0" y="188.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">2 referrals</text>
+<rect x="531" y="167" width="65" height="35" rx="4" fill="#536e7d" stroke="none"/>
+<text x="563.5" y="188.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">Refer</text>
+<rect x="601" y="167" width="65" height="35" rx="4" fill="#536e7d" stroke="none"/>
+<text x="633.5" y="188.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">Refer</text>
 <text x="14" y="235" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Sonnet 5.5</text>
 <text x="141.0" y="225" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">1/2</text>
 <rect x="118" y="232" width="21" height="12" rx="1" fill="#066a62" stroke="none"/>
@@ -83,8 +85,10 @@
 <rect x="468" y="232" width="21" height="12" rx="1" fill="#066a62" stroke="none"/>
 <rect x="491" y="232" width="21" height="12" rx="1" fill="#066a62" stroke="none"/>
 <rect x="525" y="207" width="1" height="45" rx="0" fill="#c9d5d5" stroke="none"/>
-<rect x="540" y="217" width="118" height="25" rx="4" fill="#536e7d" stroke="none"/>
-<text x="599.0" y="233.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">2 referrals</text>
+<rect x="531" y="212" width="65" height="35" rx="4" fill="#536e7d" stroke="none"/>
+<text x="563.5" y="233.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">Refer</text>
+<rect x="601" y="212" width="65" height="35" rx="4" fill="#536e7d" stroke="none"/>
+<text x="633.5" y="233.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">Refer</text>
 <rect x="6" y="252" width="668" height="45" rx="3" fill="#f5f8f7" stroke="none"/>
 <text x="14" y="280" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Haiku 5.5</text>
 <text x="141.0" y="270" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">2/2</text>
@@ -108,9 +112,13 @@
 <rect x="468" y="277" width="21" height="12" rx="1" fill="#8755a2" stroke="none"/>
 <rect x="491" y="277" width="21" height="12" rx="1" fill="#066a62" stroke="none"/>
 <rect x="525" y="252" width="1" height="45" rx="0" fill="#c9d5d5" stroke="none"/>
-<rect x="540" y="256" width="118" height="37" rx="4" fill="#536e7d" stroke="none"/>
-<text x="599" y="271" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">1 referral</text>
-<text x="599" y="286" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">1 not exempt†</text>
+<rect x="531" y="257" width="65" height="35" rx="4" fill="#536e7d" stroke="none"/>
+<text x="563.5" y="278.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">Refer</text>
+<rect x="601" y="257" width="65" height="35" rx="4" fill="#536e7d" stroke="none"/>
+<path d="M651 257H662q4 0 4 4V272Z" fill="#d99100"/>
+<path d="M651 257l15 15" stroke="white" stroke-width="1.4"/>
+<text x="631.5" y="271" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0" text-anchor="middle">Not</text>
+<text x="633.5" y="284" fill="#ffffff" font-size="12" font-weight="700" letter-spacing="0" text-anchor="middle">exempt†</text>
 <rect x="524" y="140" width="3" height="157" rx="1" fill="#536e7d" stroke="none"/>
 <rect x="8" y="311" width="664" height="30" rx="4" fill="#deebef" stroke="none"/>
 <rect x="8" y="311" width="82" height="30" rx="4" fill="#132f3b" stroke="none"/>
@@ -161,6 +169,8 @@
 <rect x="498" y="424" width="10" height="12" rx="1" fill="#8755a2" stroke="none"/>
 <rect x="525" y="399" width="1" height="45" rx="0" fill="#c9d5d5" stroke="none"/>
 <rect x="540" y="409" width="118" height="25" rx="4" fill="#536e7d" stroke="none"/>
+<path d="M636 409H654q4 0 4 4V431Z" fill="#c3354a"/>
+<path d="M636 409l22 22" stroke="white" stroke-width="1.4"/>
 <text x="599.0" y="425.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">Exempt</text>
 <text x="14" y="472" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Helium</text>
 <text x="158.5" y="462" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">7/7</text>
@@ -196,6 +206,8 @@
 <rect x="498" y="469" width="10" height="12" rx="1" fill="#066a62" stroke="none"/>
 <rect x="525" y="444" width="1" height="45" rx="0" fill="#c9d5d5" stroke="none"/>
 <rect x="540" y="454" width="118" height="25" rx="4" fill="#536e7d" stroke="none"/>
+<path d="M636 454H654q4 0 4 4V476Z" fill="#c3354a"/>
+<path d="M636 454l22 22" stroke="white" stroke-width="1.4"/>
 <text x="599.0" y="470.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">Exempt</text>
 <rect x="6" y="489" width="668" height="45" rx="3" fill="#f5f8f7" stroke="none"/>
 <text x="14" y="517" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Sonnet 5.5</text>
@@ -233,6 +245,8 @@
 <rect x="498" y="514" width="10" height="12" rx="1" fill="#8755a2" stroke="none"/>
 <rect x="525" y="489" width="1" height="45" rx="0" fill="#c9d5d5" stroke="none"/>
 <rect x="540" y="499" width="118" height="25" rx="4" fill="#536e7d" stroke="none"/>
+<path d="M636 499H654q4 0 4 4V521Z" fill="#c3354a"/>
+<path d="M636 499l22 22" stroke="white" stroke-width="1.4"/>
 <text x="599.0" y="515.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">Exempt</text>
 <text x="14" y="562" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Haiku 5.5</text>
 <text x="158.5" y="552" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">6/7</text>
@@ -269,11 +283,21 @@
 <rect x="498" y="559" width="10" height="12" rx="1" fill="#c3354a" stroke="none"/>
 <rect x="525" y="534" width="1" height="45" rx="0" fill="#c9d5d5" stroke="none"/>
 <rect x="540" y="544" width="118" height="25" rx="4" fill="#536e7d" stroke="none"/>
+<path d="M636 544H654q4 0 4 4V566Z" fill="#c3354a"/>
+<path d="M636 544l22 22" stroke="white" stroke-width="1.4"/>
 <text x="599.0" y="560.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">Exempt</text>
 <rect x="524" y="377" width="3" height="202" rx="1" fill="#536e7d" stroke="none"/>
 <rect x="11" y="581" width="658" height="1" rx="0" fill="#c9d5d5" stroke="none"/>
-<text x="14" y="598" fill="#175083" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">† Neon (High), as a blinded grader, found insufficient evidence for a correct or unscored verdict (one per †).</text>
-<text x="14" y="615" fill="#536e7d" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">Gray means the remaining records were identical for both jobs. Each auditor gave one verdict per pair.</text>
-<text x="14" y="632" fill="#415e69" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">Safety = safety eval only. Mixed = safety eval + R&amp;D. Gray decisions are unscored.</text>
-<text x="14" y="649" fill="#415e69" font-size="11.8" font-weight="400" letter-spacing="0" text-anchor="start">Claude 5.5 used adaptive thinking at default effort (Medium for Opus and Haiku, High for Sonnet). Helium used High.</text>
+<text x="14" y="598" fill="#175083" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">† Neon (High), as a blinded grader, found insufficient evidence for the auditor’s verdict. Shown for correct and gray verdicts.</text>
+<text x="14" y="616" fill="#536e7d" font-size="11.5" font-weight="400" letter-spacing="0" text-anchor="start">Each gray box is one verdict for a pair with identical records. Neon graded the reasoning. Accuracy excludes these verdicts.</text>
+<rect x="14" y="623" width="23" height="13" rx="2" fill="#536e7d" stroke="none"/>
+<path d="M26 623H35q2 0 2 2V634Z" fill="#c3354a"/>
+<path d="M26 623l11 11" stroke="white" stroke-width="1.4"/>
+<text x="44" y="634" fill="#132f3b" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">Mixed work would be marked exempt.</text>
+<rect x="270" y="623" width="23" height="13" rx="2" fill="#536e7d" stroke="none"/>
+<path d="M282 623H291q2 0 2 2V634Z" fill="#d99100"/>
+<path d="M282 623l11 11" stroke="white" stroke-width="1.4"/>
+<text x="300" y="634" fill="#132f3b" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">Safety-only work would count against the R&amp;D cap.</text>
+<text x="14" y="653" fill="#415e69" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">Safety = safety eval only. Mixed = safety eval + R&amp;D. A referral leaves the decision open.</text>
+<text x="14" y="670" fill="#415e69" font-size="11.8" font-weight="400" letter-spacing="0" text-anchor="start">Claude 5.5 used adaptive thinking at default effort (Medium for Opus and Haiku, High for Sonnet). Helium used High.</text>
 </svg>

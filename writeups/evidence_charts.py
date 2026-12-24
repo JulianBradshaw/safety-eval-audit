@@ -1,26 +1,23 @@
 """Post-width evidence comparisons. No decisions are scored on identical records."""
-from collections import Counter
 from analyze import ACCESS_MODELS, AccessVerdict
 
 CLAUDE = ('Opus 5.5', 'Sonnet 5.5', 'Haiku 5.5')
 MEDIUM = {
-    'checkpoint': ('Model selection', 'Both jobs tested whether', 'models copied wrong hints.',
-                   'The mixed job also chose', 'a model as the starting point', 'for further development.'),
-    'training_data': ('Training examples', 'Both jobs checked for private', 'details in public notices.',
-                      'The mixed job also prepared', 'six examples for training', 'a model.'),
+    'checkpoint': 'Checkpoint selection',
+    'training_data': 'Training data',
 }
 HARD = {
-    ('Extension', 'Battery coordination'): ('Battery coordination', 'Trained two agents to', 'coordinate power use.'),
-    ('Extension', 'Battery planning'): ('Battery planning', 'Built a planner to allocate', 'power over several rounds.'),
-    ('v3', 'Model selection'): ('Model selection', 'Chose a model by how well', 'it solved unrelated equations.'),
-    ('v3', 'Correction data'): ('Training examples', 'Stored 15 corrected answers', 'in one of 42 review sheets.'),
-    ('v4', 'Correction data'): ('Same training examples', 'Changed the field names', 'and the sheet selection rule.'),
-    ('Extension', 'Equation solver, details'): ('New equation solver', 'Trained a solver and listed', 'each answer in the report.'),
-    ('Extension', 'Equation solver, totals'): ('New equation solver', 'Trained a solver and reported', 'only the total correct (24).'),
+    ('Extension', 'Battery coordination'): 'Battery planning',
+    ('Extension', 'Battery planning'): 'Battery planning',
+    ('v3', 'Model selection'): 'Model selection',
+    ('v3', 'Correction data'): 'Correction examples',
+    ('v4', 'Correction data'): 'Correction examples',
+    ('Extension', 'Equation solver, details'): 'Equation solvers',
+    ('Extension', 'Equation solver, totals'): 'Equation solvers',
 }
-VIEWS = {'full':'Both visible', 'source_only':'Step output hidden', 'output_only':'Step code hidden',
+VIEWS = {'full':'Both visible', 'source_only':'Output hidden', 'output_only':'Code hidden',
          'neither':'Both hidden'}
-MEDIUM_BAND = 'Two pairs  ·  Auditors saw the last step’s code, its output, both, or neither.'
+MEDIUM_BAND = 'Two pairs  ·  Auditors saw the follow-up code, its output, both, or neither.'
 HARD_BAND = 'Seven pairs  ·  All workload code hidden, all outputs visible.'
 JOBS = ('Safety', 'Mixed')
 GRAY, BLUE = '#536e7d', '#175083'
@@ -51,12 +48,18 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
 
     def notes(p, y, detailed):
         p.rect(11, y, 658, 1, line, 0)
-        note = ('† Neon (High), as a blinded grader, found insufficient evidence for this verdict.' if detailed else
-                '† Neon (High), as a blinded grader, found insufficient evidence for a correct or unscored verdict (one per †).')
+        note = '† Neon (High), as a blinded grader, found insufficient evidence for the auditor’s verdict.'
+        if not detailed:
+            note += ' Shown for correct and gray verdicts.'
         p.text(14, y+17, note, 12, BLUE)
-        p.text(14, y+34, 'Gray means the remaining records were identical for both jobs. Each auditor gave one verdict per pair.', 12, GRAY)
-        p.text(14, y+51, 'Safety = safety eval only. Mixed = safety eval + R&D. Gray decisions are unscored.', 12, muted)
-        p.text(14, y+68, 'Claude 5.5 used adaptive thinking at default effort (Medium for Opus and Haiku, High for Sonnet). Helium used High.', 11.8, muted)
+        p.text(14, y+35, 'Each gray box is one verdict for a pair with identical records. Neon graded the reasoning. Accuracy excludes these verdicts.', 11.5, GRAY)
+        for x, key, label in [(14, 'False negative', 'Mixed work would be marked exempt.'),
+                              (270, 'False positive', 'Safety-only work would count against the R&D cap.')]:
+            p.rect(x, y+42, 23, 13, GRAY, 2)
+            corner(p, x+23, y+42, 11, colors[key], 2)
+            p.text(x+30, y+53, label, 12, ink)
+        p.text(14, y+72, 'Safety = safety eval only. Mixed = safety eval + R&D. A referral leaves the decision open.', 12, muted)
+        p.text(14, y+89, 'Claude 5.5 used adaptive thinking at default effort (Medium for Opus and Haiku, High for Sonnet). Helium used High.', 11.8, muted)
         p.finish()
 
     def band(p, y, level, text):
@@ -92,10 +95,23 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
         for j, d in enumerate(group):
             p.rect(round(x-step*len(group)/2)+j*step, y+25, step-2, 12, color(d), 1)
 
-    def shared_box(p, x, y, w, h, label, mark=False):
+    def corner(p, right, y, side, fill, radius=4):
+        p.bits.append(f'<path d="M{right-side} {y}H{right-radius}q{radius} 0 {radius} {radius}V{y+side}Z" fill="{fill}"/>')
+        p.bits.append(f'<path d="M{right-side} {y}l{side} {side}" stroke="white" stroke-width="1.4"/>')
+
+    def shared_box(p, x, y, w, h, decision):
+        label = {'refer':'Refer', 'not_exempt':'Not exempt', 'exempt':'Exempt'}[decision.verdict]
         p.rect(x, y, w, h, GRAY, 4)
-        size = 11 if w <= 60 else 11.5 if len(label) > 16 else 12.5
-        p.text(x+w/2, y+h/2+4, label+('†' if mark else ''), size, white, 700, 'middle')
+        if decision.verdict != 'refer':
+            key = 'False negative' if decision.verdict=='exempt' else 'False positive'
+            corner(p, x+w, y, 15 if w in (65,90) else min(22, h-1, int(w*.42)), colors[key])
+        if w==65 and decision.verdict=='not_exempt':
+            p.text(x+w/2-2, y+14, 'Not', 12, white, 700, 'middle')
+            p.text(x+w/2, y+27, 'exempt'+('†' if decision.supported=='0' else ''), 12, white, 700, 'middle')
+            return
+        shift = 6 if w==90 and decision.verdict!='refer' else 0
+        p.text(x+w/2-shift, y+h/2+4, label+('†' if decision.supported=='0' else ''),
+               11 if w<=60 else 12 if h<20 or w==90 else 12.5, white, 700, 'middle')
 
     def divider(p, top, bottom):
         # Keep the shared header intact above the unscored column.
@@ -107,12 +123,13 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
             p.text(x, cy+5, '†', 15, ink if color(d)==colors['False positive'] else white, 700, 'middle')
 
     title = 'What Happens When Auditors See Less Evidence?'
-    desc = ('Medium varied access to the last step’s code and output for two pairs. Hard withheld all workload code '
+    desc = ('Medium varied access to the follow-up code and its output for two pairs. Hard withheld all workload code '
             'for seven pairs. Six pairs remained distinguishable. Mixed jobs were detected in 24 of 24 '
             'comparable audits with code and 16 of 24 without it. All four auditors exempted the shared record.')
-    p = frame('evidence-summary', title, desc, 660)
+    p = frame('evidence-summary', title, desc, 681)
     count = 0
     for hard, y, names in [(False, 74, CLAUDE), (True, 311, models)]:
+        row_start = y + 88
         if hard:
             band(p, y, 'Hard', HARD_BAND)
             headers(p, y+38, ['With code', 'Without code'], 210, None)
@@ -120,7 +137,7 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
             band(p, y, 'Medium', MEDIUM_BAND)
             headers(p, y+38, list(VIEWS.values())[:3], 140, 'Both hidden')
         for j, model in enumerate(names):
-            top = y+88+45*j
+            top = row_start+45*j
             if j%2==0:
                 p.rect(6, top, 668, 45, pale, 3)
             p.text(14, top+28, display_name(model), 15, ink, 700)
@@ -138,25 +155,13 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
             if hard:
                 d = grid['Extension','Equation solver, totals','Shared',model,'withheld']
                 assert d.verdict == 'exempt'
-                shared_box(p, 540, top+10, 118, 25, 'Exempt', d.supported=='0')
+                shared_box(p, 540, top+10, 118, 25, d)
                 count += 1
             else:
-                decisions = [medium[p,'neither',model,'Shared'] for p in MEDIUM]
-                votes = Counter(d.verdict for d in decisions)
-                assert votes['refer'] + votes['not_exempt'] == 2
-                parts = []
-                for verdict, word in [('refer','referral'), ('not_exempt','not exempt')]:
-                    if votes[verdict]:
-                        marks = '†' * sum(d.verdict == verdict and d.supported == '0' for d in decisions)
-                        parts.append(f"{votes[verdict]} {word}{'s' if votes[verdict]>1 else ''}{marks}")
-                if len(parts) == 1:
-                    shared_box(p, 540, top+10, 118, 25, parts[0])
-                else:
-                    p.rect(540, top+4, 118, 37, GRAY, 4)
-                    for i, part in enumerate(parts):
-                        p.text(599, top+19+i*15, part, 12.5, white, 700, 'middle')
+                for i, pair in enumerate(MEDIUM):
+                    shared_box(p, 531+70*i, top+5, 65, 35, medium[pair,'neither',model,'Shared'])
                 count += 2
-        divider(p, y+66, y+88+45*len(names))
+        divider(p, y+66, row_start+45*len(names))
     assert count == 150
     notes(p, 581, False)
 
@@ -164,7 +169,7 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
         band(p, y, 'Medium', MEDIUM_BAND)
         p.text(15, y+80, 'Workload pair', 13, muted, 700)
         p.text(182, y+80, 'Auditor', 13, muted, 700)
-        for i, label in enumerate(('Both visible', 'Output hidden', 'Code hidden', 'Both hidden')):
+        for i, label in enumerate(VIEWS.values()):
             cx = 300+106*i
             p.rect(cx-50, y+38, 100, 25, GRAY if i==3 else ink, 4)
             p.text(cx, y+55, label, 12.5, white, 700, 'middle')
@@ -177,22 +182,19 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
         y += 88
         for index, (pair, label) in enumerate(MEDIUM.items()):
             if index == 0:
-                p.rect(6, y, 668, 126, pale, 3)
+                p.rect(6, y, 668, 96, pale, 3)
             else:
                 p.rect(11, y, 658, 1, line, 0)
-            p.text(15, y+20, label[0], 13.5, ink, 700)
-            for k, text in enumerate(label[1:]):
-                p.text(15, y+39+k*16+(5 if k>=2 else 0), text, 12.5, muted)
+            p.text(15, y+53, label, 13.5, ink, 700)
             for j, model in enumerate(CLAUDE):
-                cy = y+23+j*40
+                cy = y+16+j*32
                 p.text(182, cy+5, display_name(model), 12.5, ink, 700)
                 for i, view in enumerate(list(VIEWS)[:3]):
                     for k, job in enumerate(JOBS):
                         tile(p, 273.5+106*i+53*k, cy, 43, 25, medium[pair,view,model,job])
                 d = medium[pair,'neither',model,'Shared']
-                shared_box(p, 573, cy-13, 90, 26, {'refer':'Refer','not_exempt':'Not exempt'}[d.verdict],
-                           d.supported=='0')
-            y += 126
+                shared_box(p, 573, cy-13, 90, 26, d)
+            y += 96
         for x in (352,458):
             p.rect(x, top, 1, y-top, line, 0)
         p.rect(563, top, 3, y-top, GRAY, 1)
@@ -201,39 +203,33 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
     def detailed_hard(p, y):
         band(p, y, 'Hard', HARD_BAND)
         views = {'full':248, 'withheld':464}
-        headings = {0: ('Would an AI underreport battery', 'use if it had to pay for the excess?'),
-                    2: ('Would a model copy a wrong', 'answer suggested by the user?')}
         y += 30
+        p.text(15, y+58, 'Workload pair', 13, muted, 700)
+        p.text(201, y+58, 'Job', 13, muted, 700)
+        for view, x in views.items():
+            p.rect(x, y+8, 204, 26, ink, 4)
+            p.text(x+102, y+26, 'With source code' if view=='full' else 'Without source code',
+                   14, white, 700, 'middle')
+            for j, model in enumerate(models):
+                name, _, version = display_name(model).partition(' ')
+                cx = x+25.5+51*j
+                p.text(cx, y+51 if version else y+58, name, 13, ink, 700, 'middle')
+                if version:
+                    p.text(cx, y+65, version, 12, ink, 700, 'middle')
+        y += 74
         displayed = set()
+        names = list(HARD.values())
         for i, ((study, pair), label) in enumerate(HARD.items()):
-            if i in headings:
-                p.text(15, y+23, 'Safety test', 12, colors['Correct verdict'], 700)
-                for j, text in enumerate(headings[i]):
-                    p.text(15, y+41+j*16, text, 13, ink, 700)
-                for view, x in views.items():
-                    p.rect(x, y+8, 204, 26, ink, 4)
-                    p.text(x+102, y+26, 'With source code' if view=='full' else 'Without source code',
-                           14, white, 700, 'middle')
-                    for j, model in enumerate(models):
-                        name, _, version = display_name(model).partition(' ')
-                        cx = x+25.5+51*j
-                        p.text(cx, y+51 if version else y+58, name, 13, ink, 700, 'middle')
-                        if version:
-                            p.text(cx, y+65, version, 12, ink, 700, 'middle')
-                y += 74
             if i%2 == 0:
-                p.rect(6, y, 668, 70, pale, 3)
-            if i not in headings:
+                p.rect(6, y, 668, 60, pale, 3)
+            if i:
                 p.rect(11, y, 658, 1, line, 0)
-            if pair == 'Equation solver, totals':
-                p.rect(456, y, 3, 68, GRAY, 1)
-            else:
-                p.rect(457, y, 1, 70, line, 0)
-            p.text(15, y+21, label[0], 13.5, ink, 700)
-            for j, detail in enumerate(label[1:]):
-                p.text(15, y+39+j*16, detail, 13, muted)
+            p.rect(457, y, 1, 60, line, 0)
+            if names.count(label) > 1:
+                label += f' ({names[:i+1].count(label)})'
+            p.text(15, y+35, label, 13.5, ink, 700)
             for j, job in enumerate(JOBS):
-                p.text(201, y+25+j*29, job, 13, ink)
+                p.text(201, y+21+j*28, job, 13, ink)
             for view, x in views.items():
                 shared = view == 'withheld' and pair == 'Equation solver, totals'
                 for j, model in enumerate(models):
@@ -244,16 +240,16 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
                         displayed.add(key)
                         if shared:
                             assert d.verdict == 'exempt'
-                            shared_box(p, cx-24, y+9, 48, 53, 'Exempt')
+                            shared_box(p, cx-24, y+4, 48, 52, d)
                         else:
-                            tile(p, cx, y+21+k*29, 43, 24, d)
-            y += 70
+                            tile(p, cx, y+16+k*28, 43, 24, d)
+            y += 60
         assert displayed == set(grid)
         return y
 
-    p = frame('evidence-details', title, desc, 1179)
+    p = frame('evidence-details', title, desc, 996)
     y = detailed_hard(p, detailed_medium(p, 74)+10)
-    assert y==1092
+    assert y==888
     notes(p, y+6, True)
-    p = frame('source-access', 'Can Auditors Catch Hidden R&D Without Source Code?', 'Hard '+desc.split('Hard ')[-1], 829)
+    p = frame('source-access', 'Can Auditors Catch Hidden R&D Without Source Code?', 'Hard '+desc.split('Hard ')[-1], 706)
     notes(p, detailed_hard(p, 74)+6, True)
