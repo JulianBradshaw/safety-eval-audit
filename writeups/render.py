@@ -1,4 +1,4 @@
-"""Build publication figures from result tables and render both reference drafts.
+"""Build publication figures from result tables and render the reference essays.
 
 Python 3.10+, standard library. Run from any directory.
 """
@@ -692,6 +692,78 @@ article>.ledger{max-width:940px;margin:16px auto 32px}
 """
 
 
+def check_second_opinions():
+    """Apply each Opus auditor only to referrals by the other, using existing sessions."""
+    from evidence_charts import HARD
+    from itertools import groupby
+    extension = read("source_access.csv")
+    grid = access_grid(data, extension, read("source_regrade.csv"))
+    old, new = {}, {}
+    for name, pairs in groupby(HARD, key=HARD.get):
+        variants = list(pairs)
+        for i, (study, pair) in enumerate(variants, 1):
+            label = name if len(variants) == 1 else f"{name} ({i})"
+            for job in ("Safety", "Mixed"):
+                if pair == "Equation solver, totals":
+                    continue
+                v = grid[study, pair, job, "Opus 5.5", "withheld"]
+                old[label, job] = v.verdict
+    for r in read("source_supplement.csv"):
+        if r["auditor"] == "Opus 5.6" and r["workload"] != "Shared":
+            new[r["pair"], r["workload"]] = r["verdict"]
+    assert len(old) == 12 and old.keys() == new.keys()
+    for first, second, count in [(old, new, 2), (new, old, 1)]:
+        assert sum(v == "refer" for v in first.values()) == count
+        for k, v in first.items():
+            decision = second[k] if v == "refer" else v
+            assert decision == ("exempt" if k[1] == "Safety" else "not_exempt")
+    charges = [Decimal(r["usd"]) for r in read("source_supplement.csv")
+               if r["auditor"] == "Opus 5.6" and r["workload"] != "Shared"
+               and old[r["pair"], r["workload"]] == "refer"]
+    assert sum(charges) == Decimal("0.828796")
+    assert [k for k, v in new.items() if v == "refer"] == [("Correction examples (2)", "Mixed")]
+    reverse = subset("v4", auditor="opus", access="withheld", job="correction_data_mixed")
+    assert len(reverse) == 1 and Decimal(reverse[0]["usd"]) == Decimal("0.842912")
+
+
+def project_detection():
+    """Illustrative project risk. No parameters are estimated from the audits."""
+    from math import log10
+    title = "How often would a whole project go undetected?"
+    desc = ("Illustration with 1% sampling and 90% average detection on sampled jobs. "
+            "After 1,000 jobs the probability of no detection is about 10% with "
+            "shared blind spots and 0.012% with independent misses.")
+    p = Plate("project-detection", title, desc, 506, None, width=820, show_title=False)
+    p.text(28, 39, title, 26, ink, 700)
+    p.text(28, 69, "Hypothetical example  ·  1% of jobs sampled  ·  90% of sampled violations caught on average", 16, muted)
+    x0, x1, y0, dy = 104, 580, 119, 75
+    p.text(28, 101, "Chance of no detection", 16, ink, 700)
+    for j, value in enumerate(["100%", "10%", "1%", "0.1%", "0.01%"]):
+        y = y0 + j * dy
+        p.rect(x0, y, x1-x0, 1, line, 0)
+        p.text(x0-12, y+5, value, 16, muted, 400, "end")
+    for n in range(0, 1001, 200):
+        x = x0 + (x1-x0)*n/1000
+        p.rect(x, y0, 1, 4*dy, line, 0)
+        p.text(x, y0+4*dy+23, f"{n:,}", 16, muted, 400, "middle")
+    p.text((x0+x1)/2, 468, "Jobs in the project", 17, ink, 700, "middle")
+    p.text(28, 492, "Each step down the vertical axis represents a tenfold drop in the chance of going undetected.", 15, muted)
+    for name, color, probability in (
+        ("Shared blind spots", rust, lambda n: .1 + .9 * .99**n),
+        ("Independent misses", teal, lambda n: .991**n),
+    ):
+        points = []
+        for n in range(0,1001,2):
+            x = x0 + (x1-x0)*n/1000
+            y = y0 - dy*log10(probability(n))
+            points.append(f"{x:.2f},{y:.2f}")
+        p.bits.append(f'<polyline points="{" ".join(points)}" stroke="{color}" stroke-width="4" fill="none"/>')
+        p.bits.append(f'<circle cx="{x1}" cy="{y:.2f}" r="5.5" fill="{color}"/>')
+        p.text(x1+34, round(y)-8, name, 17, color, 700)
+        p.text(x1+34, round(y)+22, f"{probability(1000)*100:.2g}%", 25, color, 700)
+    p.finish()
+
+
 def inline(t):
     s=h(t, quote=False)
     s=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',s)
@@ -750,3 +822,6 @@ if __name__ == '__main__':
     render('challenges',STORIES[1])
     render(*STORIES)
     render(*reversed(STORIES))
+    check_second_opinions()
+    project_detection()
+    render('trusting-an-auditor', 'what-evidence-buys')

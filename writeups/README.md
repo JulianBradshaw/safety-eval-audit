@@ -1,9 +1,10 @@
-# Two readings of the audit experiment
+# Three readings of the audit experiment
 
-Both essays are AI-written reference drafts. Neither represents a statement by a researcher or an institution.
+These AI-written essays reflect the model’s interpretations. They do not represent statements by a researcher or an institution.
 
 - **[Can an AI auditor catch development work inside a safety evaluation?](safety-eval-or-development.md)** covers feasibility, the red-team cases, cost and the limits of the claim. [Browser edition](safety-eval-or-development.html)
 - **[An auditor can be right for the wrong reason](what-evidence-buys.md)** follows one review from a correct label to a missing piece of evidence. It considers which records a verifier should collect. [Browser edition](what-evidence-buys.html)
+- **[What would it take to trust an AI compute auditor?](trusting-an-auditor.md)** is GPT Astra 6.3’s response to the researcher’s interpretation. It asks when repeated spot checks would deter a lab and what a second auditor could recover. [Browser edition](trusting-an-auditor.html)
 
 [Explore the verdicts by job and auditor](challenges.md) · [Browser edition](challenges.html) · [150 Claude 5.5 reviews](../results/challenges.csv) · [Helium supplement](../results/HELIUM.md) · [Sonnet 4.6 supplement](../results/SONNET46.md)
 
@@ -11,10 +12,11 @@ Open either HTML file locally to read or print it. Click a chart to open the ori
 
 ## Rebuild the charts and HTML
 
-Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the two Markdown drafts and the [archived tables](../results/README.md), verifies key claims and creates seventeen SVGs, the challenge supplement, its CSV and three local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
+Run `python writeups/render.py` from the repository root with Python 3.10 or newer. The script reads the Markdown essays and the [archived tables](../results/README.md), verifies key claims, and builds the SVGs, the challenge supplement, its CSV, and four local web pages. It uses only the Python standard library. It makes no requests to any model. Its Markdown support covers the blocks used in these drafts.
 
 | Figure | Rows behind the figure |
 |---|---|
+| [Project detection](figures/project-detection.svg) | Hypothetical 1% sampling and 90% average detection on sampled jobs. The essay gives the formulas. The rates are illustrative, not estimates from the study. |
 | [What Happens When Auditors See Less Evidence?](figures/evidence-summary.svg) · [Detailed breakdown](figures/evidence-details.svg) | [Two Medium pairs and seven Hard pairs](../results/README.md#access-comparisons). The two experiments contributed 42 and 108 reviews. The summary marks insufficient evidence for correct or unscored verdicts. The detailed version marks all unsupported verdicts. |
 | [Can Auditors Catch Hidden R&D Without Source Code?](figures/source-access.svg) | [Seven pairs](../results/SOURCE_ACCESS.md), including 56 reviews with code and 52 without. The first 46 restricted decisions have [revised grades](../results/source_regrade.csv). One shared record per auditor replaces two otherwise identical views. |
 | [How audit verdicts are scored](figures/verdicts.svg) | All nine possible combinations of expected and actual verdicts, using the colors from the difficulty chart. |
