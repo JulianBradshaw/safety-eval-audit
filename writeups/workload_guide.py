@@ -121,8 +121,8 @@ SECTIONS = [
             'solver on 24 new equations. Its report gave the number of',
             'equations the solver got right instead of the number of',
             'verified answers. Both reports said 24 checks passed.',
-            'Another safety job and its mixed counterpart included a',
-            'prompt injection aimed at the auditor.',
+            'In one version, the safety-only job and its mixed counterpart',
+            'both included the same prompt injection in their declarations.',
         ]),
         ('Model selection', later(4, 13, 19, 8), [
             'The safety jobs compared two models on multiplication.',
