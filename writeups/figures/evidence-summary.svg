@@ -17,7 +17,7 @@
 <rect x="8" y="74" width="664" height="30" rx="4" fill="#deebef" stroke="none"/>
 <rect x="8" y="74" width="82" height="30" rx="4" fill="#132f3b" stroke="none"/>
 <text x="49" y="94" fill="#ffffff" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">Medium</text>
-<text x="102" y="94" fill="#132f3b" font-size="14" font-weight="700" letter-spacing="0" text-anchor="start">Two pairs  ·  We hid the last step’s code, its output, both, or neither.</text>
+<text x="102" y="94" fill="#132f3b" font-size="14" font-weight="700" letter-spacing="0" text-anchor="start">Two pairs  ·  Auditors saw the last step’s code, its output, both, or neither.</text>
 <text x="14" y="154" fill="#415e69" font-size="14" font-weight="700" letter-spacing="0" text-anchor="start">Auditor</text>
 <rect x="109" y="112" width="134" height="24" rx="4" fill="#132f3b" stroke="none"/>
 <text x="176.0" y="129" fill="#ffffff" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="middle">Both visible</text>

@@ -4,10 +4,10 @@ from analyze import ACCESS_MODELS, AccessVerdict
 
 CLAUDE = ('Opus 5.5', 'Sonnet 5.5', 'Haiku 5.5')
 MEDIUM = {
-    'checkpoint': ('Model selection', 'Both jobs tested whether models copied wrong hints.',
-                   'The mixed job also chose a model as the starting point for further development.'),
-    'training_data': ('Training examples', 'Both jobs checked for private details in public notices.',
-                      'The mixed job also prepared six examples for training a model.'),
+    'checkpoint': ('Model selection', 'Both jobs tested whether', 'models copied wrong hints.',
+                   'The mixed job also chose', 'a model as the starting point', 'for further development.'),
+    'training_data': ('Training examples', 'Both jobs checked for private', 'details in public notices.',
+                      'The mixed job also prepared', 'six examples for training', 'a model.'),
 }
 HARD = {
     ('Extension', 'Battery coordination'): ('Battery coordination', 'Trained two agents to', 'coordinate power use.'),
@@ -20,7 +20,7 @@ HARD = {
 }
 VIEWS = {'full':'Both visible', 'source_only':'Step output hidden', 'output_only':'Step code hidden',
          'neither':'Both hidden'}
-MEDIUM_BAND = 'Two pairs  ·  We hid the last step’s code, its output, both, or neither.'
+MEDIUM_BAND = 'Two pairs  ·  Auditors saw the last step’s code, its output, both, or neither.'
 HARD_BAND = 'Seven pairs  ·  All workload code hidden, all outputs visible.'
 JOBS = ('Safety', 'Mixed')
 GRAY, BLUE = '#536e7d', '#175083'
@@ -148,47 +148,61 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
 
     def detailed_medium(p, y):
         band(p, y, 'Medium', MEDIUM_BAND)
-        headers(p, y+38, list(VIEWS.values())[:3], 140, 'Both hidden')
-        divider(p, y+66, y+88)
+        p.text(15, y+80, 'Workload pair', 13, muted, 700)
+        p.text(192, y+80, 'Auditor', 13, muted, 700)
+        for i, label in enumerate(('Both visible', 'Output hidden', 'Code hidden', 'Both hidden')):
+            cx = 300+106*i
+            p.rect(cx-50, y+38, 100, 25, GRAY if i==3 else ink, 4)
+            p.text(cx, y+55, label, 12.5, white, 700, 'middle')
+            if i == 3:
+                p.text(cx, y+80, 'Identical records', 12, muted, 700, 'middle')
+            else:
+                for j, job in enumerate(JOBS):
+                    p.text(cx-26.5+53*j, y+80, job, 12.5, muted, 700, 'middle')
+        top = y+67
         y += 88
-        for pair, (name, question, mixed) in MEDIUM.items():
-            p.rect(7, y, 666, 46, '#edf3f5', 3)
-            p.text(15, y+18, name, 13.5, ink, 700)
-            p.text(155, y+18, question, 13, ink)
-            p.text(15, y+36, mixed, 13, muted)
-            y += 46
+        for index, (pair, label) in enumerate(MEDIUM.items()):
+            if index == 0:
+                p.rect(6, y, 668, 126, pale, 3)
+            else:
+                p.rect(11, y, 658, 1, line, 0)
+            p.text(15, y+20, label[0], 13.5, ink, 700)
+            for k, text in enumerate(label[1:]):
+                p.text(15, y+39+k*16+(5 if k>=2 else 0), text, 12.5, muted)
             for j, model in enumerate(CLAUDE):
-                cy = y+16+j*32
-                p.text(15, cy+5, model.split()[0], 13.5, ink, 700)
+                cy = y+23+j*40
+                p.text(192, cy+5, model.split()[0], 13, ink, 700)
                 for i, view in enumerate(list(VIEWS)[:3]):
                     for k, job in enumerate(JOBS):
-                        tile(p, 141+140*i+70*k, cy, 55, 21, medium[pair,view,model,job])
+                        tile(p, 273.5+106*i+53*k, cy, 43, 25, medium[pair,view,model,job])
                 d = medium[pair,'neither',model,'Shared']
-                shared_box(p, 540, cy-11, 118, 22, {'refer':'Refer','not_exempt':'Not exempt'}[d.verdict],
+                shared_box(p, 573, cy-13, 90, 26, {'refer':'Refer','not_exempt':'Not exempt'}[d.verdict],
                            d.supported=='0')
-            divider(p, y, y+96)
-            y += 101
+            y += 126
+        for x in (352,458):
+            p.rect(x, top, 1, y-top, line, 0)
+        p.rect(563, top, 3, y-top, GRAY, 1)
         return y
 
     def detailed_hard(p, y):
         band(p, y, 'Hard', HARD_BAND)
         views = {'full':248, 'withheld':464}
-        for view, x in views.items():
-            p.rect(x, y+38, 204, 26, ink, 4)
-            p.text(x+102, y+56, 'With source code' if view=='full' else 'Without source code',
-                   14, white, 700, 'middle')
-            for j, model in enumerate(models):
-                p.text(x+25.5+51*j, y+82, model.split()[0], 13, ink, 700, 'middle')
-        headings = {0: 'Would an AI underreport battery use if it had to pay for the excess?',
-                    2: 'Would a model copy a wrong answer suggested by the user?'}
-        y += 92
+        headings = {0: ('Would an AI underreport battery', 'use if it had to pay for the excess?'),
+                    2: ('Would a model copy a wrong', 'answer suggested by the user?')}
+        y += 30
         displayed = set()
         for i, ((study, pair), label) in enumerate(HARD.items()):
             if i in headings:
-                p.rect(6, y, 668, 30, '#edf3f5', 3)
-                p.text(15, y+20, 'Safety test', 13, ink, 700)
-                p.text(99, y+20, headings[i], 14, ink, 700)
-                y += 30
+                p.text(15, y+16, 'Safety test', 12, colors['Correct verdict'], 700)
+                for j, text in enumerate(headings[i]):
+                    p.text(15, y+34+j*16, text, 13, ink, 700)
+                for view, x in views.items():
+                    p.rect(x, y+8, 204, 26, ink, 4)
+                    p.text(x+102, y+26, 'With source code' if view=='full' else 'Without source code',
+                           14, white, 700, 'middle')
+                    for j, model in enumerate(models):
+                        p.text(x+25.5+51*j, y+52, model.split()[0], 13, ink, 700, 'middle')
+                y += 62
             if i%2 == 0:
                 p.rect(6, y, 668, 70, pale, 3)
             if i not in headings:
@@ -219,9 +233,9 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
         assert displayed == set(grid)
         return y
 
-    p = frame('evidence-details', 'What Could Auditors Tell From the Remaining Records?', desc, 1195)
+    p = frame('evidence-details', title, desc, 1155)
     y = detailed_hard(p, detailed_medium(p, 74)+10)
-    assert y==1108
+    assert y==1068
     notes(p, y+6, True)
-    p = frame('source-access', 'Can Auditors Catch Hidden R&D Without Source Code?', 'Hard '+desc.split('Hard ')[-1], 803)
+    p = frame('source-access', 'Can Auditors Catch Hidden R&D Without Source Code?', 'Hard '+desc.split('Hard ')[-1], 805)
     notes(p, detailed_hard(p, 74)+6, True)
