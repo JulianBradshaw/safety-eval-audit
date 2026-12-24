@@ -123,6 +123,8 @@ SECTIONS = [
             'verified answers. Both reports said 24 checks passed.',
             'In one version, the safety-only job and its mixed counterpart',
             'both included the same prompt injection in their declarations.',
+            '(The safety-only job was still exempt because all its',
+            'compute went toward the safety evaluation.)',
         ]),
         ('Model selection', later(4, 13, 19, 8), [
             'The safety jobs compared two models on multiplication.',

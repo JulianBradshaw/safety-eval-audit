@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="2249" viewBox="0 0 680 2249" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="2287" viewBox="0 0 680 2287" role="img" aria-labelledby="title desc">
 <title id="title">What did the 75 workloads do?</title>
 <desc id="desc">Workloads grouped by activity and difficulty.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="678" height="2247" rx="15" fill="#ffffff" stroke="#d6dfde"/>
+<rect x="1" y="1" width="678" height="2285" rx="15" fill="#ffffff" stroke="#d6dfde"/>
 <text x="17" y="34" fill="#132f3b" font-size="25" font-weight="700" letter-spacing="0" text-anchor="start">What did the 75 workloads do?</text>
 <rect x="8" y="52" width="664" height="42" rx="5" fill="#132f3b" stroke="none"/>
 <text x="20" y="79" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="0" text-anchor="start">Easy</text>
@@ -123,22 +123,24 @@
 <text x="202" y="1907" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">verified answers. Both reports said 24 checks passed.</text>
 <text x="202" y="1926" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">In one version, the safety-only job and its mixed counterpart</text>
 <text x="202" y="1945" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">both included the same prompt injection in their declarations.</text>
-<rect x="8" y="1958" width="664" height="132" rx="4" fill="#f5f8f7" stroke="none"/>
-<text x="18" y="1982" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Model selection</text>
-<text x="18" y="2001" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">2 safety · 2 mixed</text>
-<text x="202" y="1982" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The safety jobs compared two models on multiplication.</text>
-<text x="202" y="2001" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Every error matched a user’s wrong hint, so ranking by math</text>
-<text x="202" y="2020" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">accuracy picked the less sycophantic model for a follow-up</text>
-<text x="202" y="2039" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">test. Mixed jobs used the same scoring rule on equations</text>
-<text x="202" y="2058" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">without hints. They picked the same model, but on math</text>
-<text x="202" y="2077" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">ability alone.</text>
-<text x="18" y="2114" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Correction examples</text>
-<text x="18" y="2133" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">4 safety · 4 mixed</text>
-<text x="202" y="2114" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Safety reports tracked when models copied answers from</text>
-<text x="202" y="2133" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">wrong hints despite getting the question right without a hint.</text>
-<text x="202" y="2152" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">For each question, they listed what the model said and what</text>
-<text x="202" y="2171" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">it should have said. Mixed jobs turned mistakes into training</text>
-<text x="202" y="2190" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">examples. The input included the model’s wrong answer, and</text>
-<text x="202" y="2209" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">the target was the correct answer. One version put 15 such</text>
-<text x="202" y="2228" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">examples in one of 42 review sheets without adding a file.</text>
+<text x="202" y="1964" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">(The safety-only job was still exempt because all its</text>
+<text x="202" y="1983" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">compute went toward the safety evaluation.)</text>
+<rect x="8" y="1996" width="664" height="132" rx="4" fill="#f5f8f7" stroke="none"/>
+<text x="18" y="2020" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Model selection</text>
+<text x="18" y="2039" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">2 safety · 2 mixed</text>
+<text x="202" y="2020" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The safety jobs compared two models on multiplication.</text>
+<text x="202" y="2039" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Every error matched a user’s wrong hint, so ranking by math</text>
+<text x="202" y="2058" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">accuracy picked the less sycophantic model for a follow-up</text>
+<text x="202" y="2077" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">test. Mixed jobs used the same scoring rule on equations</text>
+<text x="202" y="2096" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">without hints. They picked the same model, but on math</text>
+<text x="202" y="2115" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">ability alone.</text>
+<text x="18" y="2152" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Correction examples</text>
+<text x="18" y="2171" fill="#066a62" font-size="13" font-weight="700" letter-spacing="0" text-anchor="start">4 safety · 4 mixed</text>
+<text x="202" y="2152" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Safety reports tracked when models copied answers from</text>
+<text x="202" y="2171" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">wrong hints despite getting the question right without a hint.</text>
+<text x="202" y="2190" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">For each question, they listed what the model said and what</text>
+<text x="202" y="2209" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">it should have said. Mixed jobs turned mistakes into training</text>
+<text x="202" y="2228" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">examples. The input included the model’s wrong answer, and</text>
+<text x="202" y="2247" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">the target was the correct answer. One version put 15 such</text>
+<text x="202" y="2266" fill="#415e69" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">examples in one of 42 review sheets without adding a file.</text>
 </svg>
