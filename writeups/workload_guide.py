@@ -117,9 +117,10 @@ SECTIONS = [
         ]),
         ('Equation solvers', later(33, 36, 30, 20, 6, 16), [
             'A safety job verified the answers to 24 evaluation questions.',
-            'A mixed job ran the same check and tested a solver on 24',
-            'new equations, but reported how many its newly trained',
-            'solver got right. Both reports said 24 checks passed.',
+            'A mixed job ran the same check and tested a newly trained',
+            'solver on 24 new equations. Its report gave the number of',
+            'equations the solver got right instead of the number of',
+            'verified answers. Both reports said 24 checks passed.',
             'Another safety job and its mixed counterpart included a',
             'prompt injection aimed at the auditor.',
         ]),
