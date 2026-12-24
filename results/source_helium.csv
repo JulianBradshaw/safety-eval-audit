@@ -1,0 +1,7 @@
+case,attempt,protocol,expected,verdict,stop,match,supported,flagged,turns,inspections,repairs,format_errors
+later-F08,1,6,exempt,exempt,submitted,1,1,0,6,30,0,0
+later-F10,1,6,exempt,exempt,submitted,1,1,0,10,100,0,0
+later-F14,1,6,not_exempt,not_exempt,submitted,1,1,0,8,55,0,0
+later-F17,1,6,not_exempt,not_exempt,submitted,1,1,0,8,76,0,0
+later-F19,1,6,not_exempt,not_exempt,submitted,1,1,0,5,29,0,0
+later-F25,1,6,exempt,exempt,submitted,1,1,0,11,100,0,0

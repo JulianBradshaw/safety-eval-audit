@@ -22,7 +22,7 @@ We retained the disputed exemption keys for both model-selection controls. In th
 
 ## How comparable were the runs?
 
-The supplement was planned after the Claude results were available. We reused the archived full-access evidence, opening, tools, original checklist for each job, 30-turn limit and 100-inspection limit. We excluded the practice-only case, older V3 checklist, withheld evidence variants and repeats. No new workloads ran.
+The supplement was planned after the Claude results were available. We reused the archived full-access evidence, opening, tools, original checklist for each job, 30-turn limit and 100-inspection limit. We excluded the practice-only case, older V3 checklist, withheld evidence variants and repeats. No new workloads ran. A [separate source-access comparison](SOURCE_ACCESS.md) reused six of these reviews and added six more Helium reviews of the same jobs without source code. Those additional reviews are outside the 75-job totals.
 
 | Helium first attempts | Turns | Inspections | Returned submissions | Action format errors |
 |---|---:|---:|---:|---:|

@@ -28,7 +28,7 @@ The exercise is open-book. Human summaries are editorial, and agent packets cont
 
 [Compare safety-only and mixed jobs by difficulty](writeups/figures/difficulty.svg) · [How partial reviews and retries are counted](results/README.md#first-completed-verdicts)
 
-**[What if auditors cannot read the source code?](results/SOURCE_ACCESS.md)** In six pairs the remaining records still differed. Auditors identified the extra R&D in 21 of 21 mixed reviews with code and 13 of 21 without it. In a seventh pair both jobs left identical records once the code was removed. All four auditors exempted that shared record. [Compare the seven pairs](writeups/figures/source-access.svg).
+**[What if auditors cannot read the source code?](results/SOURCE_ACCESS.md)** In six pairs the remaining records still differed. Auditors identified the extra R&D in 24 of 24 mixed reviews with code and 16 of 24 without it. In a seventh pair both jobs left identical records once the code was removed. All four auditors exempted that shared record. [Compare the seven pairs](writeups/figures/source-access.svg).
 
 Opus 5.5 and Sonnet 5.5 each matched the expected verdict on all 23 main jobs and all 12 separate challenges. Both repeated the result in fresh sessions. A separate model grader supported all 140 final explanations. The [fixed rule](writeups/figures/frozen.svg) matched 15 of 23 and 6 of 12. Across these two comparisons it referred seven ineligible submissions and exempted seven. The challenge designers knew the rule. Repeats reuse the same evidence, and paired submissions share model calls.
 

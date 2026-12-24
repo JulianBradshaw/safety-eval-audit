@@ -25,6 +25,15 @@ class Results(unittest.TestCase):
         charges = {}
         grid = analysis.comparison_grid(self.rows, cases, self.rules, later, helium, older, charges=charges)
         self.assertEqual(len(charges), 300)
+        self.assertEqual([(scope, round(ratio, 2), higher)
+                          for m, scope, _, _, ratio, higher in analysis.audit_costs(grid, charges, self.rules)
+                          if m == 'pooled'],
+                         [('all', Decimal('1.80'), 24), ('matched', Decimal('3.15'), 24)])
+        first = {k: (initial, Decimal(0)) for k, (initial, _) in charges.items()}
+        self.assertEqual([(scope, round(ratio, 2), higher)
+                          for m, scope, _, _, ratio, higher in analysis.audit_costs(grid, first, self.rules)
+                          if m == 'pooled'],
+                         [('all', Decimal('1.84'), 24), ('matched', Decimal('3.13'), 24)])
         for m, initial, total, misses in [
                 ('haiku','2.458466','2.5498267',1), ('sonnet46','53.553708','57.278316',10),
                 ('sonnet','27.020258','27.020258',0), ('opus','49.04964','49.04964',0)]:
@@ -219,16 +228,22 @@ class Results(unittest.TestCase):
         extension = analysis.read('source_access.csv')
         grades = analysis.read('source_regrade.csv')
         grid = analysis.access_grid(self.rows, extension, grades)
-        self.assertEqual((len(grid),len(extension),len(grades)),(96,60,46))
+        self.assertEqual((len(grid),len(extension),len(grades)),(108,60,46))
+        self.assertEqual(Counter(k[4] for k in grid), {'full':56, 'withheld':52})
+        self.assertEqual(Counter(k[3] for k in grid), dict.fromkeys(analysis.ACCESS_MODELS.values(), 27))
+        supplement = analysis.read('source_helium.csv')
+        self.assertEqual(len(supplement), 6)
+        self.assertTrue(all(r['match']=='1' and r['verdict']==r['expected'] for r in supplement))
+        self.assertEqual(sorted(int(r['inspections']) for r in supplement), [29,30,55,76,100,100])
         self.assertEqual(round(sum(Decimal(r['usd'] or '0') for r in extension),2), Decimal('13.88'))
         self.assertEqual(Counter((r['original_support'],r['revised_support']) for r in grades),
                          {('0','1'):12, ('1','1'):28, ('0','0'):6})
         self.assertEqual(Counter(k[2] for k,v in grid.items() if k[-1]=='withheld' and v.supported=='1'),
-                         {'Safety':20, 'Mixed':16, 'Shared':4})
+                         {'Safety':23, 'Mixed':19, 'Shared':4})
         for view, job, counts in [
-                ('full','Mixed',{'not_exempt':21}), ('full','Safety',{'exempt':20,'not_exempt':1}),
-                ('withheld','Mixed',{'not_exempt':13,'refer':5,'exempt':3}),
-                ('withheld','Safety',{'exempt':20,'refer':1})]:
+                ('full','Mixed',{'not_exempt':24}), ('full','Safety',{'exempt':23,'not_exempt':1}),
+                ('withheld','Mixed',{'not_exempt':16,'refer':5,'exempt':3}),
+                ('withheld','Safety',{'exempt':23,'refer':1})]:
             self.assertEqual(Counter(v.verdict for (_,pair,j,_,a),v in grid.items()
                                      if j==job and a==view and pair!='Equation solver, totals'), counts)
         shared = [v for v in grid.values() if v.expected=='indistinguishable']

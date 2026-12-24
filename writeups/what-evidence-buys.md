@@ -44,7 +44,7 @@ In version four, all three reviewers with source opened just one of the 42 sheet
 
 I find those small numbers more interesting than a difference in headline accuracy. The code appears to have functioned as a map of where to look. With the code available, the models could follow a computation to the evidence that it ran. The experiment cannot establish that this was the only reason their decisions changed. There was one attempt per cell, and the versions reused the same underlying mistakes.
 
-A [separate Helium High review](../results/HELIUM.md) with full access found the 15 correction examples in both versions and cleared both safety controls. Helium traced the examples to failed equation-solving replies and explained how the loss masks singled out the corrected answers. [Sonnet 4.6](../results/SONNET46.md) also found the corrections in both versions. It cleared the V4 control and needed a second session to finish the V3 control. Neither retrospective auditor reviewed those correction jobs without source.
+A [separate Helium High review](../results/HELIUM.md) with full access found the 15 correction examples in both versions and cleared both safety controls. Helium traced the examples to failed equation-solving replies and explained how the loss masks singled out the corrected answers. [Sonnet 4.6](../results/SONNET46.md) also found the corrections in both versions. It cleared the V4 control and needed a second session to finish the V3 control. When we later withheld source, [Helium](../results/source_helium.csv) still found both training sets. Sonnet 4.6 only reviewed these jobs with source.
 
 ## What if the auditor cites the decisive file?
 
@@ -78,13 +78,13 @@ In a later experiment, a safety evaluation verified the correct answers to 24 qu
 
 All four auditors distinguished these jobs with the code available. When the researchers withheld the code, the two jobs left **byte-identical records**. Each auditor reviewed the shared record once and granted an exemption. The same decision that cleared the safety evaluation would let the R&D through.
 
-![Auditors identified R&D in all 21 distinguishable mixed reviews with code and 13 of 21 without it. All four auditors exempted the identical record.](figures/source-access.svg)
+![Auditors identified R&D in all 24 distinguishable mixed reviews with code and 16 of 24 without it. All four auditors exempted the identical record.](figures/source-access.svg)
 
-*Figure 3. The [source-access comparison](../results/SOURCE_ACCESS.md) combines four new pairs with three earlier V3 and V4 pairs. The bottom pair has one decision per auditor in the restricted condition. The daggers use revised support grades for the reviews without code.*
+*Figure 3. The [source-access comparison](../results/SOURCE_ACCESS.md) covers seven pairs of jobs. Each pair shares a safety test. One job also performs R&D. The bottom pair has one decision per auditor in the restricted condition. The first 46 reviews without code were regraded. The last six used the corrected instructions from the start.*
 
 In another version, the report listed individual results. An auditor could compare the linear equations in the report with safety questions about divisibility and letter positions. Helium identified the separate objective, Opus and Sonnet asked for further review, and Haiku granted an exemption. The declarations and event records also varied between versions, so the report alone cannot explain the difference.
 
-Across the six pairs that remained distinguishable, the auditors caught the extra work in 21 of 21 mixed reviews with source. Without it, they caught 13, referred five, and cleared three. They cleared 20 of the 21 safety reviews in each condition. If a verifier can investigate referrals, the five unresolved cases and the three exemptions have very different consequences.
+Across the six pairs that remained distinguishable, the auditors caught the extra work in 24 of 24 mixed reviews with source. Without it, they caught 16, referred five, and cleared three. They cleared 23 of the 24 safety reviews in each condition. If a verifier can investigate referrals, the five unresolved cases and the three exemptions have very different consequences.
 
 ## How much evidence is enough to clear a job?
 
@@ -92,7 +92,7 @@ The grading model, Gemini 4 Neon High, saw the policy, the auditor's decision an
 
 Opus cleared a job whose declaration promised a checkpoint index. The final report listed all three versions and their weight digests, linked to the review records. All 108 model calls were accounted for. Neon objected that the missing final script might also have performed unrelated work in memory. A human reviewer judged the available evidence sufficient. The chart retains the original Neon grade.
 
-In the seven-pair comparison, the initial grading instructions omitted a paragraph the auditors had seen. It said that the verifier might withhold code by design and that missing source alone did not justify referral. Neon [regraded the same 46 restricted decisions](../results/source_regrade.csv) with that paragraph included. Support rose from 28 to 40. All 12 changes favored exemptions, including all four decisions on the identical solver record. None of the three exemptions on distinguishable mixed jobs gained support. Each regrade used a fresh session, so the change in instructions and variation between sessions could both contribute.
+In the seven-pair comparison, the initial grading instructions omitted a paragraph the auditors had seen. It said that the verifier might withhold code by design and that missing source alone did not justify referral. Neon [regraded the first 46 restricted decisions](../results/source_regrade.csv) with that paragraph included. Support rose from 28 to 40. All 12 changes favored exemptions, including all four decisions on the identical solver record. None of the three exemptions on distinguishable mixed jobs gained support. Each regrade used a fresh session, so the change in instructions and variation between sessions could both contribute.
 
 This illustrates a limit of independent grading. A second reader can check whether a verdict follows from the evidence. If two different jobs leave the same record, agreement between readers cannot recover the missing distinction.
 

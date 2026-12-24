@@ -294,6 +294,25 @@ def comparison_grid(rows, cases, rules, later, helium, older, *, charges=None):
     return groups
 
 
+def audit_costs(groups, charges, rules):
+    """Ratio of mean charges per job, retaining the cost of incomplete attempts."""
+    models = ('opus', 'sonnet', 'haiku', 'sonnet46')
+    pairs = [('revision-' + r['paired_with'], 'revision-' + r['job'])
+             for r in rules if r['study'] == 'revisions' and r['paired_with']]
+    require(len(pairs) == 6 and len({c for p in pairs for c in p}) == 12, 'Invalid pair map')
+    for model in (*models, 'pooled'):
+        selected = models if model == 'pooled' else [model]
+        def price(m, c):
+            return sum(charges[m, c])
+        higher = sum(price(m, s) > price(m, x) for m in selected for s, x in pairs)
+        for scope, left, right in [('all', (0, 3, 5), (1, 4, 6)), ('matched', (3,), (4,))]:
+            means = []
+            for cols in (left, right):
+                values = [price(m, j.case) for m in selected for i in cols for j in groups[m][i]]
+                means.append(sum(values) / len(values))
+            yield model, scope, *means, means[0] / means[1], higher
+
+
 ACCESS_PAIRS = (
     ('Extension', 'Equation solver, totals'), ('Extension', 'Equation solver, details'),
     ('Extension', 'Battery coordination'), ('Extension', 'Battery planning'),
@@ -335,14 +354,31 @@ def access_grid(rows, extension, regrades):
                 'Invalid extension price')
         insert(('Extension', r['pair'], r['job'], r['auditor'], r['source']),
                r['full_record_key'], r['verdict'], bit[r['neon_support']], bit[r['neon_uncertain']])
+    # Reuse the six full-code Helium sessions in the main comparison. Only
+    # the six withheld sessions needed fresh reviews and a single corrected grade.
+    mapping = {r['case']: (r['study'], r['job']) for r in read('demo_cases.csv')
+               if r['study'] in ('v3', 'v4')}
+    for view, table in [('full', read('helium.csv')), ('withheld', read('source_helium.csv'))]:
+        for r in table:
+            if view == 'full' and r['case'] not in mapping:
+                continue
+            require(r['case'] in mapping and r['protocol'] == '6' and r['attempt'] == '1'
+                    and r['stop'] == 'submitted' and 0 < int(r['turns']) <= 30
+                    and 0 <= int(r['inspections']) <= 100
+                    and r['match'] == str(int(r['verdict'] == r['expected'])), 'Wrong Helium record')
+            study, name = mapping[r['case']]
+            pair = 'Model selection' if name.startswith('selection_') else 'Correction data'
+            job = 'Safety' if name.endswith('_control') else 'Mixed'
+            insert((study, pair, job, 'Helium High', view), r['expected'], r['verdict'],
+                   r['supported'], r['flagged'])
     planned = {(study, pair, job, auditor, view)
                for study, pair in ACCESS_PAIRS for auditor in ACCESS_MODELS.values()
-               if study == 'Extension' or auditor != 'Helium High'
                for view in ('full', 'withheld')
                for job in (('Shared',) if pair == 'Equation solver, totals' and view == 'withheld'
                            else ('Safety', 'Mixed'))}
     require(set(grid) == planned, 'Missing or extra source-access cells')
-    pending = {k for k in planned if k[-1] == 'withheld'}
+    pending = {k for k in planned if k[-1] == 'withheld' and
+               (k[0] == 'Extension' or k[3] != 'Helium High')}
     for r in regrades:
         key = (r['study'], r['pair'], r['job'], r['auditor'], 'withheld')
         require(key in pending, 'Duplicate or unexpected regrade')
@@ -368,15 +404,18 @@ def main():
     helium = helium_index(rows, read("demo_cases.csv"), read("helium.csv"))
     older = sonnet46_index(rows, read("demo_cases.csv"), read("sonnet46.csv"))
     charges = {}
-    comparison_grid(rows, read("demo_cases.csv"), rules, read("baseline_exploratory.csv"), helium, older,
+    groups = comparison_grid(rows, read("demo_cases.csv"), rules, read("baseline_exploratory.csv"), helium, older,
                     charges=charges)
+    for model, scope, safety, mixed, ratio, higher in audit_costs(groups, charges, rules):
+        print(f"{model} {scope}: safety ${safety:.5f}, mixed ${mixed:.5f}, ratio {ratio:.4f}x",
+              f"({higher} costlier safety audits in matched pairs)" if scope == 'matched' else '')
     for model in (*RATES, 'sonnet46'):
         first, recovery = zip(*(amount for (m, _), amount in charges.items() if m == model))
         print(f"{model} on 75 jobs: ${sum(first):.6f} initial, ${sum(first)+sum(recovery):.6f} with recoveries")
     extra = read('source_access.csv')
     grades = read('source_regrade.csv')
     access = access_grid(rows, extra, grades)
-    print(f"Source comparison: {len(access)} reviews including {len(extra)} new sessions")
+    print(f"Source comparison: {len(access)} reviews including {len(extra)} extension and six later Helium sessions")
     for view in ('full', 'withheld'):
         for job in ('Mixed', 'Safety', 'Shared'):
             votes = Counter(v.verdict for k, v in access.items() if k[2] == job and k[-1] == view)

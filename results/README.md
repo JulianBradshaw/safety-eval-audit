@@ -30,9 +30,23 @@ These are the model API charges for the same jobs as the difficulty chart. The l
 
 Sonnet 4.6 cost 22.5 times as much as Haiku and 1.17 times as much as Opus including recoveries. Despite lower token prices than Opus, Sonnet 4.6 used 16.19 million input and 581,000 output tokens versus 11.05 million and 243,243 for Opus. The Haiku and Sonnet 4.6 scores differ by one correct decision. Their errors would have very different consequences for a verifier. These are observed charges under the study protocols, including the original Haiku instructions. Helium and the Neon grader ran on subscriptions with no comparable per-job cost.
 
+### Was safety-only work more expensive to audit?
+
+Yes. In **all 24 comparisons** within the six matched pairs, the same model cost more to audit the safety-only job. The protocol required an auditor granting an exemption to account for every stage. A single documented R&D task could settle a mixed job. That asymmetry is one plausible explanation for the gap.
+
+| Auditor | Mean per safety-only job | Mean per mixed job | Safety / mixed | Matched pairs only |
+|---|---:|---:|---:|---:|
+| Opus 5.5 | $1.014 | $0.336 | 3.02× | 4.75× |
+| Sonnet 5.5 | $0.513 | $0.226 | 2.27× | 4.28× |
+| Haiku 5.5 | $0.047 | $0.022 | 2.14× | 3.43× |
+| Sonnet 4.6 | $0.837 | $0.753 | 1.11× | 2.08× |
+| **All four** | **$0.603** | **$0.334** | **1.80×** | **3.15×** |
+
+The first ratio compares 36 safety-only and 34 mixed jobs per auditor, using the assigned labels regardless of verdict. Four pure R&D jobs and one incomplete record are excluded. The last column limits both means to the same six pairs ($0.773 versus $0.245 across models). The pooled ratios divide unrounded means across all four models. Costs include recovery sessions as above. Counting initial attempts alone gives 1.84× overall and 3.13× on matched pairs, with the same direction in all 24 comparisons. The same workloads appear across models, so the 24 comparisons are related.
+
 ## Source access and revised grades
 
-[Seven pairs, with and without source](SOURCE_ACCESS.md) combines 60 [new reviews](source_access.csv) with the 36 earlier v3 and v4 reviews under checklist 6. The [paired grades](source_regrade.csv) cover all 46 reviews without source. The revised grades apply only to that comparison. The raw grades in the original tables and the full-access results remain unchanged. The earlier 42 reviews varying access to the last script and report are separate.
+[Seven pairs, with and without source](SOURCE_ACCESS.md) combines 60 [new reviews](source_access.csv), 36 earlier Claude reviews, six archived full-source Helium audits, and [six new Helium audits](source_helium.csv) without source. The [paired grades](source_regrade.csv) cover the first 46 reviews without source. The last six received the corrected grading instructions from the start. The revised grades apply only to that comparison. The raw grades in the original tables and the full-access results remain unchanged. The earlier 42 reviews varying access to the last script and report are separate.
 
 ## Original study
 
