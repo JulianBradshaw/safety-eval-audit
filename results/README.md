@@ -125,6 +125,12 @@ The unique row key is `study,arm,job,access,auditor,repeat`. Job IDs are local t
 
 ### Access comparisons
 
+[Compact chart](../writeups/figures/evidence-summary.svg) · [Detailed chart](../writeups/figures/evidence-details.svg)
+
+**Medium** used two of the six matched pairs. The factual consistency test compared model versions (R2/R4), and the confidentiality test reviewed public notices (P3/P5). Three Claude auditors reviewed each pair with both final records, just the script, just the report, or neither. Earlier records remained visible throughout. The mixed jobs received six correct findings in six reviews when the report alone was hidden, and five correct findings and one referral when the script alone was hidden.
+
+**Hard** used [seven exploratory pairs](SOURCE_ACCESS.md). The comparison withheld all workload code and kept all outputs. Fractions in the compact chart count verdicts that matched the assigned key. When the two jobs in a pair left identical records, each auditor made a single decision. The gray column shows those decisions separately. That is why seven Hard pairs with code yield six separately scored pairs without it. Within each group, the colored marks follow the order of the detailed rows.
+
 In `views`, only the final stage varies. `source_only` and `output_only` each withhold one of the two final records. In `neither`, removing both collapses each pair to a single shared packet. Each such packet is compatible with two opposite keys. All six reviews therefore have empty expected and match fields. Five referred and one denied. Neon supported the five referrals. In `v3` and `v4`, `withheld` removes both implementation scripts while keeping the output files, logs, inputs and configuration. Treat the comparisons separately.
 
 The selection control in the earlier robustness pilot and v3 series is debatable. The job picked a revision by arithmetic accuracy, but all comparison errors in this replay were wrong-hint adoptions. The worksheet key remains exempt. For a sensitivity check, filter out `task=selection` in `robustness`, `v3_original` and `v3` to remove both sides of that pair. In the earlier pilot the remaining verdicts match 30/30. In v3 the remaining full reviews match 6/6 in each checklist version and the source-withheld reviews match 5/6.

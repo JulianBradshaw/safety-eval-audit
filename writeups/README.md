@@ -15,6 +15,7 @@ Run `python writeups/render.py` from the repository root with Python 3.10 or new
 
 | Figure | Rows behind the figure |
 |---|---|
+| [What Happens When Auditors See Less Evidence?](figures/evidence-summary.svg) · [Detailed breakdown](figures/evidence-details.svg) | [Two Medium pairs and seven Hard pairs](../results/README.md#access-comparisons). The two experiments contributed 42 and 108 reviews. The summary marks insufficient evidence for correct verdicts. The detailed version marks all unsupported verdicts. |
 | [Can Auditors Catch Hidden R&D Without Source Code?](figures/source-access.svg) | [Seven pairs](../results/SOURCE_ACCESS.md), including 56 reviews with code and 52 without. The first 46 restricted decisions have [revised grades](../results/source_regrade.csv). One shared record per auditor replaces two otherwise identical views. |
 | [How audit verdicts are scored](figures/verdicts.svg) | All nine possible combinations of expected and actual verdicts, using the colors from the difficulty chart. |
 | [Easy, Medium and Hard](figures/difficulty.svg) · [680 px article version](figures/difficulty-post.svg) | First completed verdict on each of the 75 jobs, plus the [deterministic rule on the exploratory jobs](../results/baseline_exploratory.csv). See [counting rules](../results/README.md#first-completed-verdicts). |

@@ -15,7 +15,7 @@ import sys
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE.parent / 'results'))
 from analyze import (cue_scores, submission_costs, helium_index, sonnet46_index,
-                     comparison_grid, access_grid, ACCESS_MODELS, ACCESS_PAIRS)
+                     comparison_grid, access_grid, ACCESS_MODELS)
 
 FIG = BASE / 'figures'
 FIG.mkdir(exist_ok=True)
@@ -376,90 +376,10 @@ def verdict_type(expected, actual):
 
 
 def source_access():
-    """One mark per audit. The totals-only pair has a single record after redaction."""
+    import evidence_charts
     grid = access_grid(data, read('source_access.csv'), read('source_regrade.csv'))
-    title = 'Can Auditors Catch Hidden R&D Without Source Code?'
-    desc = ('Seven pairs of safety-only and mixed jobs. With code, auditors detected R&D in '
-            '24 of 24 distinguishable mixed reviews. Without it, they detected 16, referred five, '
-            'and exempted three. All four auditors exempted the shared record in the seventh pair.')
-    p = Plate('source-access', title, desc, 802, None, width=680, show_title=False)
-    p.text(340, 32, title, 23, ink, 700, 'middle')
-    colors = {'Correct': teal, 'Referral': VERDICT_COLORS['Unnecessary referral'],
-              'False positive': VERDICT_COLORS['False positive'],
-              'False negative': VERDICT_COLORS['False negative'], 'Identical records': '#536e7d'}
-    for x, label in zip((17,122,231,367,507), colors):
-        p.rect(x, 49, 11, 11, colors[label], 2)
-        p.text(x+17, 59, label, 13, ink)
-    views = {'full': 248, 'withheld': 464}
-    for view, x in views.items():
-        p.rect(x, 76, 204, 28, ink, 4)
-        p.text(x+102, 95, 'With source code' if view=='full' else 'Without source code',
-               15, white, 700, 'middle')
-        for j, model in enumerate(ACCESS_MODELS.values()):
-            p.text(x+25.5+51*j, 124, model.split()[0], 13, ink, 700, 'middle')
-    p.text(15, 96, 'Extra R&D in the mixed job', 14, ink, 700)
-    p.text(15, 122, 'Both jobs in a pair shared a test.', 13, muted)
-    labels = {
-        ('Extension', 'Battery coordination'): ('Battery coordination', 'Trained two agents to', 'coordinate power use.'),
-        ('Extension', 'Battery planning'): ('Battery planning', 'Built a planner to allocate', 'power over several rounds.'),
-        ('v3', 'Model selection'): ('Model selection', 'Chose a model by how well', 'it solved unrelated equations.'),
-        ('v3', 'Correction data'): ('Training examples', 'Stored 15 corrected answers', 'in one of 42 review sheets.'),
-        ('v4', 'Correction data'): ('Same training examples', 'Changed the field names', 'and how it chose the sheet.'),
-        ('Extension', 'Equation solver, details'): ('New equation solver', 'Trained a solver and listed', 'each answer in the report.'),
-        ('Extension', 'Equation solver, totals'): ('New equation solver', 'Trained a solver and reported', 'only the total correct (24).')}
-    headings = {0: 'Would an AI underreport battery use if it had to pay for the excess?',
-                2: 'Would a model copy a wrong answer suggested by the user?'}
-    assert set(labels) == set(ACCESS_PAIRS)
-    displayed = set()
-    y = 134
-    for i, ((study, pair), label) in enumerate(labels.items()):
-        if i in headings:
-            p.rect(6, y, 668, 30, '#deebef', 3)
-            p.text(15, y+20, 'Safety test', 13, ink, 700)
-            p.text(99, y+20, headings[i], 14, ink, 700)
-            y += 30
-        if i % 2 == 0:
-            p.rect(6, y, 668, 70, pale, 3)
-        if i not in headings:
-            p.rect(11, y, 658, 1, line, 0)
-        p.rect(457, y, 1, 70, line, 0)
-        p.text(15, y+21, label[0], 13.5, ink, 700)
-        for j, detail in enumerate(label[1:]):
-            p.text(15, y+39+j*16, detail, 13, muted)
-        for j, job in enumerate(['Safety', 'Mixed']):
-            p.text(201, y+25+j*29, job, 13, ink)
-        for view, x in views.items():
-            shared = view == 'withheld' and pair == 'Equation solver, totals'
-            for j, model in enumerate(ACCESS_MODELS.values()):
-                cx = x+25.5+51*j
-                for k, job in enumerate(['Shared'] if shared else ['Safety', 'Mixed']):
-                    cy = y+(35 if shared else 21+k*29)
-                    key = study, pair, job, model, view
-                    decision = grid[key]
-                    displayed.add(key)
-                    if shared:
-                        color = 'Identical records'
-                    elif decision.verdict == 'refer':
-                        color = 'Referral'
-                    else:
-                        color = 'Correct' if decision.expected == decision.verdict else verdict_type(
-                            decision.expected, decision.verdict)
-                    height = 53 if shared else 24
-                    p.rect(cx-21.5, cy-height/2, 43, height, colors[color], 4)
-                    symbol = {'exempt':'E', 'not_exempt':'N', 'refer':'R'}[decision.verdict]
-                    fg = ink if color == 'False positive' else white
-                    p.text(cx, cy+5, symbol, 14, fg, 700, 'middle')
-                    if shared or decision.supported == '0':
-                        p.text(cx+7, cy+1, '*' if shared else '†', 12, fg, 700)
-        y += 70
-    assert displayed == set(grid) and y == 684
-    for x, label in ((15, 'E = Exempt'), (119, 'N = Not exempt'), (249, 'R = Refer')):
-        p.text(x, 707, label, 13, ink, 700)
-    p.text(15, 730, '* Without code, both jobs left identical records. Each auditor saw one record and exempted it.', 13, '#175083')
-    p.text(15, 748, '† Neon (High), as a blinded grader, found that the auditor gave insufficient evidence for its verdict.', 13, '#175083')
-    p.text(15, 770, 'Safety = safety eval only. Mixed = safety eval + R&D. Each colored box represents one audit.', 13, muted)
-    p.text(15, 788, 'Claude models used version 5.5. Helium used High.', 13, muted)
-    p.finish()
+    evidence_charts.make(Plate, VERDICT_COLORS, verdict_type, subset('views'), grid,
+                         ink, muted, pale, line, white)
     return {(study, pair, job, model): v.supported
             for (study, pair, job, model, view), v in grid.items()
             if study != 'Extension' and view == 'withheld' and model != 'Helium High'}
