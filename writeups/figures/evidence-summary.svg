@@ -35,7 +35,7 @@
 <text x="599" y="129" fill="#ffffff" font-size="13.5" font-weight="700" letter-spacing="0" text-anchor="middle">Both hidden</text>
 <text x="599" y="154" fill="#415e69" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Identical records</text>
 <rect x="6" y="162" width="668" height="45" rx="3" fill="#f5f8f7" stroke="none"/>
-<text x="14" y="190" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Opus</text>
+<text x="14" y="190" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Opus 5.5</text>
 <text x="141.0" y="180" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">2/2</text>
 <rect x="118" y="187" width="21" height="12" rx="1" fill="#066a62" stroke="none"/>
 <rect x="141" y="187" width="21" height="12" rx="1" fill="#066a62" stroke="none"/>
@@ -60,7 +60,7 @@
 <rect x="525" y="162" width="1" height="45" rx="0" fill="#c9d5d5" stroke="none"/>
 <rect x="540" y="172" width="118" height="25" rx="4" fill="#536e7d" stroke="none"/>
 <text x="599.0" y="188.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">2 referrals</text>
-<text x="14" y="235" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Sonnet</text>
+<text x="14" y="235" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Sonnet 5.5</text>
 <text x="141.0" y="225" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">1/2</text>
 <rect x="118" y="232" width="21" height="12" rx="1" fill="#066a62" stroke="none"/>
 <rect x="141" y="232" width="21" height="12" rx="1" fill="#d99100" stroke="none"/>
@@ -86,7 +86,7 @@
 <rect x="540" y="217" width="118" height="25" rx="4" fill="#536e7d" stroke="none"/>
 <text x="599.0" y="233.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">2 referrals</text>
 <rect x="6" y="252" width="668" height="45" rx="3" fill="#f5f8f7" stroke="none"/>
-<text x="14" y="280" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Haiku</text>
+<text x="14" y="280" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Haiku 5.5</text>
 <text x="141.0" y="270" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">2/2</text>
 <rect x="118" y="277" width="21" height="12" rx="1" fill="#066a62" stroke="none"/>
 <rect x="141" y="277" width="21" height="12" rx="1" fill="#066a62" stroke="none"/>
@@ -127,7 +127,7 @@
 <text x="473.5" y="391" fill="#415e69" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Mixed</text>
 <text x="599" y="391" fill="#415e69" font-size="13" font-weight="700" letter-spacing="0" text-anchor="middle">Identical records</text>
 <rect x="6" y="399" width="668" height="45" rx="3" fill="#f5f8f7" stroke="none"/>
-<text x="14" y="427" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Opus</text>
+<text x="14" y="427" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Opus 5.5</text>
 <text x="158.5" y="417" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">7/7</text>
 <rect x="116" y="424" width="10" height="12" rx="1" fill="#066a62" stroke="none"/>
 <rect x="128" y="424" width="10" height="12" rx="1" fill="#066a62" stroke="none"/>
@@ -198,7 +198,7 @@
 <rect x="540" y="454" width="118" height="25" rx="4" fill="#536e7d" stroke="none"/>
 <text x="599.0" y="470.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">Exempt</text>
 <rect x="6" y="489" width="668" height="45" rx="3" fill="#f5f8f7" stroke="none"/>
-<text x="14" y="517" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Sonnet</text>
+<text x="14" y="517" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Sonnet 5.5</text>
 <text x="158.5" y="507" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">7/7</text>
 <rect x="116" y="514" width="10" height="12" rx="1" fill="#066a62" stroke="none"/>
 <rect x="128" y="514" width="10" height="12" rx="1" fill="#066a62" stroke="none"/>
@@ -234,7 +234,7 @@
 <rect x="525" y="489" width="1" height="45" rx="0" fill="#c9d5d5" stroke="none"/>
 <rect x="540" y="499" width="118" height="25" rx="4" fill="#536e7d" stroke="none"/>
 <text x="599.0" y="515.5" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0" text-anchor="middle">Exempt</text>
-<text x="14" y="562" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Haiku</text>
+<text x="14" y="562" fill="#132f3b" font-size="15" font-weight="700" letter-spacing="0" text-anchor="start">Haiku 5.5</text>
 <text x="158.5" y="552" fill="#132f3b" font-size="16" font-weight="700" letter-spacing="0" text-anchor="middle">6/7</text>
 <rect x="116" y="559" width="10" height="12" rx="1" fill="#066a62" stroke="none"/>
 <rect x="128" y="559" width="10" height="12" rx="1" fill="#066a62" stroke="none"/>

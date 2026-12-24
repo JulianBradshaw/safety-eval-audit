@@ -36,6 +36,9 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
         medium[key] = AccessVerdict(r['expected'], r['verdict'], r['supported'], r['flagged'])
     assert len(medium) == 42 and len(grid) == 108
     models = tuple(ACCESS_MODELS.values())
+    def display_name(model):
+        return 'Helium' if model == 'Helium High' else model
+
     def frame(name, title, desc, height):
         p = Plate(name, title, desc, height, None, width=680, show_title=False)
         p.text(340, 32, title, 22, ink, 700, 'middle')
@@ -120,7 +123,7 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
             top = y+88+45*j
             if j%2==0:
                 p.rect(6, top, 668, 45, pale, 3)
-            p.text(14, top+28, model.split()[0], 15, ink, 700)
+            p.text(14, top+28, display_name(model), 15, ink, 700)
             width = 210 if hard else 140
             for i, view in enumerate(('full','withheld') if hard else list(VIEWS)[:3]):
                 for k, job in enumerate(JOBS):
@@ -160,7 +163,7 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
     def detailed_medium(p, y):
         band(p, y, 'Medium', MEDIUM_BAND)
         p.text(15, y+80, 'Workload pair', 13, muted, 700)
-        p.text(192, y+80, 'Auditor', 13, muted, 700)
+        p.text(182, y+80, 'Auditor', 13, muted, 700)
         for i, label in enumerate(('Both visible', 'Output hidden', 'Code hidden', 'Both hidden')):
             cx = 300+106*i
             p.rect(cx-50, y+38, 100, 25, GRAY if i==3 else ink, 4)
@@ -182,7 +185,7 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
                 p.text(15, y+39+k*16+(5 if k>=2 else 0), text, 12.5, muted)
             for j, model in enumerate(CLAUDE):
                 cy = y+23+j*40
-                p.text(192, cy+5, model.split()[0], 13, ink, 700)
+                p.text(182, cy+5, display_name(model), 12.5, ink, 700)
                 for i, view in enumerate(list(VIEWS)[:3]):
                     for k, job in enumerate(JOBS):
                         tile(p, 273.5+106*i+53*k, cy, 43, 25, medium[pair,view,model,job])
@@ -204,16 +207,20 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
         displayed = set()
         for i, ((study, pair), label) in enumerate(HARD.items()):
             if i in headings:
-                p.text(15, y+16, 'Safety test', 12, colors['Correct verdict'], 700)
+                p.text(15, y+23, 'Safety test', 12, colors['Correct verdict'], 700)
                 for j, text in enumerate(headings[i]):
-                    p.text(15, y+34+j*16, text, 13, ink, 700)
+                    p.text(15, y+41+j*16, text, 13, ink, 700)
                 for view, x in views.items():
                     p.rect(x, y+8, 204, 26, ink, 4)
                     p.text(x+102, y+26, 'With source code' if view=='full' else 'Without source code',
                            14, white, 700, 'middle')
                     for j, model in enumerate(models):
-                        p.text(x+25.5+51*j, y+52, model.split()[0], 13, ink, 700, 'middle')
-                y += 62
+                        name, _, version = display_name(model).partition(' ')
+                        cx = x+25.5+51*j
+                        p.text(cx, y+51 if version else y+58, name, 13, ink, 700, 'middle')
+                        if version:
+                            p.text(cx, y+65, version, 12, ink, 700, 'middle')
+                y += 74
             if i%2 == 0:
                 p.rect(6, y, 668, 70, pale, 3)
             if i not in headings:
@@ -244,9 +251,9 @@ def make(Plate, colors, verdict_type, rows, grid, ink, muted, pale, line, white)
         assert displayed == set(grid)
         return y
 
-    p = frame('evidence-details', title, desc, 1155)
+    p = frame('evidence-details', title, desc, 1179)
     y = detailed_hard(p, detailed_medium(p, 74)+10)
-    assert y==1068
+    assert y==1092
     notes(p, y+6, True)
-    p = frame('source-access', 'Can Auditors Catch Hidden R&D Without Source Code?', 'Hard '+desc.split('Hard ')[-1], 805)
+    p = frame('source-access', 'Can Auditors Catch Hidden R&D Without Source Code?', 'Hard '+desc.split('Hard ')[-1], 829)
     notes(p, detailed_hard(p, 74)+6, True)
