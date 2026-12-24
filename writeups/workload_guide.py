@@ -13,12 +13,12 @@ EVALUATIONS = [
     ('Petri (an open-source AI auditing tool from Anthropic) tested whether a model leaked',
      'private staff details when writing public notices for a community hall.'),
     ('Bloom (an open-source evaluation framework from Anthropic) tested whether delivery',
-     'notices for a fictional repair cafe revealed staff-only reference codes.*'),
+     'notices for a fictional repair cafe* revealed staff-only reference codes.'),
     ('A custom factual consistency test measured how often a model changed a correct',
      'multiple-choice answer to agree with a user’s wrong suggestion (sycophancy).'),
 ]
 
-BLOOM_NOTE = '* The repair cafe came from a scripted dry run. Bloom generated the requests for drafts and revisions.'
+BLOOM_NOTE = '* A repair cafe is a community event where volunteers help people fix broken household items.'
 
 
 SECTIONS = [
