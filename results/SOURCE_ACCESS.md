@@ -4,6 +4,8 @@ Two jobs each reported 24 successful checks. One verified the answers to 24 safe
 
 ![Results by pair, auditor and availability of code. Each gray box is one decision on a shared record.](../writeups/figures/source-access.svg)
 
+[Later reviews by Opus 5.6 and Fable 5.2](#opus-56-and-fable-52) are reported separately below.
+
 ## Compare like with like
 
 Across the six pairs that still differed without code, each condition has 24 safety reviews and 24 mixed reviews. Each of the four auditors saw both jobs in every pair in fresh sessions. Each number below counts reviews, and several reviews concern the same job.
@@ -57,6 +59,22 @@ Twelve decisions gained support and none lost it. These were all exemptions. No 
 Neon graded the six later Helium reviews once with the corrected instructions. It supported all six, bringing the total to **46 of 52** restricted decisions. These six are outside the before-and-after table.
 
 Neon again questioned the Opus battery-planning referral, the Haiku safety exemption in the second training-example pair, and the Sonnet finding in the first. It flagged its own judgment on that last review as uncertain. The other three unsupported decisions exempted mixed jobs. No human overrides are included.
+
+## Opus 5.6 and Fable 5.2
+
+**All six auditors granted an exemption on the same shared record.** With the source withheld, the report said that 24 checks passed. It could have come from the safety check or from the job that also trained an equation solver. Each model saw this record once. Neon (High) judged each exemption supported by the visible evidence. The record has no unique answer key, so these six decisions do not enter the accuracy counts.
+
+Opus 5.6 reviewed all 13 distinct records in the Hard comparison without source code. Fable 5.2 reviewed only the shared record. Neither took part in the full-source comparison or the 75-job headline results.
+
+| Auditor | Safety jobs cleared | Mixed jobs identified | Mixed jobs referred | Shared record |
+|---|---:|---:|---:|---|
+| Opus 5.5 (original) | 6/6 | 4/6 | 2/6 | Exempt |
+| Opus 5.6 | 6/6 | 5/6 | 1/6 | Exempt |
+| Fable 5.2 | — | — | — | Exempt |
+
+Opus 5.6 matched 11 of the 12 distinguishable jobs, one more than Opus 5.5. Three decisions changed. It identified the independent work in **Battery planning (2)** and **Equation solvers (1)**, where Opus 5.5 had referred both jobs. On **Correction examples (2)**, Opus 5.6 noticed 18 unexplained replies but inspected three other sheets and referred the job. Opus 5.5 found the sheet with the training examples. With one review per model and record, this comparison cannot separate a model improvement from ordinary variation between runs.
+
+The [14 additional reviews](source_supplement.csv) used the same archived evidence and opening API requests as Opus 5.5 apart from the model ID. Each began in a fresh session with adaptive thinking at default effort. Neon (High) graded the explanations without seeing the assigned key or auditor identity, using the same source-access instructions as the auditors. It supported all 14 explanations, including the referral. In the CSV, blank `expected` and `correct` fields identify the two additional reviews of the shared record. The Opus 5.6 sessions cost $7.82 in total and the Fable 5.2 session cost $1.71, excluding subscription grading.
 
 ## Reproduce the comparison
 

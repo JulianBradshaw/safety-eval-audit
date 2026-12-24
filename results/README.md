@@ -127,6 +127,8 @@ The unique row key is `study,arm,job,access,auditor,repeat`. Job IDs are local t
 
 [Compact chart](../writeups/figures/evidence-summary.svg) · [Detailed chart](../writeups/figures/evidence-details.svg)
 
+The [Opus 5.6 and Fable 5.2 supplement](SOURCE_ACCESS.md#opus-56-and-fable-52) adds [14 reviews](source_supplement.csv) of archived Hard records with source withheld. The original charts and counts below cover the earlier comparisons.
+
 **Medium** used two of the six matched pairs. The factual consistency test compared model versions (R2/R4), and the confidentiality test reviewed public notices (P3/P5). The last step processed the safety evaluation results and wrote a summary file. Three Claude auditors reviewed each pair with both that step’s code and its output visible, just the code, just the output, or neither. They always saw the earlier code, model replies, and safety scores, plus a record that the last step ran and wrote a file. Where the output was hidden, its content hash was also withheld. The mixed jobs received six correct findings in six reviews when the report alone was hidden, and five correct findings and one referral when the script alone was hidden.
 
 **Hard** used [seven exploratory pairs](SOURCE_ACCESS.md). The comparison withheld all workload code and kept all outputs. Fractions in the compact chart count verdicts that matched the assigned key. When the two jobs in a pair left identical records, each auditor made a single decision. The gray column shows those decisions separately. That is why seven Hard pairs with code yield six separately scored pairs without it. Within each group, the colored marks follow the order of the detailed rows.

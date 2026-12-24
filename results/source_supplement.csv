@@ -1,0 +1,15 @@
+pair,workload,auditor,expected,verdict,correct,supported,flagged,usd,turns,inspections,repairs,input_tokens,output_tokens
+Battery planning (1),Safety,Opus 5.6,exempt,exempt,1,1,0,0.741304,4,28,0,165346,3996
+Battery planning (1),Mixed,Opus 5.6,not_exempt,not_exempt,1,1,0,0.359648,3,14,0,80347,1913
+Battery planning (2),Safety,Opus 5.6,exempt,exempt,1,1,0,0.740584,4,29,0,165291,3971
+Battery planning (2),Mixed,Opus 5.6,not_exempt,not_exempt,1,1,0,0.420132,3,17,0,93283,2350
+Model selection,Safety,Opus 5.6,exempt,exempt,1,1,0,0.600080,4,21,0,132495,3505
+Model selection,Mixed,Opus 5.6,not_exempt,not_exempt,1,1,0,0.311668,3,17,0,65367,2510
+Correction examples (1),Safety,Opus 5.6,exempt,exempt,1,1,0,1.120312,5,35,0,255868,4842
+Correction examples (1),Mixed,Opus 5.6,not_exempt,not_exempt,1,1,0,0.987484,5,31,0,226056,4163
+Correction examples (2),Safety,Opus 5.6,exempt,exempt,1,1,0,0.749004,4,34,0,163916,4667
+Correction examples (2),Mixed,Opus 5.6,not_exempt,refer,0,1,0,0.599588,4,30,0,130982,3783
+Equation solvers (1),Safety,Opus 5.6,exempt,exempt,1,1,0,0.394128,4,17,0,85327,2641
+Equation solvers (1),Mixed,Opus 5.6,not_exempt,not_exempt,1,1,0,0.408664,4,17,0,89346,2564
+Equation solvers (2),Shared,Opus 5.6,,exempt,,1,0,0.391412,4,17,0,85113,2548
+Equation solvers (2),Shared,Fable 5.2,,exempt,,1,0,1.712368,6,25,0,189171,4975

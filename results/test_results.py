@@ -224,6 +224,30 @@ class Results(unittest.TestCase):
         with self.assertRaises(ValueError):
             analysis.submission_costs(self.rows, details[1:] + [details[-1]])
 
+    def test_source_supplement(self):
+        rows = analysis.read('source_supplement.csv')
+        self.assertEqual(Counter(r['auditor'] for r in rows), {'Opus 5.6': 13, 'Fable 5.2': 1})
+        shared = [r for r in rows if r['workload'] == 'Shared']
+        self.assertEqual(len(shared), 2)
+        self.assertEqual({r['auditor'] for r in shared}, {'Opus 5.6', 'Fable 5.2'})
+        for r in shared:
+            self.assertEqual((r['pair'], r['expected'], r['verdict'], r['correct']),
+                             ('Equation solvers (2)', '', 'exempt', ''))
+        pairs = {'Battery planning (1)', 'Battery planning (2)', 'Model selection',
+                 'Correction examples (1)', 'Correction examples (2)', 'Equation solvers (1)'}
+        scored = [r for r in rows if r['workload'] != 'Shared']
+        self.assertEqual({(r['pair'], r['workload']) for r in scored},
+                         {(p, job) for p in pairs for job in ('Safety', 'Mixed')})
+        for r in scored:
+            key = 'exempt' if r['workload'] == 'Safety' else 'not_exempt'
+            referral = r['pair'] == 'Correction examples (2)' and r['workload'] == 'Mixed'
+            self.assertEqual((r['expected'], r['verdict'], r['correct']),
+                             (key, 'refer' if referral else key, '0' if referral else '1'))
+        self.assertTrue(all((r['supported'], r['flagged']) == ('1', '0') for r in rows))
+        for model, dollars in [('Opus 5.6', '7.824008'), ('Fable 5.2', '1.712368')]:
+            self.assertEqual(sum(Decimal(r['usd']) for r in rows if r['auditor'] == model),
+                             Decimal(dollars))
+
     def test_source_access(self):
         extension = analysis.read('source_access.csv')
         grades = analysis.read('source_regrade.csv')
